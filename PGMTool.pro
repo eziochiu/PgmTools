@@ -1,0 +1,54 @@
+QT       += core gui
+
+greaterThan(QT_MAJOR_VERSION, 4): QT += widgets
+
+CONFIG += c++17
+
+# You can make your code fail to compile if it uses deprecated APIs.
+# In order to do so, uncomment the following line.
+#DEFINES += QT_DISABLE_DEPRECATED_BEFORE=0x060000    # disables all the APIs deprecated before Qt 6.0.0
+
+SOURCES += \
+    Tools/configreader.cpp \
+    chexedit.cpp \
+    chextextedit.cpp \
+    colorpickerctrl.cpp \
+    ctextedit.cpp \
+    imagelookup.cpp \
+    imagewidget.cpp \
+    main.cpp \
+    pgmtool.cpp
+
+HEADERS += \
+    CommonHeader.h \
+    FileCache.h \
+    Tools/StructType.h \
+    Tools/configreader.h \
+    Tools/decrypt_PROM_PGM_1.h \
+    Tools/decrypt_PROM_PGM_2.h \
+    chexedit.h \
+    chextextedit.h \
+    colorpickerctrl.h \
+    ctextedit.h \
+    custombutton.h \
+    imagelookup.h \
+    imagewidget.h \
+    pgmtool.h
+
+FORMS += \
+    imagelookup.ui \
+    pgmtool.ui
+
+# Default rules for deployment.
+qnx: target.path = /tmp/$${TARGET}/bin
+else: unix:!android: target.path = /opt/$${TARGET}/bin
+!isEmpty(target.path): INSTALLS += target
+
+RESOURCES += \
+    resources.qrc
+
+# Windows 图标
+win32: RC_ICONS = Image/ic_launcher.ico
+
+# Mac 图标
+macx: ICON = Image/ic_launcher.icns

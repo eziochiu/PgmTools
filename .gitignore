@@ -1,0 +1,15 @@
+﻿.vs
+debug
+.qtc_clangd
+.qmake.stash
+PGMTool.pro.user
+.qtcreator
+build
+object_script.PGMTool.Debug
+object_script.PGMTool.Release
+Makefile.Debug
+Makefile.Release
+ui_pgmtool.h
+release
+配置/Configs/.DS_Store
+.DS_Store
