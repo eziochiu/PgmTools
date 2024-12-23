@@ -192,6 +192,7 @@
     <ClCompile Include="chexedit.cpp" />
     <ClCompile Include="chextextedit.cpp" />
     <ClCompile Include="colorpickerctrl.cpp" />
+    <ClCompile Include="coordinatecalculator.cpp" />
     <ClCompile Include="ctextedit.cpp" />
     <ClCompile Include="imagelookup.cpp" />
     <ClCompile Include="imagewidget.cpp" />
@@ -222,6 +223,7 @@
     </CustomBuild>
   </ItemGroup>
   <ItemGroup>
+    <QtUic Include="coordinatecalculator.ui" />
     <QtUic Include="imagelookup.ui" />
     <QtUic Include="pgmtool.ui">
     </QtUic>
@@ -240,6 +242,7 @@
     <QtMoc Include="Tools\configreader.h" />
     <QtMoc Include="chextextedit.h" />
     <ClInclude Include="CommonHeader.h" />
+    <QtMoc Include="coordinatecalculator.h" />
     <ClInclude Include="FileCache.h" />
     <QtMoc Include="imagelookup.h" />
     <QtMoc Include="imagewidget.h" />

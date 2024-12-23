@@ -67,6 +67,9 @@
     <ClCompile Include="chextextedit.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="coordinatecalculator.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <QtMoc Include="pgmtool.h">
@@ -96,6 +99,9 @@
     <QtMoc Include="chextextedit.h">
       <Filter>Header Files</Filter>
     </QtMoc>
+    <QtMoc Include="coordinatecalculator.h">
+      <Filter>Header Files</Filter>
+    </QtMoc>
   </ItemGroup>
   <ItemGroup>
     <CustomBuild Include="debug\moc_predefs.h.cbt">
@@ -110,6 +116,9 @@
       <Filter>Form Files</Filter>
     </QtUic>
     <QtUic Include="imagelookup.ui">
+      <Filter>Form Files</Filter>
+    </QtUic>
+    <QtUic Include="coordinatecalculator.ui">
       <Filter>Form Files</Filter>
     </QtUic>
   </ItemGroup>

@@ -5,6 +5,7 @@
 #include "CommonHeader.h"
 #include <QTableWidgetItem>
 #include "imagelookup.h"
+#include "coordinatecalculator.h"
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -13,6 +14,7 @@ class PGMTool;
 QT_END_NAMESPACE
 
 class ImageLookup;
+class CoordinateCalculator;
 
 class PGMTool : public QMainWindow
 {
@@ -91,6 +93,8 @@ private slots:
 
     void on_action_3_triggered();
 
+    void on_pushButton_3_clicked();
+
 protected:
     bool eventFilter(QObject *obj, QEvent *event) override;
     void setupKeyboardEvents();
@@ -116,6 +120,7 @@ private:
     void defaultBackgroundSelected(const QColor &color, int index);
     void normalColorSelected(const QColor &color, int index);
     ImageLookup *imageLook = nullptr;
+    CoordinateCalculator *coordinateDialog = nullptr;
     void OutportPalFile();
     void ImportPalFile();
     void WritePalHex();

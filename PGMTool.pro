@@ -13,6 +13,7 @@ SOURCES += \
     chexedit.cpp \
     chextextedit.cpp \
     colorpickerctrl.cpp \
+    coordinatecalculator.cpp \
     ctextedit.cpp \
     imagelookup.cpp \
     imagewidget.cpp \
@@ -29,6 +30,7 @@ HEADERS += \
     chexedit.h \
     chextextedit.h \
     colorpickerctrl.h \
+    coordinatecalculator.h \
     ctextedit.h \
     custombutton.h \
     imagelookup.h \
@@ -36,6 +38,7 @@ HEADERS += \
     pgmtool.h
 
 FORMS += \
+    coordinatecalculator.ui \
     imagelookup.ui \
     pgmtool.ui
 

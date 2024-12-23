@@ -136,6 +136,9 @@ PGMTool::~PGMTool()
     if (imageLook) {
         delete imageLook;
     }
+    if (coordinateDialog) {
+        delete coordinateDialog;
+    }
 }
 
 void PGMTool::GetGameConfigPath(bool refresh)
@@ -1553,5 +1556,25 @@ void PGMTool::on_action_triggered()
 void PGMTool::on_action_3_triggered()
 {
 
+}
+
+
+void PGMTool::on_pushButton_3_clicked()
+{
+    if (!coordinateDialog) {
+        coordinateDialog = new CoordinateCalculator(this);
+        coordinateDialog->setWindowTitle("坐标查看器");
+        coordinateDialog->setAttribute(Qt::WA_DeleteOnClose);
+        connect(coordinateDialog, &QDialog::finished, this, [this]() {
+            coordinateDialog = nullptr;
+        });
+    }
+
+    if (coordinateDialog->isMinimized()) {
+        coordinateDialog->showNormal();
+    }
+    coordinateDialog->raise();
+    coordinateDialog->activateWindow();
+    coordinateDialog->show();
 }
 
