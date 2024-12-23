@@ -27,35 +27,42 @@
       <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
       <Extensions>h;hpp;hxx;hm;inl;inc;xsd</Extensions>
     </Filter>
-    <Filter Include="Source Files">
-      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
-      <Extensions>cpp;c;cxx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
+    <Filter Include="Resource Files">
+      <UniqueIdentifier>{D9D6E242-F8AF-46E4-B9FD-80ECBC20BA3E}</UniqueIdentifier>
+      <Extensions>qrc;*</Extensions>
+      <ParseFiles>false</ParseFiles>
+    </Filter>
+    <Filter Include="Resource Files">
+      <UniqueIdentifier>{D9D6E242-F8AF-46E4-B9FD-80ECBC20BA3E}</UniqueIdentifier>
+      <Extensions>qrc;*</Extensions>
+      <ParseFiles>false</ParseFiles>
     </Filter>
     <Filter Include="Source Files">
       <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
       <Extensions>cpp;c;cxx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
     </Filter>
-    <Filter Include="Source Files\Tool">
-      <UniqueIdentifier>{a413a6be-99d4-4b63-bab9-752cce67ffab}</UniqueIdentifier>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
+      <Extensions>cpp;c;cxx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="main.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="pgmtool.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
     <ClCompile Include="chexedit.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="ctextedit.cpp">
+    <ClCompile Include="chextextedit.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="colorpickerctrl.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="Tools\configreader.cpp">
-      <Filter>Source Files\Tool</Filter>
+      <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="colorpickerctrl.cpp">
+    <ClCompile Include="coordinatecalculator.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="ctextedit.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="imagelookup.cpp">
@@ -64,18 +71,39 @@
     <ClCompile Include="imagewidget.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="chextextedit.cpp">
+    <ClCompile Include="main.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="coordinatecalculator.cpp">
+    <ClCompile Include="pgmtool.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <QtMoc Include="pgmtool.h">
+    <ClInclude Include="CommonHeader.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Tools\DialogManager.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="FileCache.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Tools\StructType.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <QtMoc Include="chexedit.h">
       <Filter>Header Files</Filter>
     </QtMoc>
-    <QtMoc Include="chexedit.h">
+    <QtMoc Include="chextextedit.h">
+      <Filter>Header Files</Filter>
+    </QtMoc>
+    <QtMoc Include="colorpickerctrl.h">
+      <Filter>Header Files</Filter>
+    </QtMoc>
+    <QtMoc Include="Tools\configreader.h">
+      <Filter>Header Files</Filter>
+    </QtMoc>
+    <QtMoc Include="coordinatecalculator.h">
       <Filter>Header Files</Filter>
     </QtMoc>
     <QtMoc Include="ctextedit.h">
@@ -84,22 +112,19 @@
     <QtMoc Include="custombutton.h">
       <Filter>Header Files</Filter>
     </QtMoc>
-    <QtMoc Include="Tools\configreader.h">
+    <ClInclude Include="Tools\decrypt_PROM_PGM_1.h">
       <Filter>Header Files</Filter>
-    </QtMoc>
-    <QtMoc Include="colorpickerctrl.h">
+    </ClInclude>
+    <ClInclude Include="Tools\decrypt_PROM_PGM_2.h">
       <Filter>Header Files</Filter>
-    </QtMoc>
+    </ClInclude>
     <QtMoc Include="imagelookup.h">
       <Filter>Header Files</Filter>
     </QtMoc>
     <QtMoc Include="imagewidget.h">
       <Filter>Header Files</Filter>
     </QtMoc>
-    <QtMoc Include="chextextedit.h">
-      <Filter>Header Files</Filter>
-    </QtMoc>
-    <QtMoc Include="coordinatecalculator.h">
+    <QtMoc Include="pgmtool.h">
       <Filter>Header Files</Filter>
     </QtMoc>
   </ItemGroup>
@@ -112,36 +137,25 @@
     </CustomBuild>
   </ItemGroup>
   <ItemGroup>
-    <QtUic Include="pgmtool.ui">
+    <QtUic Include="coordinatecalculator.ui">
       <Filter>Form Files</Filter>
     </QtUic>
     <QtUic Include="imagelookup.ui">
       <Filter>Form Files</Filter>
     </QtUic>
-    <QtUic Include="coordinatecalculator.ui">
+    <QtUic Include="pgmtool.ui">
       <Filter>Form Files</Filter>
     </QtUic>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="Tools\StructType.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="CommonHeader.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="Tools\decrypt_PROM_PGM_1.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="Tools\decrypt_PROM_PGM_2.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="FileCache.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
+    <None Include="Image\ic_launcher.png">
+      <Filter>Resource Files</Filter>
+    </None>
+    <QtRcc Include="resources.qrc">
+      <Filter>Resource Files</Filter>
+    </QtRcc>
   </ItemGroup>
   <ItemGroup>
-    <QtRcc Include="resources.qrc">
-      <Filter>Form Files</Filter>
-    </QtRcc>
+    <ResourceCompile Include="G:\github\PgmToolsNewVersion\PGMTool_resource.rc" />
   </ItemGroup>
 </Project>

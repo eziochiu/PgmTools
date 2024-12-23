@@ -23,6 +23,7 @@ SOURCES += \
 HEADERS += \
     CommonHeader.h \
     FileCache.h \
+    Tools/DialogManager.h \
     Tools/StructType.h \
     Tools/configreader.h \
     Tools/decrypt_PROM_PGM_1.h \

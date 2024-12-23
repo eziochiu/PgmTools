@@ -578,25 +578,7 @@ void PGMTool::on_kPicListControl_itemClicked(QTableWidgetItem *item)
 
 void PGMTool::on_pushButton_clicked()
 {
-    if (!imageLook) {
-        imageLook = new ImageLookup(this);
-        // 设置窗口标题
-        imageLook->setWindowTitle("图片查看器");
-        // 设置对话框属性
-        imageLook->setAttribute(Qt::WA_DeleteOnClose);
-        // 关闭时清空指针
-        connect(imageLook, &QDialog::finished, this, [this]() {
-            imageLook = nullptr;
-        });
-    }
-
-    // 如果对话框已经创建，确保它显示在最前面
-    if (imageLook->isMinimized()) {
-        imageLook->showNormal();
-    }
-    imageLook->raise();
-    imageLook->activateWindow();
-    imageLook->show();
+    DialogManager::showDialog(imageLook, "图片查看器", this);
 }
 
 void PGMTool::updateImageLookUpWindow(bool resetWeapon)
@@ -619,6 +601,7 @@ GameDisplay PGMTool::getCurrentGameDisplay() const {
     if (index >= 0 && index < m_gameList.size()) {
         return m_gameList.at(index);
     }
+    return GameDisplay();
 }
 
 RoleDisplay PGMTool::getCurrentRoleDisplay() const {
@@ -626,20 +609,25 @@ RoleDisplay PGMTool::getCurrentRoleDisplay() const {
     if (index >= 0 && index < m_roleList.size()) {
         return m_roleList.at(index);
     }
+    return RoleDisplay();
 }
 
 const Kov_Imgs& PGMTool::getCurrentImageList() const {
+    static const Kov_Imgs defaultImages;
     size_t currentSelect = ui->kPicListControl->currentRow();
     if (currentSelect >= 0 && currentSelect < m_imageList.size()) {
         return m_imageList[currentSelect];
     }
+    return defaultImages;
 }
 
 const Kov_Coordinate& PGMTool::getCurrentCoordinateList() const {
+    static const Kov_Coordinate defaultCoordinate;
     size_t currentSelect = ui->kPicListControl->currentRow();
     if (currentSelect >= 0 && currentSelect < m_imageList.size()) {
         return imageCoordinate[currentSelect];
     }
+    return defaultCoordinate;
 }
 
 void PGMTool::OnRadioButtons(UINT nID)
@@ -1283,7 +1271,6 @@ void PGMTool::onExportPalette()
     }
 
     std::vector<uint16_t> PalArray;
-    int count = 32;
 
     GameDisplay currentGame = getCurrentGameDisplay();
     if (currentGame.gameType == KOV1 || currentGame.gameType == KOV2)
@@ -1294,7 +1281,6 @@ void PGMTool::onExportPalette()
              currentGame.gameType == PGM2_TYPE1 ||
              currentGame.gameType == PGM2_TYPE2)
     {
-        count = 64;
         std::vector<uint32_t> tempPalArray = ReadDwordBinaryData(currentGame.promPath, palAddr, 0x100);
         PalArray = ConvertABGRToRGB555(tempPalArray);
     }
@@ -1561,20 +1547,6 @@ void PGMTool::on_action_3_triggered()
 
 void PGMTool::on_pushButton_3_clicked()
 {
-    if (!coordinateDialog) {
-        coordinateDialog = new CoordinateCalculator(this);
-        coordinateDialog->setWindowTitle("坐标查看器");
-        coordinateDialog->setAttribute(Qt::WA_DeleteOnClose);
-        connect(coordinateDialog, &QDialog::finished, this, [this]() {
-            coordinateDialog = nullptr;
-        });
-    }
-
-    if (coordinateDialog->isMinimized()) {
-        coordinateDialog->showNormal();
-    }
-    coordinateDialog->raise();
-    coordinateDialog->activateWindow();
-    coordinateDialog->show();
+    DialogManager::showDialog(coordinateDialog, "坐标查看器", this);
 }
 

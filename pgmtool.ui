@@ -1829,7 +1829,7 @@
    </property>
    <widget class="QMenu" name="menu">
     <property name="title">
-     <string>其他选项</string>
+     <string>其他工具</string>
     </property>
     <addaction name="action"/>
     <addaction name="separator"/>

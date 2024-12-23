@@ -6,6 +6,7 @@
 #include <QTableWidgetItem>
 #include "imagelookup.h"
 #include "coordinatecalculator.h"
+#include "Tools/DialogManager.h"
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
