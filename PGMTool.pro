@@ -8,6 +8,19 @@ CONFIG += c++17
 # In order to do so, uncomment the following line.
 #DEFINES += QT_DISABLE_DEPRECATED_BEFORE=0x060000    # disables all the APIs deprecated before Qt 6.0.0
 
+CONFIG(debug, debug|release) {
+    DESTDIR = $$PWD/build/debug
+} else:CONFIG(release, debug|release) {
+    DESTDIR = $$PWD/build/release
+} else:CONFIG(profile, debug|release|profile) {
+    DESTDIR = $$PWD/build/profile
+}
+
+OBJECTS_DIR = $$DESTDIR/generated/obj
+MOC_DIR = $$DESTDIR/generated/moc
+RCC_DIR = $$DESTDIR/generated/rcc
+UI_DIR = $$DESTDIR/generated/ui
+
 SOURCES += \
     Tools/configreader.cpp \
     chexedit.cpp \

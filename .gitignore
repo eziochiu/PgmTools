@@ -14,3 +14,4 @@ release
 配置/Configs/.DS_Store
 .DS_Store
 PGMTool.qtvscr
+Makefile
