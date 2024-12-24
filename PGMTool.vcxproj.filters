@@ -132,10 +132,10 @@
     </QtMoc>
   </ItemGroup>
   <ItemGroup>
-    <CustomBuild Include="G:\github\PgmToolsNewVersion\build\debug\generated\moc\moc_predefs.h.cbt">
+    <CustomBuild Include=".\build\debug\generated\moc\moc_predefs.h.cbt">
       <Filter>Generated Files</Filter>
     </CustomBuild>
-    <CustomBuild Include="G:\github\PgmToolsNewVersion\build\release\generated\moc\moc_predefs.h.cbt">
+    <CustomBuild Include=".\build\release\generated\moc\moc_predefs.h.cbt">
       <Filter>Generated Files</Filter>
     </CustomBuild>
   </ItemGroup>
@@ -159,6 +159,6 @@
     </QtRcc>
   </ItemGroup>
   <ItemGroup>
-    <ResourceCompile Include="G:\github\PgmToolsNewVersion\PGMTool_resource.rc" />
+    <ResourceCompile Include=".\PGMTool_resource.rc" />
   </ItemGroup>
 </Project>
