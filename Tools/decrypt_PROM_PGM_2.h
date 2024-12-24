@@ -9,12 +9,12 @@
  (BIT(val, B3) <<  3) | (BIT(val, B2) <<  2) | (BIT(val, B1) <<  1) | (BIT(val, B0) <<  0))
 
 
-    const UINT16 triggers[16][2] =
-    {
-        {0x0001, 0x0000}, {0x0008, 0x0008}, {0x0002, 0x0000}, {0x0004, 0x0004},
-        {0x0100, 0x0000}, {0x0200, 0x0000}, {0x0400, 0x0000}, {0x0800, 0x0800},
-        {0x1001, 0x0001}, {0x2002, 0x2000}, {0x4004, 0x4000}, {0x8008, 0x0000},  // (the one at index #10 is a guess; his effect is not observed in any game)
-        {0x0010, 0x0010}, {0x0020, 0x0020}, {0x0040, 0x0000}, {0x0081, 0x0081}
+const UINT16 triggers[16][2] =
+{
+    {0x0001, 0x0000}, {0x0008, 0x0008}, {0x0002, 0x0000}, {0x0004, 0x0004},
+    {0x0100, 0x0000}, {0x0200, 0x0000}, {0x0400, 0x0000}, {0x0800, 0x0800},
+    {0x1001, 0x0001}, {0x2002, 0x2000}, {0x4004, 0x4000}, {0x8008, 0x0000},  // (the one at index #10 is a guess; his effect is not observed in any game)
+    {0x0010, 0x0010}, {0x0020, 0x0020}, {0x0040, 0x0000}, {0x0081, 0x0081}
 };
 
 
@@ -338,32 +338,32 @@ UINT16 deobfuscate(UINT16 cipherword, int word_address);
 const UINT16* key;
 
 int (*rot_enabling[16][4])(int)  =
-    {
-        {bit_3  , not_3  , bit_3  , not_3  },
-        {bit_3  , not_3  , bit_3  , not_3  },
-        {bit_4  , bit_4  , bit_4  , bit_4  },
-        {bit_4  , not_4  , bit_4  , not_4  },
-        {bit_3  , bit_3  , bit_3  , bit_3  },
-        {nor_34 , bit_7  , bit_7  , cZero  },
-        {cZero  , cOne   , cZero  , cOne   },
-        {impl_43, xor_37 , xnor_37, not_3  },
-        {bit_3  , bit_3  , not_3  , not_3  },
-        {bit_4  , bit_4  , not_4  , not_4  },
-        {cZero  , cZero  , cZero  , cZero  },
-        {nor_34 , bit_7  , not_7  , cOne   },
-        {bit_3  , not_3  , bit_3  , not_3  },
-        {cZero  , cOne   , cOne   , cZero  },
-        {unknown, unknown, unknown, unknown},
-        {unknown, unknown, unknown, unknown},
-        };
+{
+    {bit_3  , not_3  , bit_3  , not_3  },
+    {bit_3  , not_3  , bit_3  , not_3  },
+    {bit_4  , bit_4  , bit_4  , bit_4  },
+    {bit_4  , not_4  , bit_4  , not_4  },
+    {bit_3  , bit_3  , bit_3  , bit_3  },
+    {nor_34 , bit_7  , bit_7  , cZero  },
+    {cZero  , cOne   , cZero  , cOne   },
+    {impl_43, xor_37 , xnor_37, not_3  },
+    {bit_3  , bit_3  , not_3  , not_3  },
+    {bit_4  , bit_4  , not_4  , not_4  },
+    {cZero  , cZero  , cZero  , cZero  },
+    {nor_34 , bit_7  , not_7  , cOne   },
+    {bit_3  , not_3  , bit_3  , not_3  },
+    {cZero  , cOne   , cOne   , cZero  },
+    {unknown, unknown, unknown, unknown},
+    {unknown, unknown, unknown, unknown},
+};
 
 int (*rot_direction[4][8])(int)  =
-    {
-        {bit_3  , xor_37 , xnor_37, not_3  , bit_3  , xor_37 , xnor_37, not_3  },
-        {cZero  , not_7  , not_7  , cZero  , cZero  , not_7  , not_7  , cZero  },
-        {bit_4  , xor_47 , xnor_47, not_4  , bit_4  , xor_47 , xnor_47, not_4  },
-        {bit_3  , not_7  , bit_7  , cZero  , cOne   , not_7  , bit_7  , cZero  },
-        };
+{
+    {bit_3  , xor_37 , xnor_37, not_3  , bit_3  , xor_37 , xnor_37, not_3  },
+    {cZero  , not_7  , not_7  , cZero  , cZero  , not_7  , not_7  , cZero  },
+    {bit_4  , xor_47 , xnor_47, not_4  , bit_4  , xor_47 , xnor_47, not_4  },
+    {bit_3  , not_7  , bit_7  , cZero  , cOne   , not_7  , bit_7  , cZero  },
+};
 
 int rotation(int address);
 UINT16 rol(UINT16 num, int shift);
@@ -635,8 +635,7 @@ UINT16 decrypt_encrypt(UINT16 *ptable,UINT16 aux, int word_address)
                 aux ^= (1<<i);
         }
     }
-    int cipherword = deobfuscate_encrypt(aux, word_address)
-        ;
+    int cipherword = deobfuscate_encrypt(aux, word_address);
     return cipherword;
 }
 void decrypter_rom_encrypt(UINT16* ptable)

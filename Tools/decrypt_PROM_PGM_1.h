@@ -73,15 +73,15 @@ void pgm_decrypt_kov(UINT16 *src,int rom_size)
         UINT16 x = src[i];
 
         IGS27_CRYPT1
-            IGS27_CRYPT2_ALT
-                IGS27_CRYPT3_ALT
-                    IGS27_CRYPT4
-                        IGS27_CRYPT5
-                            IGS27_CRYPT6_ALT
-                                IGS27_CRYPT7
-                                    IGS27_CRYPT8
+        IGS27_CRYPT2_ALT
+        IGS27_CRYPT3_ALT
+        IGS27_CRYPT4
+        IGS27_CRYPT5
+        IGS27_CRYPT6_ALT
+        IGS27_CRYPT7
+        IGS27_CRYPT8
 
-                                            x ^= kov_tab[i & 0xff] << 8;
+        x ^= kov_tab[i & 0xff] << 8;
 
         src[i] = x;
     }
@@ -119,15 +119,15 @@ void pgm_decrypt_kovsh(UINT16 *src,int rom_size)
         UINT16 x = src[i];
 
         IGS27_CRYPT1_ALT
-            IGS27_CRYPT2_ALT2
-                IGS27_CRYPT3_ALT2
-                    IGS27_CRYPT4
-                        IGS27_CRYPT5
-                            IGS27_CRYPT6
-                                IGS27_CRYPT7
-                                    IGS27_CRYPT8_ALT
+        IGS27_CRYPT2_ALT2
+        IGS27_CRYPT3_ALT2
+        IGS27_CRYPT4
+        IGS27_CRYPT5
+        IGS27_CRYPT6
+        IGS27_CRYPT7
+        IGS27_CRYPT8_ALT
 
-                                            x ^= kovsh_tab[i & 0xff] << 8;
+        x ^= kovsh_tab[i & 0xff] << 8;
 
         src[i] = x;
     }
@@ -294,15 +294,15 @@ void pgm_decrypt_ddp2(UINT16 *src,int rom_size)
         UINT16 x = src[i];
 
         IGS27_CRYPT1_ALT2
-            // NO CRYPT2
-            // NO CRYPT3
-            IGS27_CRYPT4_ALT
-                IGS27_CRYPT5
-                    IGS27_CRYPT6
-                        IGS27_CRYPT7_ALT
-                            IGS27_CRYPT8_ALT
+        // NO CRYPT2
+        // NO CRYPT3
+        IGS27_CRYPT4_ALT
+        IGS27_CRYPT5
+        IGS27_CRYPT6
+        IGS27_CRYPT7_ALT
+        IGS27_CRYPT8_ALT
 
-                                    x ^= ddp2_tab[(i>> 1) & 0xff] << 8;
+        x ^= ddp2_tab[(i>> 1) & 0xff] << 8;
 
         src[i] = x;
     }
