@@ -1667,3 +1667,20 @@ void pgm_decrypt_happy6in1(UINT16 *PGMUSER0,UINT32 nPGMExternalARMLen)
         src[i] = INT16(x);
     }
 }
+
+void pgm_decrypt_killbld(UINT16 *src,int rom_size)
+{
+
+
+    for (INT32 i = 0; i < rom_size/2; i++)
+    {
+        UINT16 x = (src[i]);
+
+        if ((i & 0x006d00) == 0x000400) x ^= 0x0008;
+        if ((i & 0x006c80) == 0x000880) x ^= 0x0008;
+        if ((i & 0x007500) == 0x002400) x ^= 0x1000;
+        if ((i & 0x007600) == 0x003200) x ^= 0x1000;
+
+        src[i] = (x);
+    }
+}

@@ -1,8 +1,11 @@
 #include "encrypted_decrypted_rom.h"
 #include "ui_encrypted_decrypted_rom.h"
 
+#include "Tools/decrypt_PROM_PGM_1.h"
+#include "Tools/decrypt_PROM_PGM_2.h"
+
 #include <stdio.h>
-#include <windows.h>
+
 
 
 #include <QApplication>
@@ -39,7 +42,296 @@ void encrypted_decrypted_ROM::on_pushButton_clicked()
 
 void encrypted_decrypted_ROM::on_pushButton_2_clicked()
 {
+    int nSel=ui->comboBox->currentIndex();
+    FILE *fp=fopen(fileName.toStdString().c_str(),"rb");
+    if(NULL==fp)
+    {
+        QMessageBox();
+        return;
+    }
+    fseek(fp,0,SEEK_END);
+    int nLen=ftell(fp);
+    rewind(fp);
+    UINT8 *pucRom=new UINT8[nLen];
+    fread(pucRom,1,nLen,fp);
+    fclose(fp);
 
+    UINT16 *pus=(UINT16*)pucRom;
+    int nf=nLen;
+
+    switch(nSel)
+    {
+    case 0:
+        pgm_decrypt_kov(pus,nf);
+        break;
+    case 1:
+        pgm_decrypt_kovsh(pus,nf);
+        break;
+    case 2:
+        pgm_decrypt_kovshp(pus,nf);
+        break;
+    case 3:
+        pgm_decrypt_kov2(pus,nf);
+        break;
+    case 4:
+        pgm_decrypt_kov2p(pus,nf);
+        break;
+    case 5:
+        pgm_decrypt_theglad(pus,nf);
+        break;
+    case 6:
+        pgm_decrypt_oldsplus(pus,nf);
+        break;
+    case 7:
+        pgm_decrypt_photoy2k(pus,nf);
+        break;
+    case 8:
+        pgm_decrypt_py2k2(pus,nf);
+        break;
+    case 9:
+        pgm_decrypt_pstar(pus,nf);
+        break;
+    case 10:
+        pgm_decrypt_dfront(pus,nf);
+        break;
+    case 11:
+        pgm_decrypt_ddp2(pus,nf);
+        break;
+    case 12:
+        pgm_decrypt_mm(pus,nf);
+        break;
+    case 13:
+        pgm_decrypt_killbldp(pus,nf);
+        break;
+    case 14:
+        pgm_decrypt_svg(pus,nf);
+        break;
+    case 15:
+        pgm_decrypt_svgpcb(pus,nf);
+        break;
+    case 16:
+        pgm_decrypt_ket(pus,nf);
+        break;
+    case 17:
+        pgm_decrypt_espgal(pus,nf);
+        break;
+    case 18:
+        pgm_decrypt_happy6in1(pus,nf);
+        break;
+    case 19:
+        pgm_decrypt_puzzli2(pus,nf);
+        break;
+    case 20:
+        pgm_decrypt_lhzb3(pus,nf);
+        break;
+    case 21:
+        pgm_decrypt_lhzb4(pus,nf);
+        break;
+    case 22:
+        pgm_decrypt_sddz(pus,nf);
+        break;
+    case 23:
+        pgm_decrypt_sdwx(pus,nf);
+        break;
+    case 24:
+        pgm_decrypt_chessc2(pus,nf);
+        break;
+    case 25:
+        pgm_decrypt_kov(pus,nf);
+        break;
+    case 26:
+        pgm_decrypt_klxyj(pus,nf);
+        break;
+    case 27:
+        pgm_decrypt_gonefsh2(pus,nf);
+        break;
+    case 28:
+        pgm_decrypt_mgfx(pus,nf);
+        break;
+    case 29:
+        pgm_decrypt_fearless(pus,nf);
+        break;
+    case 30:
+        pgm_decrypt_pgm3in1(pus,nf);
+        break;
+    /*
+    case 31:
+        rom=pus;
+        size=nf;
+        decrypter_rom(orleg2_key);
+        break;
+    case 32:
+        rom=pus;
+        size=nf;
+        decrypter_rom(m312cn_key);
+        break;
+    case 33:
+        rom=pus;
+        size=nf;
+        decrypter_rom(cjddzsp_key);
+        break;
+    case 34:
+        rom=pus;
+        size=nf;
+        decrypter_rom(cjdh2_key);
+        break;
+        // 		case 35:
+        // 			rom=pus;
+        // 			size=nf;
+        // 			decrypter_rom(kov3_key);
+        // 			break;
+    case 35://kov100
+        rom=pus;
+        size=nf;
+        hg_kov3=GlobalAlloc(GPTR,size);
+        pus_kov3=(unsigned short*)hg_kov3;
+        {
+            for (int i = 0; i < size/2; i++)
+            {
+                pus_kov3[i] = rom[i^0x3e8aa8]^0xc530;
+            }
+        }
+        memcpy(rom,pus_kov3,size);
+        GlobalFree(hg_kov3);
+        hg_kov3=0;
+        decrypter_rom(kov3_key);
+
+        break;
+    case 36://kov102
+        rom=pus;
+        size=nf;
+        hg_kov3=GlobalAlloc(GPTR,size);
+        pus_kov3=(unsigned short*)hg_kov3;
+        {
+            for (int i = 0; i < size/2; i++)
+            {
+                pus_kov3[i] = rom[i^0x021d37]^0x81d0;
+            }
+        }
+        memcpy(rom,pus_kov3,size);
+        GlobalFree(hg_kov3);
+        hg_kov3=0;
+        decrypter_rom(kov3_key);
+        break;
+    case 37://kov104
+        rom=pus;
+        size=nf;
+        hg_kov3=GlobalAlloc(GPTR,size);
+        pus_kov3=(unsigned short*)hg_kov3;
+        {
+            for (int i = 0; i < size/2; i++)
+            {
+                pus_kov3[i] = rom[i^0x18ec71]^0xb89d;
+            }
+        }
+        memcpy(rom,pus_kov3,size);
+        GlobalFree(hg_kov3);
+        hg_kov3=0;
+        decrypter_rom(kov3_key);
+        break;
+    case 38:
+        rom=pus;
+        size=nf;
+        decrypter_rom(kov2_key);
+        break;
+    case 39:
+        rom=pus;
+        size=nf;
+        decrypter_rom(ddpdoj_key);
+        break;
+    case 40:
+        rom=pus;
+        size=nf;
+        decrypter_rom_encrypt(orleg2_key);
+        break;
+    case 41:
+        rom=pus;
+        size=nf;
+        decrypter_rom_encrypt(m312cn_key);
+        break;
+    case 42:
+        rom=pus;
+        size=nf;
+        decrypter_rom_encrypt(cjddzsp_key);
+        break;
+    case 43:
+        rom=pus;
+        size=nf;
+        decrypter_rom_encrypt(cjdh2_key);
+        break;
+    case 44://kov100
+        rom=pus;
+        size=nf;
+        decrypter_rom_encrypt(kov3_key);
+        hg_kov3=GlobalAlloc(GPTR,size);
+        pus_kov3=(unsigned short*)hg_kov3;
+        {
+            for (int i = 0; i < size/2; i++)
+            {
+                pus_kov3[i] = rom[i^0x3e8aa8]^0xc530;
+            }
+        }
+        memcpy(rom,pus_kov3,size);
+        GlobalFree(hg_kov3);
+        hg_kov3=0;
+        break;
+    case 45://kov102
+        rom=pus;
+        size=nf;
+        decrypter_rom_encrypt(kov3_key);
+        hg_kov3=GlobalAlloc(GPTR,size);
+        pus_kov3=(unsigned short*)hg_kov3;
+        {
+            for (int i = 0; i < size/2; i++)
+            {
+                pus_kov3[i] = rom[i^0x021d37]^0x81d0;
+            }
+        }
+        memcpy(rom,pus_kov3,size);
+        GlobalFree(hg_kov3);
+        hg_kov3=0;
+        break;
+    case 46://kov104
+        rom=pus;
+        size=nf;
+        decrypter_rom_encrypt(kov3_key);
+        hg_kov3=GlobalAlloc(GPTR,size);
+        pus_kov3=(unsigned short*)hg_kov3;
+        {
+            for (int i = 0; i < size/2; i++)
+            {
+                pus_kov3[i] = rom[i^0x18ec71]^0xb89d;
+            }
+        }
+        memcpy(rom,pus_kov3,size);
+        GlobalFree(hg_kov3);
+        hg_kov3=0;
+        break;
+    case 47:
+        rom=pus;
+        size=nf;
+        decrypter_rom_encrypt(kov2_key);
+        break;
+    case 48:
+        rom=pus;
+        size=nf;
+        decrypter_rom_encrypt(ddpdoj_key);
+        break;
+    */
+    case 49:
+        pgm_decrypt_killbld(pus,nf);
+        break;
+
+    case 50:
+        break;
+
+      }
+
+    if(pucRom)
+    {
+        delete[]pucRom;
+        pucRom=0;
+    }
 }
 
 
