@@ -54,13 +54,13 @@
   </ImportGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <OutDir>build\debug\</OutDir>
-    <IntDir>build\debug\</IntDir>
+    <IntDir>build\debug\generated\obj</IntDir>
     <TargetName>PGMTool</TargetName>
     <IgnoreImportLibrary>true</IgnoreImportLibrary>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <OutDir>build\release\</OutDir>
-    <IntDir>build\release\</IntDir>
+    <IntDir>build\release\generated\obj</IntDir>
     <TargetName>PGMTool</TargetName>
     <IgnoreImportLibrary>true</IgnoreImportLibrary>
     <LinkIncremental>false</LinkIncremental>
@@ -80,13 +80,13 @@
     <ClCompile>
       <AdditionalIncludeDirectories>GeneratedFiles\$(ConfigurationName);GeneratedFiles;.;release;/include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <AdditionalOptions>-Zc:rvalueCast -Zc:inline -Zc:strictStrings -Zc:throwingNew -Zc:referenceBinding -Zc:__cplusplus -w34100 -w34189 -w44996 -w44456 -w44457 -w44458 %(AdditionalOptions)</AdditionalOptions>
-      <AssemblerListingLocation>release\</AssemblerListingLocation>
+      <AssemblerListingLocation>build\release\generated\obj\</AssemblerListingLocation>
       <BrowseInformation>false</BrowseInformation>
       <DebugInformationFormat>None</DebugInformationFormat>
       <DisableSpecificWarnings>4577;4467;%(DisableSpecificWarnings)</DisableSpecificWarnings>
       <ExceptionHandling>Sync</ExceptionHandling>
       <LanguageStandard>stdcpp17</LanguageStandard>
-      <ObjectFileName>release\</ObjectFileName>
+      <ObjectFileName>build\release\generated\obj\</ObjectFileName>
       <Optimization>MaxSpeed</Optimization>
       <PreprocessorDefinitions>_WINDOWS;UNICODE;_UNICODE;WIN32;_ENABLE_EXTENDED_ALIGNED_STORAGE;WIN64;NDEBUG;QT_NO_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <PreprocessToFile>false</PreprocessToFile>
@@ -122,29 +122,32 @@
     </ResourceCompile>
     <QtMoc>
       <CompilerFlavor>msvc</CompilerFlavor>
-      <Include>./$(Configuration)/moc_predefs.h</Include>
+      <Include>$(ProjectDir)\build\release\generated\moc\moc_predefs.h</Include>
       <ExecutionDescription>Moc'ing %(Identity)...</ExecutionDescription>
       <DynamicSource>output</DynamicSource>
-      <QtMocDir>$(Configuration)</QtMocDir>
+      <QtMocDir>$(ProjectDir)\build\release\generated\moc</QtMocDir>
       <QtMocFileName>moc_%(Filename).cpp</QtMocFileName>
     </QtMoc>
     <QtUic>
       <ExecutionDescription>Uic'ing %(Identity)...</ExecutionDescription>
-      <QtUicDir>$(ProjectDir)</QtUicDir>
+      <QtUicDir>$(ProjectDir)/build/release/generated/ui</QtUicDir>
       <QtUicFileName>ui_%(Filename).h</QtUicFileName>
     </QtUic>
+    <QtRcc>
+      <QtRccDir>$(QtIntDir)generated\rcc\</QtRccDir>
+    </QtRcc>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <ClCompile>
       <AdditionalIncludeDirectories>GeneratedFiles\$(ConfigurationName);GeneratedFiles;.;debug;/include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <AdditionalOptions>-Zc:rvalueCast -Zc:inline -Zc:strictStrings -Zc:throwingNew -Zc:referenceBinding -Zc:__cplusplus -w34100 -w34189 -w44996 -w44456 -w44457 -w44458 %(AdditionalOptions)</AdditionalOptions>
-      <AssemblerListingLocation>debug\</AssemblerListingLocation>
+      <AssemblerListingLocation>build\debug\generated\obj\</AssemblerListingLocation>
       <BrowseInformation>false</BrowseInformation>
       <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
       <DisableSpecificWarnings>4577;4467;%(DisableSpecificWarnings)</DisableSpecificWarnings>
       <ExceptionHandling>Sync</ExceptionHandling>
       <LanguageStandard>stdcpp17</LanguageStandard>
-      <ObjectFileName>debug\</ObjectFileName>
+      <ObjectFileName>build\debug\generated\obj\</ObjectFileName>
       <Optimization>Disabled</Optimization>
       <PreprocessorDefinitions>_WINDOWS;UNICODE;_UNICODE;WIN32;_ENABLE_EXTENDED_ALIGNED_STORAGE;WIN64;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <PreprocessToFile>false</PreprocessToFile>
@@ -176,34 +179,21 @@
     </ResourceCompile>
     <QtMoc>
       <CompilerFlavor>msvc</CompilerFlavor>
-      <Include>./$(Configuration)/moc_predefs.h</Include>
+      <Include>$(ProjectDir)\build\debug\generated\moc\moc_predefs.h</Include>
       <ExecutionDescription>Moc'ing %(Identity)...</ExecutionDescription>
       <DynamicSource>output</DynamicSource>
-      <QtMocDir>$(Configuration)</QtMocDir>
+      <QtMocDir>$(ProjectDir)\build\debug\generated\moc</QtMocDir>
       <QtMocFileName>moc_%(Filename).cpp</QtMocFileName>
     </QtMoc>
     <QtUic>
       <ExecutionDescription>Uic'ing %(Identity)...</ExecutionDescription>
-      <QtUicDir>$(ProjectDir)</QtUicDir>
+      <QtUicDir>$(ProjectDir)/build/debug/generated/ui</QtUicDir>
       <QtUicFileName>ui_%(Filename).h</QtUicFileName>
     </QtUic>
+    <QtRcc>
+      <QtRccDir>$(QtIntDir)\generated\rcc\</QtRccDir>
+    </QtRcc>
   </ItemDefinitionGroup>
-  <ItemGroup>
-    <ClCompile Include="chexedit.cpp" />
-    <ClCompile Include="chextextedit.cpp" />
-    <ClCompile Include="colorpickerctrl.cpp" />
-    <ClCompile Include="coordinatecalculator.cpp" />
-    <ClCompile Include="ctextedit.cpp" />
-    <ClCompile Include="imagelookup.cpp" />
-    <ClCompile Include="imagewidget.cpp" />
-    <ClCompile Include="main.cpp" />
-    <ClCompile Include="pgmtool.cpp" />
-    <ClCompile Include="Tools\configreader.cpp" />
-  </ItemGroup>
-  <ItemGroup>
-    <QtMoc Include="pgmtool.h">
-    </QtMoc>
-  </ItemGroup>
   <ItemGroup>
     <CustomBuild Include="debug\moc_predefs.h.cbt">
       <FileType>Document</FileType>
@@ -211,47 +201,65 @@
       <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">$(QTDIR)\mkspecs\features\data\dummy.cpp;%(AdditionalInputs)</AdditionalInputs>
       <Command Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">cl -Bx"$(QTDIR)\bin\qmake.exe" -nologo -Zc:wchar_t -FS -Zc:rvalueCast -Zc:inline -Zc:strictStrings -Zc:throwingNew -Zc:referenceBinding -Zc:__cplusplus -Zi -MDd -std:c++17 -W3 -w34100 -w34189 -w44996 -w44456 -w44457 -w44458 -wd4577 -wd4467 -E $(QTDIR)\mkspecs\features\data\dummy.cpp 2&gt;NUL &gt;debug\moc_predefs.h</Command>
       <Message Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Generate moc_predefs.h</Message>
-      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">debug\moc_predefs.h;%(Outputs)</Outputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">build\debug\generated\moc\moc_predefs.h;%(Outputs)</Outputs>
     </CustomBuild>
     <CustomBuild Include="release\moc_predefs.h.cbt">
       <FileType>Document</FileType>
       <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Release|x64'">$(QTDIR)\mkspecs\features\data\dummy.cpp;%(AdditionalInputs)</AdditionalInputs>
       <Command Condition="'$(Configuration)|$(Platform)'=='Release|x64'">cl -Bx"$(QTDIR)\bin\qmake.exe" -nologo -Zc:wchar_t -FS -Zc:rvalueCast -Zc:inline -Zc:strictStrings -Zc:throwingNew -Zc:referenceBinding -Zc:__cplusplus -O2 -MD -std:c++17 -W3 -w34100 -w34189 -w44996 -w44456 -w44457 -w44458 -wd4577 -wd4467 -E $(QTDIR)\mkspecs\features\data\dummy.cpp 2&gt;NUL &gt;release\moc_predefs.h</Command>
       <Message Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Generate moc_predefs.h</Message>
-      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|x64'">release\moc_predefs.h;%(Outputs)</Outputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|x64'">build\release\generated\moc\moc_predefs.h;%(Outputs)</Outputs>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
     </CustomBuild>
   </ItemGroup>
   <ItemGroup>
-    <QtUic Include="coordinatecalculator.ui" />
-    <QtUic Include="imagelookup.ui" />
-    <QtUic Include="pgmtool.ui">
-    </QtUic>
+    <QtRcc Include="resources.qrc" />
   </ItemGroup>
   <ItemGroup>
-    <QtMoc Include="chexedit.h" />
+    <QtUic Include="UI\coordinatecalculator.ui" />
+    <QtUic Include="UI\imagelookup.ui" />
+    <QtUic Include="UI\pgmtool.ui" />
   </ItemGroup>
   <ItemGroup>
-    <QtMoc Include="ctextedit.h" />
+    <ClCompile Include="Source\chexedit.cpp" />
+    <ClCompile Include="Source\chextextedit.cpp" />
+    <ClCompile Include="Source\colorpickerctrl.cpp" />
+    <ClCompile Include="Source\coordinatecalculator.cpp" />
+    <ClCompile Include="Source\ctextedit.cpp" />
+    <ClCompile Include="Source\imagelookup.cpp" />
+    <ClCompile Include="Source\imagewidget.cpp" />
+    <ClCompile Include="Source\main.cpp" />
+    <ClCompile Include="Source\pgmtool.cpp" />
+    <ClCompile Include="Tools\configreader.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <QtMoc Include="custombutton.h" />
+    <QtMoc Include="Source\chexedit.h" />
   </ItemGroup>
   <ItemGroup>
-    <QtMoc Include="colorpickerctrl.h" />
-    <QtMoc Include="Tools\configreader.h" />
-    <QtMoc Include="chextextedit.h" />
-    <ClInclude Include="CommonHeader.h" />
-    <QtMoc Include="coordinatecalculator.h" />
-    <ClInclude Include="FileCache.h" />
-    <QtMoc Include="imagelookup.h" />
-    <QtMoc Include="imagewidget.h" />
+    <QtMoc Include="Source\chextextedit.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <QtMoc Include="Source\colorpickerctrl.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <QtMoc Include="Source\coordinatecalculator.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <QtMoc Include="Source\ctextedit.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <QtMoc Include="Source\custombutton.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Source\FileCache.h" />
     <ClInclude Include="Tools\decrypt_PROM_PGM_1.h" />
     <ClInclude Include="Tools\decrypt_PROM_PGM_2.h" />
+    <ClInclude Include="Tools\DialogManager.h" />
     <ClInclude Include="Tools\StructType.h" />
-  </ItemGroup>
-  <ItemGroup>
-    <QtRcc Include="resources.qrc" />
+    <QtMoc Include="Tools\configreader.h" />
+    <QtMoc Include="Source\pgmtool.h" />
+    <QtMoc Include="Source\imagewidget.h" />
+    <QtMoc Include="Source\imagelookup.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Condition="Exists('$(QtMsBuild)\qt.targets')">

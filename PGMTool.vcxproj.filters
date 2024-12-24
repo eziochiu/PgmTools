@@ -47,88 +47,6 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="chexedit.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="chextextedit.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="colorpickerctrl.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="Tools\configreader.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="coordinatecalculator.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="ctextedit.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="imagelookup.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="imagewidget.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="main.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="pgmtool.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-  </ItemGroup>
-  <ItemGroup>
-    <ClInclude Include="CommonHeader.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="Tools\DialogManager.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="FileCache.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="Tools\StructType.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <QtMoc Include="chexedit.h">
-      <Filter>Header Files</Filter>
-    </QtMoc>
-    <QtMoc Include="chextextedit.h">
-      <Filter>Header Files</Filter>
-    </QtMoc>
-    <QtMoc Include="colorpickerctrl.h">
-      <Filter>Header Files</Filter>
-    </QtMoc>
-    <QtMoc Include="Tools\configreader.h">
-      <Filter>Header Files</Filter>
-    </QtMoc>
-    <QtMoc Include="coordinatecalculator.h">
-      <Filter>Header Files</Filter>
-    </QtMoc>
-    <QtMoc Include="ctextedit.h">
-      <Filter>Header Files</Filter>
-    </QtMoc>
-    <QtMoc Include="custombutton.h">
-      <Filter>Header Files</Filter>
-    </QtMoc>
-    <ClInclude Include="Tools\decrypt_PROM_PGM_1.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="Tools\decrypt_PROM_PGM_2.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <QtMoc Include="imagelookup.h">
-      <Filter>Header Files</Filter>
-    </QtMoc>
-    <QtMoc Include="imagewidget.h">
-      <Filter>Header Files</Filter>
-    </QtMoc>
-    <QtMoc Include="pgmtool.h">
-      <Filter>Header Files</Filter>
-    </QtMoc>
-  </ItemGroup>
-  <ItemGroup>
     <CustomBuild Include="debug\moc_predefs.h.cbt">
       <Filter>Generated Files</Filter>
     </CustomBuild>
@@ -137,25 +55,100 @@
     </CustomBuild>
   </ItemGroup>
   <ItemGroup>
-    <QtUic Include="coordinatecalculator.ui">
-      <Filter>Form Files</Filter>
-    </QtUic>
-    <QtUic Include="imagelookup.ui">
-      <Filter>Form Files</Filter>
-    </QtUic>
-    <QtUic Include="pgmtool.ui">
-      <Filter>Form Files</Filter>
-    </QtUic>
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Image\ic_launcher.png">
-      <Filter>Resource Files</Filter>
-    </None>
     <QtRcc Include="resources.qrc">
       <Filter>Resource Files</Filter>
     </QtRcc>
   </ItemGroup>
   <ItemGroup>
-    <ResourceCompile Include="G:\github\PgmToolsNewVersion\PGMTool_resource.rc" />
+    <QtUic Include="UI\coordinatecalculator.ui">
+      <Filter>Form Files</Filter>
+    </QtUic>
+    <QtUic Include="UI\imagelookup.ui">
+      <Filter>Form Files</Filter>
+    </QtUic>
+    <QtUic Include="UI\pgmtool.ui">
+      <Filter>Form Files</Filter>
+    </QtUic>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="Source\chexedit.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\chextextedit.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\colorpickerctrl.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\coordinatecalculator.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\ctextedit.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\imagelookup.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\imagewidget.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\main.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\pgmtool.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Tools\configreader.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <QtMoc Include="Source\chexedit.h">
+      <Filter>Header Files</Filter>
+    </QtMoc>
+    <QtMoc Include="Source\chextextedit.h">
+      <Filter>Header Files</Filter>
+    </QtMoc>
+    <QtMoc Include="Source\colorpickerctrl.h">
+      <Filter>Header Files</Filter>
+    </QtMoc>
+    <QtMoc Include="Source\coordinatecalculator.h">
+      <Filter>Header Files</Filter>
+    </QtMoc>
+    <QtMoc Include="Source\ctextedit.h">
+      <Filter>Header Files</Filter>
+    </QtMoc>
+    <QtMoc Include="Source\custombutton.h">
+      <Filter>Header Files</Filter>
+    </QtMoc>
+    <QtMoc Include="Source\imagelookup.h">
+      <Filter>Header Files</Filter>
+    </QtMoc>
+    <QtMoc Include="Source\imagewidget.h">
+      <Filter>Header Files</Filter>
+    </QtMoc>
+    <QtMoc Include="Source\pgmtool.h">
+      <Filter>Header Files</Filter>
+    </QtMoc>
+    <QtMoc Include="Tools\configreader.h">
+      <Filter>Header Files</Filter>
+    </QtMoc>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Source\FileCache.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Tools\decrypt_PROM_PGM_1.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Tools\decrypt_PROM_PGM_2.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Tools\DialogManager.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Tools\StructType.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>
