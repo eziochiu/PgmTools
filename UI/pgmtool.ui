@@ -1862,23 +1862,23 @@
   <customwidget>
    <class>CHexEdit</class>
    <extends>QLineEdit</extends>
-   <header location="global">chexedit.h</header>
+   <header location="global">Source/chexedit.h</header>
   </customwidget>
   <customwidget>
    <class>CTextEdit</class>
    <extends>QTextEdit</extends>
-   <header location="global">ctextedit.h</header>
+   <header location="global">Source/ctextedit.h</header>
   </customwidget>
   <customwidget>
    <class>ColorPickerCtrl</class>
    <extends>QWidget</extends>
-   <header location="global">colorpickerctrl.h</header>
+   <header location="global">Source/colorpickerctrl.h</header>
    <container>1</container>
   </customwidget>
   <customwidget>
    <class>CHexTextEdit</class>
    <extends>QTextEdit</extends>
-   <header location="global">chextextedit.h</header>
+   <header location="global">Source/chextextedit.h</header>
   </customwidget>
  </customwidgets>
  <resources/>

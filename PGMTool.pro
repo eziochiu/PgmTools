@@ -22,39 +22,41 @@ RCC_DIR = $$DESTDIR/generated/rcc
 UI_DIR = $$DESTDIR/generated/ui
 
 SOURCES += \
-    Tools/configreader.cpp \
-    chexedit.cpp \
-    chextextedit.cpp \
-    colorpickerctrl.cpp \
-    coordinatecalculator.cpp \
-    ctextedit.cpp \
-    imagelookup.cpp \
-    imagewidget.cpp \
-    main.cpp \
-    pgmtool.cpp
+    Source/chexedit.cpp \
+    Source/chextextedit.cpp \
+    Source/colorpickerctrl.cpp \
+    Source/coordinatecalculator.cpp \
+    Source/ctextedit.cpp \
+    Source/imagelookup.cpp \
+    Source/imagewidget.cpp \
+    Source/main.cpp \
+    Source/pgmtool.cpp \
+    Tools/configreader.cpp
 
 HEADERS += \
-    CommonHeader.h \
-    FileCache.h \
+    SourceCommonHeader.h \
+    Source/FileCache.h \
+    Source/CommonHeader.h \
+    Source/FileCache.h \
+    Source/chexedit.h \
+    Source/chextextedit.h \
+    Source/colorpickerctrl.h \
+    Source/coordinatecalculator.h \
+    Source/ctextedit.h \
+    Source/custombutton.h \
+    Source/imagelookup.h \
+    Source/imagewidget.h \
+    Source/pgmtool.h \
     Tools/DialogManager.h \
     Tools/StructType.h \
     Tools/configreader.h \
     Tools/decrypt_PROM_PGM_1.h \
-    Tools/decrypt_PROM_PGM_2.h \
-    chexedit.h \
-    chextextedit.h \
-    colorpickerctrl.h \
-    coordinatecalculator.h \
-    ctextedit.h \
-    custombutton.h \
-    imagelookup.h \
-    imagewidget.h \
-    pgmtool.h
+    Tools/decrypt_PROM_PGM_2.h
 
 FORMS += \
-    coordinatecalculator.ui \
-    imagelookup.ui \
-    pgmtool.ui
+    UI/coordinatecalculator.ui \
+    UI/imagelookup.ui \
+    UI/pgmtool.ui
 
 # Default rules for deployment.
 qnx: target.path = /tmp/$${TARGET}/bin

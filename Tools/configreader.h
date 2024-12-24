@@ -6,7 +6,7 @@
 #include <QString>
 #include <QMap>
 #include <QList>
-#include "CommonHeader.h"
+#include "Source/CommonHeader.h"
 
 class ConfigReader : public QObject
 {
