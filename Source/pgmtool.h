@@ -96,6 +96,7 @@ private slots:
 
     void on_pushButton_3_clicked();
 
+
 protected:
     bool eventFilter(QObject *obj, QEvent *event) override;
     void setupKeyboardEvents();

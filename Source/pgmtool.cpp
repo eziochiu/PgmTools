@@ -13,6 +13,7 @@
 #include <QStandardItem>
 #include "imagelookup.h"
 #include <QFileDialog>
+#include "Source/encrypted_decrypted_rom.h"
 
 #pragma execution_character_set("utf-8")
 
@@ -1535,7 +1536,8 @@ void PGMTool::on_imagesRoleCheck_clicked(bool checked)
 //加解密工具
 void PGMTool::on_action_triggered()
 {
-
+    encrypted_decrypted_ROM edr(this);
+    edr.exec();
 }
 
 //添加voice工具
@@ -1549,4 +1551,7 @@ void PGMTool::on_pushButton_3_clicked()
 {
     DialogManager::showDialog(coordinateDialog, "坐标查看器", this);
 }
+
+
+
 

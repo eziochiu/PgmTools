@@ -27,6 +27,7 @@ SOURCES += \
     Source/colorpickerctrl.cpp \
     Source/coordinatecalculator.cpp \
     Source/ctextedit.cpp \
+    Source/encrypted_decrypted_rom.cpp \
     Source/imagelookup.cpp \
     Source/imagewidget.cpp \
     Source/main.cpp \
@@ -34,6 +35,7 @@ SOURCES += \
     Tools/configreader.cpp
 
 HEADERS += \
+    Source/encrypted_decrypted_rom.h \
     SourceCommonHeader.h \
     Source/FileCache.h \
     Source/CommonHeader.h \
@@ -54,6 +56,7 @@ HEADERS += \
     Tools/decrypt_PROM_PGM_2.h
 
 FORMS += \
+    Source/encrypted_decrypted_rom.ui \
     UI/coordinatecalculator.ui \
     UI/imagelookup.ui \
     UI/pgmtool.ui

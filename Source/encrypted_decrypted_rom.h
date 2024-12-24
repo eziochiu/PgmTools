@@ -1,0 +1,33 @@
+#ifndef ENCRYPTED_DECRYPTED_ROM_H
+#define ENCRYPTED_DECRYPTED_ROM_H
+
+#include <QDialog>
+
+namespace Ui {
+class encrypted_decrypted_ROM;
+}
+
+class encrypted_decrypted_ROM : public QDialog
+{
+    Q_OBJECT
+
+public:
+    explicit encrypted_decrypted_ROM(QWidget *parent = nullptr);
+    ~encrypted_decrypted_ROM();
+
+private slots:
+    void on_pushButton_clicked();
+
+    void on_pushButton_2_clicked();
+
+    void on_comboBox_activated(int index);
+
+    void on_comboBox_currentIndexChanged(int index);
+
+
+
+private:
+    Ui::encrypted_decrypted_ROM *ui;
+};
+
+#endif // ENCRYPTED_DECRYPTED_ROM_H
