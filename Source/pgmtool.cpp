@@ -13,7 +13,7 @@
 #include <QStandardItem>
 #include "imagelookup.h"
 #include <QFileDialog>
-#include "Source/encrypted_decrypted_rom.h"
+
 
 #pragma execution_character_set("utf-8")
 
@@ -139,6 +139,9 @@ PGMTool::~PGMTool()
     }
     if (coordinateDialog) {
         delete coordinateDialog;
+    }
+    if (pedr) {
+        delete pedr;
     }
 }
 
@@ -1536,8 +1539,7 @@ void PGMTool::on_imagesRoleCheck_clicked(bool checked)
 //加解密工具
 void PGMTool::on_action_triggered()
 {
-    encrypted_decrypted_ROM *pedr;
-    //pedr->exec();
+
 
     DialogManager::showDialog(pedr, "加解密工具", this);
 }

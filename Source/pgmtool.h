@@ -7,6 +7,7 @@
 #include "imagelookup.h"
 #include "coordinatecalculator.h"
 #include "Tools/DialogManager.h"
+#include "Source/encrypted_decrypted_rom.h"
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -123,6 +124,7 @@ private:
     void normalColorSelected(const QColor &color, int index);
     ImageLookup *imageLook = nullptr;
     CoordinateCalculator *coordinateDialog = nullptr;
+    encrypted_decrypted_ROM *pedr=nullptr;
     void OutportPalFile();
     void ImportPalFile();
     void WritePalHex();
