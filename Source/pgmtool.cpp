@@ -1536,8 +1536,10 @@ void PGMTool::on_imagesRoleCheck_clicked(bool checked)
 //加解密工具
 void PGMTool::on_action_triggered()
 {
-    encrypted_decrypted_ROM edr(this);
-    edr.exec();
+    encrypted_decrypted_ROM *pedr;
+    //pedr->exec();
+
+    DialogManager::showDialog(pedr, "加解密工具", this);
 }
 
 //添加voice工具
