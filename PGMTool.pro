@@ -32,7 +32,8 @@ SOURCES += \
     Source/imagewidget.cpp \
     Source/main.cpp \
     Source/pgmtool.cpp \
-    Tools/configreader.cpp
+    Tools/configreader.cpp \
+    Tools/dragdroplineedit.cpp
 
 HEADERS += \
     Source/encrypted_decrypted_rom.h \
@@ -53,7 +54,8 @@ HEADERS += \
     Tools/StructType.h \
     Tools/configreader.h \
     Tools/decrypt_PROM_PGM_1.h \
-    Tools/decrypt_PROM_PGM_2.h
+    Tools/decrypt_PROM_PGM_2.h \
+    Tools/dragdroplineedit.h
 
 FORMS += \
     UI/encrypted_decrypted_rom.ui \
