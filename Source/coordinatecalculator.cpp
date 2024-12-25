@@ -2,7 +2,7 @@
 #include "ui_coordinatecalculator.h"
 #include "pgmtool.h"
 #include "FileCache.h"
-#include "ImageWidget.h"
+#include "imagewidget.h"
 #include <QEvent>
 
 CoordinateCalculator::CoordinateCalculator(QWidget *parent)
@@ -14,7 +14,24 @@ CoordinateCalculator::CoordinateCalculator(QWidget *parent)
     ui->fatherView->setBorderVisible(true);
     ui->k_imageView->setCrossLineVisible(true);
     ui->showCenterCheck->setChecked(true);
+    //k_imageView安装事件触发器
+    ui->k_imageView->setFocusPolicy(Qt::StrongFocus);
+    ui->k_imageView->installEventFilter(this);
+    ui->k_imageView->setFocusPolicy(Qt::StrongFocus);
+    ui->k_imageView->setAttribute(Qt::WA_Hover);
+
     OnUpdateView();
+
+    QVector<QColor> colors = { QColor(255, 0, 0) };
+    ui->CenterColorWidget->setColorButtonCount(1, 1, colors);
+
+    connect(ui->CenterColorWidget, &ColorPickerCtrl::colorSelected, this, &CoordinateCalculator::centerColorWidgetSelected);
+}
+
+void CoordinateCalculator::centerColorWidgetSelected(const QColor& color, int index)
+{
+    ui->CenterColorWidget->updateButtonColor(color, index);
+    ui->k_imageView->setCenterColor(color);
 }
 
 CoordinateCalculator::~CoordinateCalculator()
@@ -29,87 +46,50 @@ void CoordinateCalculator::OnUpdateView()
     updateView(true);
 }
 
-void CoordinateCalculator::updateView(bool flush)
-{
+void CoordinateCalculator::updateView(bool flush) {
     if (!flush) return;
 
-    Kov_Img_Packges imagePack = m_mainWindow->imagePack;
     RoleDisplay role = m_mainWindow->getCurrentRoleDisplay();
     GameDisplay game = m_mainWindow->getCurrentGameDisplay();
-    INT32 index = m_mainWindow->getCurrentSel();
-    Kov_Role roleInfo = m_mainWindow->character;
+    INT32 Base_Index = 0, Arom_Index = 0;
 
-    Kov_OBJs objInfo = m_mainWindow->objs;
-
-    INT32 Base_Index = 0;
-    INT32 Arom_Index = 0;
-    INT32 ImageCount = 0;
-    INT32 imageWidth = 0;
-    INT32 imageHeight = 0;
-    if (m_mainWindow->isObjLooking)
-    {
-        if (const auto* kovObj = std::get_if<PGM1_OBJ>(&objInfo)) {
-            Base_Index = kovObj->Base_Index;
-            const Kov1_ImgPack* pack = std::get_if<Kov1_ImgPack>(&imagePack);
-            ImageCount = pack->ImgCnt - 1;
-        }
-        else if (const auto* kovObj = std::get_if<PGM2_OBJ>(&objInfo)) {
-            Base_Index = kovObj->pBromIndex;
-            Arom_Index = kovObj->pAromIndex;
-            const PGM2_ImgPack* pack = std::get_if<PGM2_ImgPack>(&imagePack);
-            ImageCount = pack->ImgCnt - 1;
-        }
-    }
-    else
-    {
-        if (const auto* kovRole = std::get_if<KOV1_Role_Struc>(&roleInfo)) {
-            Base_Index = kovRole->Base_Index;
-            const Kov1_ImgPack* pack = std::get_if<Kov1_ImgPack>(&imagePack);
-            ImageCount = pack->ImgCnt - 1;
-        }
-        else if (const auto* kovRole = std::get_if<KOV2_Role_Struc>(&roleInfo)) {
-            Base_Index = kovRole->Base_Index;
-            const Kov1_ImgPack* pack = std::get_if<Kov1_ImgPack>(&imagePack);
-            ImageCount = pack->ImgCnt - 1;
-        }
-        else if (const auto* kovRole = std::get_if<PGM2Role>(&roleInfo)) {
-            Base_Index = kovRole->pBrom;
-            Arom_Index = kovRole->pArom;
-            const PGM2_ImgPack* pack = std::get_if<PGM2_ImgPack>(&imagePack);
-            ImageCount = pack->ImgCnt - 1;
-        }
-        else if (const auto* kovRole = std::get_if<KOV2nl_Role_Struc>(&roleInfo)) {
-            Base_Index = kovRole->pBrom;
-            Arom_Index = kovRole->pArom;
-            const PGM2_ImgPack* pack = std::get_if<PGM2_ImgPack>(&imagePack);
-            ImageCount = pack->ImgCnt - 1;
-        }
+    // 获取索引
+    if (m_mainWindow->isObjLooking) {
+        std::visit([&](const auto& obj) {
+            using ObjType = std::decay_t<decltype(obj)>;
+            if constexpr (std::is_same_v<ObjType, PGM1_OBJ>) {
+                Base_Index = obj.Base_Index;
+            }
+            else if constexpr (std::is_same_v<ObjType, PGM2_OBJ>) {
+                Base_Index = obj.pBromIndex;
+                Arom_Index = obj.pAromIndex;
+            }
+        }, m_mainWindow->objs);
+    } else {
+        std::visit([&](const auto& role) {
+            using RoleType = std::decay_t<decltype(role)>;
+            if constexpr (std::is_same_v<RoleType, KOV1_Role_Struc> || std::is_same_v<RoleType, KOV2_Role_Struc>) {
+                Base_Index = role.Base_Index;
+            }
+            else if constexpr (std::is_same_v<RoleType, PGM2Role> || std::is_same_v<RoleType, KOV2nl_Role_Struc>) {
+                Base_Index = role.pBrom;
+                Arom_Index = role.pArom;
+            }
+        }, m_mainWindow->character);
     }
 
+    // 获取图片信息
     m_palArray = m_mainWindow->PalHexArray;
-
-    if (const auto* image = std::get_if<Kov1_ImgList>(&(m_mainWindow->getCurrentImageList()))) {
-        imageInfo = Cache::FileCache::GetInstance().GetImage(image->BromPtr, image->width, image->height, game, KOVSWAPNOADDR(Base_Index), game.gameType);
-        imageWidth = image->width * 8;
-        imageHeight = image->height;
-    }
-    else if (const auto* image = std::get_if<Kov2_ImgList>(&(m_mainWindow->getCurrentImageList()))) {
-        imageInfo = Cache::FileCache::GetInstance().GetImage(image->BromPtr, image->width, image->height, game, KOVSWAPNOADDR(Base_Index), game.gameType);
-        imageWidth = image->width * 8;
-        imageHeight = image->height;
-    }
-    else if (const auto* image = std::get_if<PGM2_Image_List>(&(m_mainWindow->getCurrentImageList()))) {
-        imageInfo = Cache::FileCache::GetInstance().GetPGM2Image(game, *image, Base_Index, Arom_Index, m_palArray);
-        if (game.gameType == PGM2 || game.gameType == PGM2_TYPE2)
-        {
-            imageWidth = ((image->pic_wh << 0x16) >> 0x1a) << 5;
-            imageHeight = (image->pic_wh << 0xd) >> 0x17;
+    imageInfo = std::visit([&](const auto& image) -> BMPImageInfo {
+        using ImageType = std::decay_t<decltype(image)>;
+        if constexpr (std::is_same_v<ImageType, Kov1_ImgList> || std::is_same_v<ImageType, Kov2_ImgList>) {
+            return Cache::FileCache::GetInstance().GetImage(image.BromPtr,image.width,image.height,game,KOVSWAPNOADDR(Base_Index),game.gameType);
         }
-        else {
-            imageWidth = ((image->pic_wh << 0x17) >> 0x1a) << 5;
-            imageHeight = (image->pic_wh << 0xe) >> 0x17;
+        else if constexpr (std::is_same_v<ImageType, PGM2_Image_List>) {
+            return Cache::FileCache::GetInstance().GetPGM2Image(game, image,Base_Index,Arom_Index,m_palArray);
         }
-    }
+        return BMPImageInfo{};
+    }, m_mainWindow->getCurrentImageList());
 
     DrawOneImage(imageInfo, m_palArray, ui->k_imageView);
     INT32 current = m_mainWindow->getCurrentSel();
@@ -117,73 +97,68 @@ void CoordinateCalculator::updateView(bool flush)
     showCurrentAddress(current);
 }
 
-void CoordinateCalculator::updateInfo(int current)
-{
-    // 更新ID显示
+void CoordinateCalculator::updateImagePostion() {
+    DrawOneImage(imageInfo, m_palArray, ui->k_imageView);
+    INT32 current = m_mainWindow->getCurrentSel();
+    updateInfo(current);
+}
+
+void CoordinateCalculator::updateInfo(int current) {
     ui->k_IDLine->setText(QString("%1").arg(current, 3, 10, QChar('0')));
 
-    // 更新坐标显示
+    auto updateCoordinateText = [](const auto& coords, int index, QLineEdit* lineEdit) {
+        std::visit([lineEdit](const auto& coord) {
+            using CoordType = std::decay_t<decltype(coord)>;
+            if constexpr (std::is_same_v<CoordType, KOV1CoordinateInfo>) {
+                QString coor = QString("%1,%2").arg(coord.x, 4, 16, QChar('0')).arg(coord.y, 4, 16, QChar('0'));
+                lineEdit->setText(coor);
+            }
+        }, coords[index]);
+    };
+
     if (!m_coordinateInfos.empty()) {
-        if (auto* coordinateInfo = std::get_if<KOV1CoordinateInfo>(&m_coordinateInfos[current])) {
-            QString coor = QString("%1,%2").arg(coordinateInfo->x, 4, 16, QChar('0'))
-            .arg(coordinateInfo->y, 4, 16, QChar('0'));
-            ui->k_CurrenttLine->setText(coor);
-        }
+        updateCoordinateText(m_coordinateInfos, current, ui->k_CurrenttLine);
     }
 
     if (!m_coordinateInfosCopy.empty()) {
-        if (auto* coordinateInfo = std::get_if<KOV1CoordinateInfo>(&m_coordinateInfosCopy[current])) {
-            QString coor = QString("%1,%2").arg(coordinateInfo->x, 4, 16, QChar('0'))
-            .arg(coordinateInfo->y, 4, 16, QChar('0'));
-            ui->k_DefaultLine->setText(coor);
-        }
+        updateCoordinateText(m_coordinateInfosCopy, current, ui->k_DefaultLine);
     }
 }
 
-void CoordinateCalculator::showCurrentAddress(int current)
-{
-    // TODO: 从父窗口获取地址信息
-    QString address;
-    uint32_t baseAddr = 0;
+void CoordinateCalculator::showCurrentAddress(int current) {
+    UINT32 baseAddr = 0;
 
-    if (m_mainWindow->isObjLooking)
-    {
-        Kov_OBJs objInfo = m_mainWindow->objs;
-        if (const auto* pgm1Obj = std::get_if<PGM1_OBJ>(&objInfo))
-        {
-            baseAddr = pgm1Obj->Origin_Array == 0 ? 0 : KOVSWAP(pgm1Obj->Origin_Array);
-        }
-        else if (const auto* pgm2Obj = std::get_if<PGM2_OBJ>(&objInfo))
-        {
-            baseAddr = pgm2Obj->Origin_Array == 0 ? 0 : PGM2ADDRESS(pgm2Obj->Origin_Array);
-        }
-    }
-    else
-    {
-        Kov_Role roleInfo = m_mainWindow->character;
-        if (const auto* kovRole = std::get_if<KOV1_Role_Struc>(&roleInfo))
-        {
-            baseAddr = KOVSWAP(kovRole->Origin_Array);
-        }
-        else if (const auto* kovRole = std::get_if<KOV2_Role_Struc>(&roleInfo))
-        {
-            RoleDisplay role = m_mainWindow->getCurrentRoleDisplay();
-            baseAddr = role.roleOrgin;
-        }
-        else if (const auto* kovRole = std::get_if<PGM2Role>(&roleInfo))
-        {
-            baseAddr = PGM2ADDRESS(kovRole->pImageAxisTbl);
-        }
-        else if (const auto* kovRole = std::get_if<KOV2nl_Role_Struc>(&roleInfo))
-        {
-            baseAddr = PGM2ADDRESS(kovRole->Origin_Array);
-        }
+    if (m_mainWindow->isObjLooking) {
+        std::visit([&](const auto& obj) {
+            using ObjType = std::decay_t<decltype(obj)>;
+            if constexpr (std::is_same_v<ObjType, PGM1_OBJ>) {
+                baseAddr = obj.Origin_Array == 0 ? 0 : KOVSWAP(obj.Origin_Array);
+            }
+            else if constexpr (std::is_same_v<ObjType, PGM2_OBJ>) {
+                baseAddr = obj.Origin_Array == 0 ? 0 : PGM2ADDRESS(obj.Origin_Array);
+            }
+        }, m_mainWindow->objs);
+    } else {
+        std::visit([&](const auto& role) {
+            using RoleType = std::decay_t<decltype(role)>;
+            if constexpr (std::is_same_v<RoleType, KOV1_Role_Struc>) {
+                baseAddr = KOVSWAP(role.Origin_Array);
+            }
+            else if constexpr (std::is_same_v<RoleType, KOV2_Role_Struc>) {
+                RoleDisplay roleDisplay = m_mainWindow->getCurrentRoleDisplay();
+                baseAddr = roleDisplay.roleOrgin;
+            }
+            else if constexpr (std::is_same_v<RoleType, PGM2Role>) {
+                baseAddr = PGM2ADDRESS(role.pImageAxisTbl);
+            }
+            else if constexpr (std::is_same_v<RoleType, KOV2nl_Role_Struc>) {
+                baseAddr = PGM2ADDRESS(role.Origin_Array);
+            }
+        }, m_mainWindow->character);
     }
 
-    uint32_t finalAddr = baseAddr + current * (baseAddr == 0 ? 0 : 4);
-    address = QString("%1").arg(finalAddr, 0, 16).toUpper();
-
-    ui->k_AddressLine->setText(address);
+    UINT32 finalAddr = baseAddr + current * (baseAddr == 0 ? 0 : 4);
+    ui->k_AddressLine->setText(QString("%1").arg(finalAddr, 0, 16).toUpper());
 }
 
 bool CoordinateCalculator::pointInRect(const QPoint& point, const QRect& rect)
@@ -215,7 +190,7 @@ bool CoordinateCalculator::eventFilter(QObject *watched, QEvent *event)
                 if (auto* coordinateInfo = std::get_if<KOV1CoordinateInfo>(&m_coordinateInfos[current])) {
                     coordinateInfo->x = m_lastXFix + (m_lastMousePos.x() - mouseEvent->pos().x());
                     coordinateInfo->y = m_lastYFix + (m_lastMousePos.y() - mouseEvent->pos().y());
-                    updateView(true);
+                    updateImagePostion();
                 }
             }
             break;
@@ -254,7 +229,7 @@ void CoordinateCalculator::keyPressEvent(QKeyEvent *event)
             QDialog::keyPressEvent(event);
             return;
         }
-        updateView(true);
+        updateImagePostion();
     }
 }
 
@@ -316,6 +291,6 @@ void CoordinateCalculator::on_outputBtn_pressed()
 
 void CoordinateCalculator::on_showCenterCheck_stateChanged(int state)
 {
-
+    ui->k_imageView->setShowCenter(state);
 }
 

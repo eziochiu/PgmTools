@@ -61,7 +61,8 @@ private:
     void updateInfo(int current);
     void showCurrentAddress(int current);
     void DrawOneImage(BMPImageInfo& imageInfo, const std::vector<uint16_t>& palArray, ImageWidget* widget);
-
+    void updateImagePostion();
+    void centerColorWidgetSelected(const QColor& color, int index);
 };
 
 #endif // COORDINATECALCULATOR_H

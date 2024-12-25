@@ -65,6 +65,13 @@ void ImageWidget::paintEvent(QPaintEvent* event)
     QPainter painter(this);
     painter.setRenderHint(QPainter::Antialiasing);
 
+    int tenCenterX = rect().width() / 2 - m_borderWidth;
+    int tenCenterY = rect().height() / 2 - m_borderWidth;
+    int crossSize = 10;
+
+    QRect crossRect(tenCenterX - crossSize, tenCenterY - crossSize, crossSize * 2, crossSize * 2);
+    painter.fillRect(crossRect, palette().color(QPalette::Window));
+
     // 计算图片的目标区域和中心点坐标
     QRect targetRect;
     QPoint centerPoint = rect().center();
@@ -72,10 +79,10 @@ void ImageWidget::paintEvent(QPaintEvent* event)
     if (!m_pixmap.isNull()) {
         targetRect = m_pixmap.rect();
         QPoint targetCenter;
-        int centerX = rect().width() / 2;
-        int centerY = rect().height() / 2;
-        int imageX = centerX + m_pixmap.width()/2;  // 先减去图片一半宽度
-        int imageY = centerY + m_pixmap.height()/2; // 先减去图片一半高度
+        int centerX = rect().width() / 2 - 2 * m_borderWidth;
+        int centerY = rect().height() / 2 - 2 * m_borderWidth;
+        int imageX = centerX + m_pixmap.width()/2;
+        int imageY = centerY + m_pixmap.height()/2;
         imageX -= m_offset.x();
         imageY -= m_offset.y();
         targetCenter.setX(imageX);
@@ -89,19 +96,16 @@ void ImageWidget::paintEvent(QPaintEvent* event)
         targetRect = rect();
     }
 
-    // 其余绘制代码保持不变
     QColor themeColor = getThemeColor();
 
     if (m_showBorder) {
-        QPen pen(m_useCustomBorderColor ? m_customBorderColor : themeColor,
-                 m_borderWidth);
+        QPen pen(m_useCustomBorderColor ? m_customBorderColor : themeColor, m_borderWidth);
         painter.setPen(pen);
         painter.drawRect(targetRect);
     }
 
     if (m_showCrossLine) {
-        QPen pen(m_useCustomCrossLineColor ? m_customCrossLineColor : themeColor,
-                 m_crossLineWidth);
+        QPen pen(m_useCustomCrossLineColor ? m_customCrossLineColor : themeColor, m_crossLineWidth);
         QVector<qreal> dashes;
         dashes << 2 << 2;
         pen.setDashPattern(dashes);
@@ -112,6 +116,14 @@ void ImageWidget::paintEvent(QPaintEvent* event)
         painter.drawLine(0, centerPoint.y(), width(), centerPoint.y());
         painter.drawLine(centerPoint.x(), 0, centerPoint.x(), height());
     }
+
+    // 画十字准星
+
+    QPen pen(m_showCenter ? m_centerColor : Qt::transparent, 1);
+    painter.setPen(pen);
+
+    painter.drawLine(tenCenterX - crossSize, tenCenterY, tenCenterX + crossSize, tenCenterY);
+    painter.drawLine(tenCenterX, tenCenterY - crossSize, tenCenterX, tenCenterY + crossSize);
 }
 
 // 当主题改变时更新颜色
