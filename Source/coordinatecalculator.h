@@ -15,6 +15,13 @@ public:
     explicit CoordinateCalculator(QWidget *parent = nullptr);
     ~CoordinateCalculator();
 
+private slots:
+    void on_recoverBtn_pressed();
+
+    void on_recoverAllBtn_pressed();
+
+    void on_outputBtn_pressed();
+
 private:
     Ui::CoordinateCalculator *ui;
 };

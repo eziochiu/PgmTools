@@ -2,7 +2,6 @@
 #define IMAGEWIDGET_H
 
 #include <QWidget>
-#include <QPainter>
 #include <QPixmap>
 
 class ImageWidget : public QWidget
@@ -11,13 +10,30 @@ class ImageWidget : public QWidget
 
 public:
     explicit ImageWidget(QWidget *parent = nullptr);
+
     void setImage(const QPixmap& pixmap);
+    void setBorderVisible(bool visible);
+    void setCrossLineVisible(bool visible);
+    void setBorderColor(const QColor& color);
+    void setCrossLineColor(const QColor& color);
+    void setBorderWidth(double width);
+    void setCrossLineWidth(double width);
 
 protected:
     void paintEvent(QPaintEvent* event) override;
+    void changeEvent(QEvent *event) override;
+    QColor getThemeColor() const;
 
 private:
     QPixmap m_pixmap;
+    bool m_showBorder{false};
+    bool m_showCrossLine{false};
+    QColor m_customBorderColor{Qt::black};
+    QColor m_customCrossLineColor{Qt::black};
+    bool m_useCustomBorderColor{false};
+    bool m_useCustomCrossLineColor{false};
+    double m_borderWidth{1};
+    double m_crossLineWidth{1};
 };
 
 #endif // IMAGEWIDGET_H
