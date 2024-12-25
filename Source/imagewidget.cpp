@@ -65,11 +65,19 @@ void ImageWidget::paintEvent(QPaintEvent* event)
     QPainter painter(this);
     painter.setRenderHint(QPainter::Antialiasing);
 
-    // 计算图片的目标区域
+    // 计算图片的目标区域和中心点坐标
     QRect targetRect;
+    QPoint centerPoint = rect().center();
+
     if (!m_pixmap.isNull()) {
         targetRect = m_pixmap.rect();
-        targetRect.moveCenter(rect().center());
+
+        // 将图片中心点放在(0,0)位置，然后应用坐标偏移
+        QPoint targetCenter;
+        targetCenter.setX(centerPoint.x() - m_offset.x());  // 需要添加 m_offset 成员变量
+        targetCenter.setY(centerPoint.y() - m_offset.y());
+
+        targetRect.moveCenter(targetCenter);
 
         // 绘制图片
         painter.drawPixmap(targetRect.topLeft(), m_pixmap);
@@ -77,10 +85,9 @@ void ImageWidget::paintEvent(QPaintEvent* event)
         targetRect = rect();
     }
 
-    // 获取主题颜色
+    // 其余绘制代码保持不变
     QColor themeColor = getThemeColor();
 
-    // 绘制边框
     if (m_showBorder) {
         QPen pen(m_useCustomBorderColor ? m_customBorderColor : themeColor,
                  m_borderWidth);
@@ -88,20 +95,18 @@ void ImageWidget::paintEvent(QPaintEvent* event)
         painter.drawRect(targetRect);
     }
 
-    // 绘制十字线
     if (m_showCrossLine) {
-        QPen pen(m_useCustomCrossLineColor ? m_customCrossLineColor : themeColor, m_crossLineWidth);
+        QPen pen(m_useCustomCrossLineColor ? m_customCrossLineColor : themeColor,
+                 m_crossLineWidth);
         QVector<qreal> dashes;
-        dashes << 2 << 2;  // 2像素线段，2像素空白
+        dashes << 2 << 2;
         pen.setDashPattern(dashes);
         pen.setWidth(m_crossLineWidth);
         painter.setPen(pen);
 
-        int centerX = targetRect.center().x();
-        int centerY = targetRect.center().y();
-
-        painter.drawLine(targetRect.left(), centerY, targetRect.right(), centerY);
-        painter.drawLine(centerX, targetRect.top(), centerX, targetRect.bottom());
+        // 十字线始终保持在widget中心
+        painter.drawLine(0, centerPoint.y(), width(), centerPoint.y());
+        painter.drawLine(centerPoint.x(), 0, centerPoint.x(), height());
     }
 }
 

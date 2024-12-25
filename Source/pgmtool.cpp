@@ -594,6 +594,9 @@ void PGMTool::updateImageLookUpWindow(bool resetWeapon)
 
         imageLook->OnUpdateView();
     }
+    if (coordinateDialog) {
+        coordinateDialog->OnUpdateView();
+    }
 }
 
 INT32 PGMTool::getCurrentSel() const {

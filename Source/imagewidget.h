@@ -10,7 +10,7 @@ class ImageWidget : public QWidget
 
 public:
     explicit ImageWidget(QWidget *parent = nullptr);
-
+    QPoint m_offset;
     void setImage(const QPixmap& pixmap);
     void setBorderVisible(bool visible);
     void setCrossLineVisible(bool visible);
@@ -18,6 +18,14 @@ public:
     void setCrossLineColor(const QColor& color);
     void setBorderWidth(double width);
     void setCrossLineWidth(double width);
+    void setOffset(const QPoint& offset) {
+        m_offset = offset;
+        update();
+    }
+    void setOffset(int x, int y) {
+        m_offset = QPoint(x, y);
+        update();
+    }
 
 protected:
     void paintEvent(QPaintEvent* event) override;
