@@ -1,6 +1,10 @@
 #include "Tools/StructType.h"
 #include "Source/CommonHeader.h"
 
+
+
+
+
 #define BIT(x,n) (((x)>>(n))&1)
 #define BITSWAP16(val,B15,B14,B13,B12,B11,B10,B9,B8,B7,B6,B5,B4,B3,B2,B1,B0) \
 ((BIT(val,B15) << 15) | (BIT(val,B14) << 14) | (BIT(val,B13) << 13) | (BIT(val,B12) << 12) | \
@@ -376,9 +380,12 @@ int rot_group(int address, const int* group);
 
 
 
-UINT size=0;
-UINT16 *rom;
-void decrypter_rom(UINT16* ptable)
+
+
+
+
+
+void decrypter_rom(UINT16* rom,UINT32 size,UINT16* ptable)
 {
     for (int i = 0; i < size / 2; i++)
     {
@@ -475,7 +482,7 @@ UINT16 rol(UINT16 num, int shift)
 
     return r|l;
 }
-
+/*
 void iga_u16_decode(UINT16* rom, int len, int ixor)
 {
     int i;
@@ -593,15 +600,15 @@ void sprite_colour_decode(UINT16* rom, int len)
 
     for (i = 0; i < len / 2; i++)
     {
-        rom[i] = BITSWAP16(rom[i], 15, 14, /* unused - 6bpp */
+        rom[i] = BITSWAP16(rom[i], 15, 14, // unused - 6bpp
                            13, 12, 11,
                            5, 4, 3,
-                           7, 6, /* unused - 6bpp */
+                           7, 6, // unused - 6bpp
                            10, 9, 8,
                            2, 1, 0);
     }
 }
-
+*/
 UINT16 rol_encrypt(UINT16 num, int shift)
 {
     UINT16 r = num>>shift;
@@ -638,7 +645,7 @@ UINT16 decrypt_encrypt(UINT16 *ptable,UINT16 aux, int word_address)
     int cipherword = deobfuscate_encrypt(aux, word_address);
     return cipherword;
 }
-void decrypter_rom_encrypt(UINT16* ptable)
+void decrypter_rom_encrypt(UINT16*rom,UINT32 size,UINT16* ptable)
 {
     for (int i = 0; i < size / 2; i++)
     {

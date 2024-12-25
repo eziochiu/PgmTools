@@ -18,7 +18,10 @@
 
 
 
+
+
 QString fileName;
+
 encrypted_decrypted_ROM::encrypted_decrypted_ROM(QWidget *parent)
     : QDialog(parent)
     , ui(new Ui::encrypted_decrypted_ROM)
@@ -52,14 +55,15 @@ void encrypted_decrypted_ROM::on_pushButton_clicked()
 void encrypted_decrypted_ROM::on_pushButton_2_clicked()
 {
 
+
     int nSel=ui->comboBox->currentIndex();
     qDebug()<<nSel;
 
     FILE *fp=fopen(fileName.toStdString().c_str(),"rb");
     if(NULL==fp)
     {
-        QMessageBox::warning(0,"警告","无法打开ROM文件!");
-        qDebug()<<"无法打开ROM文件!"<<fileName.toStdString().c_str();
+        QMessageBox::warning(this,"警告","无法打开ROM文件!");
+        qDebug()<<"无法打开ROM文件!\r\n"<<fileName.toStdString().c_str();
         return;
     }
     fseek(fp,0,SEEK_END);
@@ -167,190 +171,189 @@ void encrypted_decrypted_ROM::on_pushButton_2_clicked()
     case 30:
         pgm_decrypt_pgm3in1(pus,nf);
         break;
-    /*
+
     case 31:
-        rom=pus;
-        size=nf;
-        decrypter_rom(orleg2_key);
+
+        decrypter_rom(pus,nf,orleg2_key);
         break;
+
     case 32:
-        rom=pus;
-        size=nf;
-        decrypter_rom(m312cn_key);
+
+        decrypter_rom(pus,nf,m312cn_key);
         break;
     case 33:
-        rom=pus;
-        size=nf;
-        decrypter_rom(cjddzsp_key);
+
+        decrypter_rom(pus,nf,cjddzsp_key);
         break;
     case 34:
-        rom=pus;
-        size=nf;
-        decrypter_rom(cjdh2_key);
-        break;
-        // 		case 35:
-        // 			rom=pus;
-        // 			size=nf;
-        // 			decrypter_rom(kov3_key);
-        // 			break;
-    case 35://kov100
-        rom=pus;
-        size=nf;
-        hg_kov3=GlobalAlloc(GPTR,size);
-        pus_kov3=(unsigned short*)hg_kov3;
-        {
-            for (int i = 0; i < size/2; i++)
-            {
-                pus_kov3[i] = rom[i^0x3e8aa8]^0xc530;
-            }
-        }
-        memcpy(rom,pus_kov3,size);
-        GlobalFree(hg_kov3);
-        hg_kov3=0;
-        decrypter_rom(kov3_key);
 
+        decrypter_rom(pus,nf,cjdh2_key);
+        break;
+
+    case 35://kov100
+
+        {
+            UINT16 *pus_kov3=new UINT16[nf/2];
+            {
+                for (int i = 0; i < nf/2; i++)
+                {
+                    pus_kov3[i] = pus[i^0x3e8aa8]^0xc530;
+                }
+            }
+            memcpy(pus,pus_kov3,nf);
+
+            decrypter_rom(pus,nf,kov3_key);
+            delete [] pus_kov3;
+        }
         break;
     case 36://kov102
-        rom=pus;
-        size=nf;
-        hg_kov3=GlobalAlloc(GPTR,size);
-        pus_kov3=(unsigned short*)hg_kov3;
+
         {
-            for (int i = 0; i < size/2; i++)
+            UINT16 *pus_kov3=new UINT16[nf/2];
             {
-                pus_kov3[i] = rom[i^0x021d37]^0x81d0;
+                for (int i = 0; i < nf/2; i++)
+                {
+                    pus_kov3[i] = pus[i^0x021d37]^0x81d0;
+                }
             }
+            memcpy(pus,pus_kov3,nf);
+
+            decrypter_rom(pus,nf,kov3_key);
+            delete [] pus_kov3;
         }
-        memcpy(rom,pus_kov3,size);
-        GlobalFree(hg_kov3);
-        hg_kov3=0;
-        decrypter_rom(kov3_key);
         break;
+
+
+
     case 37://kov104
-        rom=pus;
-        size=nf;
-        hg_kov3=GlobalAlloc(GPTR,size);
-        pus_kov3=(unsigned short*)hg_kov3;
+
+
+
+
         {
-            for (int i = 0; i < size/2; i++)
+            UINT16 *pus_kov3=new UINT16[nf/2];
             {
-                pus_kov3[i] = rom[i^0x18ec71]^0xb89d;
+                for (int i = 0; i < nf/2; i++)
+                {
+                    pus_kov3[i] = pus[i^0x18ec71]^0xb89d;
+                }
             }
+            memcpy(pus,pus_kov3,nf);
+
+            decrypter_rom(pus,nf,kov3_key);
+            delete [] pus_kov3;
         }
-        memcpy(rom,pus_kov3,size);
-        GlobalFree(hg_kov3);
-        hg_kov3=0;
-        decrypter_rom(kov3_key);
         break;
+
     case 38:
-        rom=pus;
-        size=nf;
-        decrypter_rom(kov2_key);
+
+        decrypter_rom(pus,nf,kov2_key);
         break;
     case 39:
-        rom=pus;
-        size=nf;
-        decrypter_rom(ddpdoj_key);
+
+        decrypter_rom(pus,nf,ddpdoj_key);
         break;
     case 40:
-        rom=pus;
-        size=nf;
-        decrypter_rom_encrypt(orleg2_key);
+
+        decrypter_rom_encrypt(pus,nf,orleg2_key);
         break;
     case 41:
-        rom=pus;
-        size=nf;
-        decrypter_rom_encrypt(m312cn_key);
+
+        decrypter_rom_encrypt(pus,nf,m312cn_key);
         break;
     case 42:
-        rom=pus;
-        size=nf;
-        decrypter_rom_encrypt(cjddzsp_key);
+
+
+        decrypter_rom_encrypt(pus,nf,cjddzsp_key);
         break;
     case 43:
-        rom=pus;
-        size=nf;
-        decrypter_rom_encrypt(cjdh2_key);
+
+
+        decrypter_rom_encrypt(pus,nf,cjdh2_key);
         break;
     case 44://kov100
-        rom=pus;
-        size=nf;
-        decrypter_rom_encrypt(kov3_key);
-        hg_kov3=GlobalAlloc(GPTR,size);
-        pus_kov3=(unsigned short*)hg_kov3;
+
         {
-            for (int i = 0; i < size/2; i++)
+            decrypter_rom_encrypt(pus,nf,kov3_key);
+            UINT16 *pus_kov3=new UINT16[nf/2];
             {
-                pus_kov3[i] = rom[i^0x3e8aa8]^0xc530;
+                for (int i = 0; i < nf/2; i++)
+                {
+                    pus_kov3[i] = pus[i^0x3e8aa8]^0xc530;
+                }
             }
+            memcpy(pus,pus_kov3,nf);
+            delete [] pus_kov3;
         }
-        memcpy(rom,pus_kov3,size);
-        GlobalFree(hg_kov3);
-        hg_kov3=0;
         break;
     case 45://kov102
-        rom=pus;
-        size=nf;
-        decrypter_rom_encrypt(kov3_key);
-        hg_kov3=GlobalAlloc(GPTR,size);
-        pus_kov3=(unsigned short*)hg_kov3;
+
+
+
         {
-            for (int i = 0; i < size/2; i++)
+            decrypter_rom_encrypt(pus,nf,kov3_key);
+            UINT16 *pus_kov3=new UINT16[nf/2];
             {
-                pus_kov3[i] = rom[i^0x021d37]^0x81d0;
+                for (int i = 0; i < nf/2; i++)
+                {
+                    pus_kov3[i] = pus[i^0x021d37]^0x81d0;
+                }
             }
+            memcpy(pus,pus_kov3,nf);
+            delete [] pus_kov3;
         }
-        memcpy(rom,pus_kov3,size);
-        GlobalFree(hg_kov3);
-        hg_kov3=0;
         break;
+
     case 46://kov104
-        rom=pus;
-        size=nf;
-        decrypter_rom_encrypt(kov3_key);
-        hg_kov3=GlobalAlloc(GPTR,size);
-        pus_kov3=(unsigned short*)hg_kov3;
+
+
+
+
+
         {
-            for (int i = 0; i < size/2; i++)
+            decrypter_rom_encrypt(pus,nf,kov3_key);
+            UINT16 *pus_kov3=new UINT16[nf/2];
             {
-                pus_kov3[i] = rom[i^0x18ec71]^0xb89d;
+                for (int i = 0; i < nf/2; i++)
+                {
+                    pus_kov3[i] = pus[i^0x18ec71]^0xb89d;
+                }
             }
+            memcpy(pus,pus_kov3,nf);
+            delete [] pus_kov3;
         }
-        memcpy(rom,pus_kov3,size);
-        GlobalFree(hg_kov3);
-        hg_kov3=0;
         break;
     case 47:
-        rom=pus;
-        size=nf;
-        decrypter_rom_encrypt(kov2_key);
+
+
+        decrypter_rom_encrypt(pus,nf,kov2_key);
         break;
     case 48:
-        rom=pus;
-        size=nf;
-        decrypter_rom_encrypt(ddpdoj_key);
+
+
+        decrypter_rom_encrypt(pus,nf,ddpdoj_key);
         break;
-    */
+
     case 49:
         pgm_decrypt_killbld(pus,nf);
         break;
 
-    case 50:
+    default:
+        QMessageBox::warning(this,"警告","请选择游戏名称!");
         break;
 
       }
     FILE *fp2=fopen(fileName.toStdString().c_str(),"wb");
     if(NULL==fp2)
     {
-        QMessageBox::warning(0,"警告","无法写入ROM文件!");
+        QMessageBox::warning(this,"警告","无法写入ROM文件!");
         return;
     }
     rewind(fp2);
     fwrite(pucRom,1,nLen,fp2);
     fclose(fp2);
 
-    QString str((const char *)pucRom);
-    qDebug()<<str;
+
     if(pucRom)
     {
         delete[]pucRom;
@@ -358,7 +361,7 @@ void encrypted_decrypted_ROM::on_pushButton_2_clicked()
     }
     QMessageBox::information(this, "恭喜","操作成功!");
 
-    //QMessageBox(0,0);
+
 }
 
 
