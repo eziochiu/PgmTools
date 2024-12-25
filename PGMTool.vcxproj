@@ -211,6 +211,7 @@
     <ClCompile Include="Source\imagewidget.cpp" />
     <ClCompile Include="Source\main.cpp" />
     <ClCompile Include="Source\pgmtool.cpp" />
+    <ClCompile Include="Tools\dragdroplineedit.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Source\CommonHeader.h" />
@@ -218,6 +219,7 @@
     <ClInclude Include="Tools\DialogManager.h" />
     <ClInclude Include="Source\FileCache.h" />
     <ClInclude Include="SourceCommonHeader.h" />
+    <QtMoc Include="Tools\dragdroplineedit.h" />
     <ClInclude Include="Tools\StructType.h" />
     <QtMoc Include="Source\chexedit.h" />
     <QtMoc Include="Source\chextextedit.h" />
