@@ -14,7 +14,24 @@ CoordinateCalculator::CoordinateCalculator(QWidget *parent)
     ui->fatherView->setBorderVisible(true);
     ui->k_imageView->setCrossLineVisible(true);
     ui->showCenterCheck->setChecked(true);
+    //k_imageView安装事件触发器
+    ui->k_imageView->setFocusPolicy(Qt::StrongFocus);
+    ui->k_imageView->installEventFilter(this);
+    ui->k_imageView->setFocusPolicy(Qt::StrongFocus);
+    ui->k_imageView->setAttribute(Qt::WA_Hover);
+
     OnUpdateView();
+
+    QVector<QColor> colors = { QColor(255, 0, 0) };
+    ui->CenterColorWidget->setColorButtonCount(1, 1, colors);
+
+    connect(ui->CenterColorWidget, &ColorPickerCtrl::colorSelected, this, &CoordinateCalculator::centerColorWidgetSelected);
+}
+
+void CoordinateCalculator::centerColorWidgetSelected(const QColor& color, int index)
+{
+    ui->CenterColorWidget->updateButtonColor(color, index);
+    ui->k_imageView->setCenterColor(color);
 }
 
 CoordinateCalculator::~CoordinateCalculator()
@@ -78,6 +95,12 @@ void CoordinateCalculator::updateView(bool flush) {
     INT32 current = m_mainWindow->getCurrentSel();
     updateInfo(current);
     showCurrentAddress(current);
+}
+
+void CoordinateCalculator::updateImagePostion() {
+    DrawOneImage(imageInfo, m_palArray, ui->k_imageView);
+    INT32 current = m_mainWindow->getCurrentSel();
+    updateInfo(current);
 }
 
 void CoordinateCalculator::updateInfo(int current) {
@@ -167,7 +190,7 @@ bool CoordinateCalculator::eventFilter(QObject *watched, QEvent *event)
                 if (auto* coordinateInfo = std::get_if<KOV1CoordinateInfo>(&m_coordinateInfos[current])) {
                     coordinateInfo->x = m_lastXFix + (m_lastMousePos.x() - mouseEvent->pos().x());
                     coordinateInfo->y = m_lastYFix + (m_lastMousePos.y() - mouseEvent->pos().y());
-                    updateView(true);
+                    updateImagePostion();
                 }
             }
             break;
@@ -206,7 +229,7 @@ void CoordinateCalculator::keyPressEvent(QKeyEvent *event)
             QDialog::keyPressEvent(event);
             return;
         }
-        updateView(true);
+        updateImagePostion();
     }
 }
 
@@ -268,6 +291,6 @@ void CoordinateCalculator::on_outputBtn_pressed()
 
 void CoordinateCalculator::on_showCenterCheck_stateChanged(int state)
 {
-
+    ui->k_imageView->setShowCenter(state);
 }
 

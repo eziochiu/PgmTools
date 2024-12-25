@@ -27,6 +27,24 @@ public:
         update();
     }
 
+    bool m_showCenter = true;
+    QColor m_centerColor = Qt::red;
+
+    void setShowCenter(bool show) {
+        m_showCenter = show;
+        update();
+    }
+
+    void setCenterColor(const QColor& color) {
+        m_centerColor = color;
+        update();
+    }
+
+    void setShowCrossLine(bool show) {
+        m_showCrossLine = show;
+        update();
+    }
+
 protected:
     void paintEvent(QPaintEvent* event) override;
     void changeEvent(QEvent *event) override;

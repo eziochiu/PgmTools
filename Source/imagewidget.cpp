@@ -65,6 +65,13 @@ void ImageWidget::paintEvent(QPaintEvent* event)
     QPainter painter(this);
     painter.setRenderHint(QPainter::Antialiasing);
 
+    int tenCenterX = rect().width() / 2 - m_borderWidth;
+    int tenCenterY = rect().height() / 2 - m_borderWidth;
+    int crossSize = 10;
+
+    QRect crossRect(tenCenterX - crossSize, tenCenterY - crossSize, crossSize * 2, crossSize * 2);
+    painter.fillRect(crossRect, palette().color(QPalette::Window));
+
     // 计算图片的目标区域和中心点坐标
     QRect targetRect;
     QPoint centerPoint = rect().center();
@@ -89,7 +96,6 @@ void ImageWidget::paintEvent(QPaintEvent* event)
         targetRect = rect();
     }
 
-    // 其余绘制代码保持不变
     QColor themeColor = getThemeColor();
 
     if (m_showBorder) {
@@ -110,6 +116,14 @@ void ImageWidget::paintEvent(QPaintEvent* event)
         painter.drawLine(0, centerPoint.y(), width(), centerPoint.y());
         painter.drawLine(centerPoint.x(), 0, centerPoint.x(), height());
     }
+
+    // 画十字准星
+
+    QPen pen(m_showCenter ? m_centerColor : Qt::transparent, 1);
+    painter.setPen(pen);
+
+    painter.drawLine(tenCenterX - crossSize, tenCenterY, tenCenterX + crossSize, tenCenterY);
+    painter.drawLine(tenCenterX, tenCenterY - crossSize, tenCenterX, tenCenterY + crossSize);
 }
 
 // 当主题改变时更新颜色
