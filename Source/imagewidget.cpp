@@ -71,11 +71,15 @@ void ImageWidget::paintEvent(QPaintEvent* event)
 
     if (!m_pixmap.isNull()) {
         targetRect = m_pixmap.rect();
-
-        // 将图片中心点放在(0,0)位置，然后应用坐标偏移
         QPoint targetCenter;
-        targetCenter.setX(centerPoint.x() - m_offset.x());  // 需要添加 m_offset 成员变量
-        targetCenter.setY(centerPoint.y() - m_offset.y());
+        int centerX = rect().width() / 2;
+        int centerY = rect().height() / 2;
+        int imageX = centerX + m_pixmap.width()/2;  // 先减去图片一半宽度
+        int imageY = centerY + m_pixmap.height()/2; // 先减去图片一半高度
+        imageX -= m_offset.x();
+        imageY -= m_offset.y();
+        targetCenter.setX(imageX);
+        targetCenter.setY(imageY);
 
         targetRect.moveCenter(targetCenter);
 

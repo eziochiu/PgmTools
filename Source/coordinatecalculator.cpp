@@ -11,14 +11,10 @@ CoordinateCalculator::CoordinateCalculator(QWidget *parent)
     , m_mainWindow(qobject_cast<PGMTool*>(parent))
 {
     ui->setupUi(this);
-    ui->k_coverView->setBorderVisible(true);
-    ui->k_coverView->setCrossLineVisible(true);
+    ui->fatherView->setBorderVisible(true);
+    ui->k_imageView->setCrossLineVisible(true);
     ui->showCenterCheck->setChecked(true);
-    ui->k_coverView->setGeometry(0, 0, getFatherViewWidth(), getFatherViewHeight());
-    ui->k_imageView->setGeometry(0, 0, getFatherViewWidth(), getFatherViewHeight());
-    m_coordinateInfos = m_mainWindow->imageCoordinate;
-    m_coordinateInfosCopy = m_mainWindow->imageCoordinate;
-    updateView(true);
+    OnUpdateView();
 }
 
 CoordinateCalculator::~CoordinateCalculator()
@@ -26,16 +22,10 @@ CoordinateCalculator::~CoordinateCalculator()
     delete ui;
 }
 
-int CoordinateCalculator::getFatherViewWidth() {
-    return ui->fatherView->width();
-}
-
-int CoordinateCalculator::getFatherViewHeight() {
-    return ui->fatherView->height();
-}
-
 void CoordinateCalculator::OnUpdateView()
 {
+    m_coordinateInfos = m_mainWindow->imageCoordinate;
+    m_coordinateInfosCopy = m_mainWindow->imageCoordinate;
     updateView(true);
 }
 
@@ -268,11 +258,6 @@ void CoordinateCalculator::keyPressEvent(QKeyEvent *event)
     }
 }
 
-void CoordinateCalculator::resizeEvent(QResizeEvent* event) {
-    ui->k_coverView->setGeometry(0, 0, getFatherViewWidth(), getFatherViewHeight());
-    ui->k_imageView->setGeometry(0, 0, getFatherViewWidth(), getFatherViewHeight());
-}
-
 void CoordinateCalculator::closeEvent(QCloseEvent *event)
 {
     if (QMessageBox::question(this, "确认", "未保存的数据将会丢失,确定要关闭窗口吗？", QMessageBox::Yes | QMessageBox::No) == QMessageBox::Yes) {
@@ -292,7 +277,7 @@ void CoordinateCalculator::DrawOneImage(BMPImageInfo& imageInfo, const std::vect
 
     int current = m_mainWindow->getCurrentSel();
     if (auto* coordinateInfo = std::get_if<KOV1CoordinateInfo>(&m_coordinateInfos[current])) {
-        widget->setOffset(coordinateInfo->x, coordinateInfo->y);
+        widget->setOffset(UINT16_TO_INT16(coordinateInfo->x), UINT16_TO_INT16(coordinateInfo->y));
     }
 
     // 设置原始图像的调色板

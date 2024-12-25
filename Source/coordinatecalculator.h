@@ -29,7 +29,6 @@ protected:
     void keyPressEvent(QKeyEvent *event) override;
     bool eventFilter(QObject *watched, QEvent *event) override;
     void closeEvent(QCloseEvent *event) override;
-    void resizeEvent(QResizeEvent* event) override;
 
 private slots:
     void on_recoverBtn_pressed();
@@ -63,9 +62,6 @@ private:
     void showCurrentAddress(int current);
     void DrawOneImage(BMPImageInfo& imageInfo, const std::vector<uint16_t>& palArray, ImageWidget* widget);
 
-    int getFatherViewWidth();
-
-    int getFatherViewHeight();
 };
 
 #endif // COORDINATECALCULATOR_H
