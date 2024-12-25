@@ -72,10 +72,10 @@ void ImageWidget::paintEvent(QPaintEvent* event)
     if (!m_pixmap.isNull()) {
         targetRect = m_pixmap.rect();
         QPoint targetCenter;
-        int centerX = rect().width() / 2;
-        int centerY = rect().height() / 2;
-        int imageX = centerX + m_pixmap.width()/2;  // 先减去图片一半宽度
-        int imageY = centerY + m_pixmap.height()/2; // 先减去图片一半高度
+        int centerX = rect().width() / 2 - 2 * m_borderWidth;
+        int centerY = rect().height() / 2 - 2 * m_borderWidth;
+        int imageX = centerX + m_pixmap.width()/2;
+        int imageY = centerY + m_pixmap.height()/2;
         imageX -= m_offset.x();
         imageY -= m_offset.y();
         targetCenter.setX(imageX);
@@ -93,15 +93,13 @@ void ImageWidget::paintEvent(QPaintEvent* event)
     QColor themeColor = getThemeColor();
 
     if (m_showBorder) {
-        QPen pen(m_useCustomBorderColor ? m_customBorderColor : themeColor,
-                 m_borderWidth);
+        QPen pen(m_useCustomBorderColor ? m_customBorderColor : themeColor, m_borderWidth);
         painter.setPen(pen);
         painter.drawRect(targetRect);
     }
 
     if (m_showCrossLine) {
-        QPen pen(m_useCustomCrossLineColor ? m_customCrossLineColor : themeColor,
-                 m_crossLineWidth);
+        QPen pen(m_useCustomCrossLineColor ? m_customCrossLineColor : themeColor, m_crossLineWidth);
         QVector<qreal> dashes;
         dashes << 2 << 2;
         pen.setDashPattern(dashes);
