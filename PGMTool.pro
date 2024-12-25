@@ -56,8 +56,9 @@ HEADERS += \
     Tools/decrypt_PROM_PGM_2.h
 
 FORMS += \
-    Source/encrypted_decrypted_rom.ui \
+    UI/encrypted_decrypted_rom.ui \
     UI/coordinatecalculator.ui \
+    UI/encrypted_decrypted_rom.ui \
     UI/imagelookup.ui \
     UI/pgmtool.ui
 
