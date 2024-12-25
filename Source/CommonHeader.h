@@ -11,6 +11,8 @@
 #include <cassert>
 #include <cstdint>
 #include <QRgb>
+#include <QMetaObject>
+#include <QApplication>
 #include <stdexcept>
 #include "Tools/StructType.h"
 
@@ -82,6 +84,25 @@ if (pRomAddress.left(2).toUpper() != "0X")\
             pRomAddress = "0x" + pRomAddress;\
     }\
 
+namespace Utils {
+    inline void showMessageBox(const QString& title, const QString& text, QMessageBox::Icon icon = QMessageBox::Critical) {
+        QMetaObject::invokeMethod(qApp, [=]() {
+            QMessageBox msgBox(icon, title, text, QMessageBox::Ok, nullptr);
+            msgBox.exec();
+        }, Qt::QueuedConnection);
+    }
+
+    // 带结果返回的询问框
+    inline QMessageBox::StandardButton showQuestionMessageBox(const QString& title,const QString& text, QMessageBox::StandardButtons buttons = QMessageBox::Ok | QMessageBox::Cancel) {
+        QMessageBox::StandardButton result = QMessageBox::Cancel;
+        QMetaObject::invokeMethod(qApp, [&]() {
+            result = QMessageBox::question(nullptr, title, text, buttons);
+        }, Qt::BlockingQueuedConnection);
+        return result;
+    }
+}
+
+
 using Kov_CollElem = std::variant<UINT16, UINT32>;  // 定义Kov_CollElem类型
 using Kov_Imgs = std::variant<Kov1_ImgList, Kov2_ImgList, PGM2_Image_List>;
 using Kov_Img_Packges = std::variant<Kov1_ImgPack, PGM2_ImgPack>;
@@ -98,13 +119,13 @@ inline bool ReadDataAsStruct(const QString& filePath, UINT offset, T& outStruct)
 
     // 尝试以只读和二进制模式打开文件
     if (!file.open(QIODevice::ReadOnly | QIODevice::Unbuffered)) {
-        QMessageBox::critical(nullptr, "错误", "无法打开文件: " + file.errorString());
+        Utils::showMessageBox("错误", "无法打开文件: " + file.errorString());
         return false;
     }
 
     // 移动到指定的偏移量
     if (!file.seek(offset)) {
-        QMessageBox::critical(nullptr, "错误", "无法移动到指定偏移量: " + file.errorString());
+        Utils::showMessageBox("错误", "无法移动到指定偏移量: " + file.errorString());
         file.close();
         return false;
     }
@@ -117,7 +138,7 @@ inline bool ReadDataAsStruct(const QString& filePath, UINT offset, T& outStruct)
     in.readRawData(reinterpret_cast<char*>(&outStruct), sizeof(T));
 
     if (in.status() != QDataStream::Ok) {
-        QMessageBox::warning(nullptr, "错误", "读取数据时发生错误 ");
+        Utils::showMessageBox("错误", "读取数据时发生错误" + file.errorString());
         file.close();
         return false;
     }
@@ -131,12 +152,12 @@ inline bool ReadObjAsVariant(const QString& filePath, UINT offset, Kov_OBJs& out
 {
     QFile file(filePath);
     if (!file.open(QIODevice::ReadOnly | QIODevice::Unbuffered)) {
-        QMessageBox::critical(nullptr, "错误", "无法打开文件: " + file.errorString());
+        Utils::showMessageBox("错误", "无法打开文件" + file.errorString());
         return false;
     }
 
     if (!file.seek(offset)) {
-        QMessageBox::critical(nullptr, "错误", "无法移动到指定偏移量: " + file.errorString());
+        Utils::showMessageBox("错误", "无法移动到指定偏移量" + file.errorString());
         file.close();
         return false;
     }
@@ -168,12 +189,12 @@ inline bool ReadObjAsVariant(const QString& filePath, UINT offset, Kov_OBJs& out
         break;
     }
     default:
-        QMessageBox::critical(nullptr, "错误", "未知的游戏类型 ");
+        Utils::showMessageBox("错误", "未知的游戏类型");
         success = false;
     }
 
     if (!success) {
-        QMessageBox::critical(nullptr, "错误", "读取数据时发生错误 ");
+        Utils::showMessageBox("错误", "读取数据时发生错误");
     }
 
     file.close();
@@ -183,12 +204,12 @@ inline bool ReadObjAsVariant(const QString& filePath, UINT offset, Kov_OBJs& out
 inline bool ReadImagePackAsVariant(const QString& filePath, UINT offset, Kov_Img_Packges& outStruct, GameType type) {
     QFile file(filePath);
     if (!file.open(QIODevice::ReadOnly | QIODevice::Unbuffered)) {
-        QMessageBox::critical(nullptr, "错误", "无法打开文件: " + file.errorString());
+        Utils::showMessageBox("错误", "无法打开文件: " + file.errorString());
         return false;
     }
 
     if (!file.seek(offset)) {
-        QMessageBox::critical(nullptr, "错误", "无法移动到指定偏移量: " + file.errorString());
+        Utils::showMessageBox("错误", "无法移动到指定偏移量: " + file.errorString());
         file.close();
         return false;
     }
@@ -219,7 +240,7 @@ inline bool ReadImagePackAsVariant(const QString& filePath, UINT offset, Kov_Img
     }
 
     if (!success) {
-        QMessageBox::critical(nullptr, "错误", "读取数据时发生错误 ");
+        Utils::showMessageBox("错误", "读取数据时发生错误");
     }
 
     file.close();
@@ -233,7 +254,7 @@ inline bool ReadRoleAsVariant(const QString& filePath, UINT offset, Kov_Role& ou
     }
 
     if (!file.seek(offset)) {
-        QMessageBox::critical(nullptr, "错误", "无法移动到指定偏移量: " + file.errorString());
+        Utils::showMessageBox("错误", "无法移动到指定偏移量: " + file.errorString());
         file.close();
         return false;
     }
@@ -280,7 +301,7 @@ inline bool ReadRoleAsVariant(const QString& filePath, UINT offset, Kov_Role& ou
     }
 
     if (!success) {
-        QMessageBox::critical(nullptr, "错误", "读取数据时发生错误 ");
+        Utils::showMessageBox("错误", "读取数据时发生错误");
     }
 
     file.close();
@@ -292,12 +313,12 @@ inline bool ReadBinaryDataWithStructArray(const QString& filePath, UINT offset, 
     Q_ASSERT(!filePath.isEmpty());
     QFile file(filePath);
     if (!file.open(QIODevice::ReadOnly | QIODevice::Unbuffered)) {
-        QMessageBox::critical(nullptr, "错误", "无法打开文件: " + file.errorString());
+        Utils::showMessageBox("错误", "无法打开文件: " + file.errorString());
         return false;
     }
 
     if (!file.seek(offset)) {
-        QMessageBox::critical(nullptr, "错误", "无法移动到指定偏移量: " + file.errorString());
+        Utils::showMessageBox("错误", "无法移动到指定偏移量: " + file.errorString());
         file.close();
         return false;
     }
@@ -311,7 +332,7 @@ inline bool ReadBinaryDataWithStructArray(const QString& filePath, UINT offset, 
     file.close();
 
     if (in.status() != QDataStream::Ok) {
-        QMessageBox::critical(nullptr, "错误", "读取的数据量与期望不符 ");
+        Utils::showMessageBox("错误", "读取的数据量与期望不符 ");
         return false;
     }
 
@@ -461,7 +482,7 @@ inline uint16_t ReadWordFromBinFile(const QString& filePath, uint32_t offset, bo
         }
         file.close();
     } else {
-        QMessageBox::critical(nullptr, "Error", "Unable to open file");
+        Utils::showMessageBox("错误", "无法打文件");
     }
 
     return 0;
@@ -480,7 +501,7 @@ inline uint32_t ReadAddressFromBinFile(const QString& filePath, uint32_t offset,
         }
         file.close();
     } else {
-        QMessageBox::critical(nullptr, "Error", "Unable to open file");
+        Utils::showMessageBox("错误", "无法打文件");
     }
 
     return 0;
@@ -517,7 +538,7 @@ inline std::vector<uint16_t> ReadBinaryData(const QString& filePath, uint32_t of
 
         file.close();
     } else {
-        QMessageBox::critical(nullptr, "Error", "Unable to open file");
+        Utils::showMessageBox("错误", "无法打文件");
     }
 
     return data;
@@ -539,7 +560,7 @@ inline std::vector<uint8_t> ReadUint8BinaryData(const QString& filePath, uint32_
         file.close();
     }
     else {
-        QMessageBox::critical(nullptr, "Error", "Unable to open file");
+        Utils::showMessageBox("错误", "无法打文件");
     }
 
     return data;
@@ -564,7 +585,7 @@ inline std::vector<uint32_t> ReadDwordBinaryData(const QString& filePath, uint32
 
         file.close();
     } else {
-        QMessageBox::critical(nullptr, "Error", "Unable to open file");
+        Utils::showMessageBox("错误", "无法打文件");
     }
 
     return data;
@@ -658,7 +679,7 @@ inline std::vector<uint8_t> HexQStringToVector(const QString& hexStr)
 
     // 确保字符串有偶数个字符
     if ((length % 2) != 0) {
-        QMessageBox::warning(nullptr, "Error", "写入的数据应为偶数！");
+        Utils::showMessageBox("错误", "写入的数据应为偶数！");
         return result;
     }
 
@@ -701,7 +722,7 @@ inline std::vector<uint8_t> ReadFileToVector(const QString& filePath) {
 
     QFile file(filePath);
     if (!file.open(QIODevice::ReadOnly | QIODevice::Unbuffered)) {
-        QMessageBox::warning(nullptr, "Error", "无法打开文件进行读取！ ");
+        Utils::showMessageBox("错误", "无法打开文件进行读取！ ");
         return data;
     }
 
@@ -725,7 +746,7 @@ inline void WriteReversedBytes(const std::vector<uint16_t>& data, const QString&
         file.write(reinterpret_cast<const char*>(reversedData.data()), reversedData.size() * sizeof(uint16_t));
         file.close();
     } else {
-        QMessageBox::warning(nullptr, "Error", "无法打开文件进行写入！ ");
+        Utils::showMessageBox("错误", "无法打开文件进行写入！ ");
     }
 }
 
@@ -995,7 +1016,7 @@ inline bool WriteRgb555toPalFile(const QString& filePath, const std::vector<uint
     // 打开文件
     QFile file(filePath);
     if (!file.open(QIODevice::WriteOnly)) {
-        QMessageBox::warning(nullptr, "Error", "无法创建文件");
+        Utils::showMessageBox("错误", "无法创建文件");
         return false;
     }
 

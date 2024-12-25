@@ -122,7 +122,7 @@ PGMTool::PGMTool(QWidget *parent)
     ui->m_charactersList->setCurrentIndex(0);
     if (index == -1)
     {
-        QMessageBox::warning(nullptr, "错误", "找不到配置文件！");
+        Utils::showMessageBox("错误", "找不到配置文件！");
         this->setEnabled(false);
         return;
     }
@@ -398,7 +398,7 @@ bool PGMTool::loadGameData(const GameDisplay& game) {
     fileCache.ClearGameHandles();
 
     auto showError = [](const QString& message) {
-        QMessageBox::critical(nullptr, "错误", message);
+        Utils::showMessageBox("错误", message);
         return false;
     };
 
@@ -492,7 +492,7 @@ void PGMTool::ReadCharData(INT32 gameIndex, INT32 charIndex) {
 
     if (!openfile)
     {
-        QMessageBox::critical(nullptr, "错误", "无法打开prom！");
+        Utils::showMessageBox("错误", "无法打开prom！");
         this->setEnabled(false);
         return;
     }
@@ -717,7 +717,7 @@ void PGMTool::ImportPalFile()
         }
         catch (const std::exception& e)
         {
-            QMessageBox::critical(this, "错误", e.what());
+            Utils::showMessageBox("错误", e.what());
         }
     }
 }
@@ -784,11 +784,11 @@ void PGMTool::OutportPalFile()
             }
             }
 
-            QMessageBox::information(this, "信息", "成功转换!");
+            Utils::showMessageBox("信息", "成功转换!");
         }
         catch (const std::exception& e)
         {
-            QMessageBox::critical(this, "错误", e.what());
+            Utils::showMessageBox("错误", e.what());
         }
     }
 }
@@ -800,12 +800,7 @@ template<class... Ts> overloaded(Ts...) -> overloaded<Ts...>;
 
 void PGMTool::WritePalHex()
 {
-    QMessageBox::StandardButton reply = QMessageBox::question(
-        this,
-        "确认",
-        "是否继续？",
-        QMessageBox::Ok | QMessageBox::Cancel
-        );
+    QMessageBox::StandardButton reply = Utils::showQuestionMessageBox("确认","是否继续？");
 
     if (reply == QMessageBox::Ok)
     {
@@ -845,16 +840,16 @@ void PGMTool::WritePalHex()
         {
             if (support)
             {
-                QMessageBox::information(this, "提示", "色表写入成功！");
+                Utils::showMessageBox("提示", "色表写入成功！", QMessageBox::Information);
             }
             else
             {
-                QMessageBox::information(this, "提示", "暂不支持写入！");
+                Utils::showMessageBox("提示", "暂不支持写入！", QMessageBox::Information);
             }
         }
         else
         {
-            QMessageBox::critical(this, "错误", "写入失败！");
+            Utils::showMessageBox("错误", "写入失败！");
         }
     }
 }
@@ -1117,7 +1112,7 @@ void PGMTool::lookHexData()
     bool ok;
     size_t addr = strAddr.toInt(&ok, 16);
     if (!ok) {
-        QMessageBox::warning(this, tr("错误"), tr("地址格式不正确"));
+        Utils::showMessageBox(tr("错误"), tr("地址格式不正确"));
         return;
     }
 
@@ -1125,7 +1120,7 @@ void PGMTool::lookHexData()
     std::vector<uint8_t> prom = ReadFileToVector(game.promPath);
 
     if (addr >= prom.size()) {
-        QMessageBox::warning(this, tr("错误"), tr("读取的数据超出PROM最大长度！"));
+        Utils::showMessageBox(tr("错误"), tr("读取的数据超出PROM最大长度！"));
         return;
     }
 
@@ -1137,7 +1132,7 @@ void PGMTool::lookHexData()
     else
     {
         if (size > prom.size()) {
-            QMessageBox::warning(this, tr("错误"), tr("读取的数据的长度超出PROM大小！"));
+            Utils::showMessageBox(tr("错误"), tr("读取的数据的长度超出PROM大小！"),QMessageBox::Warning);
             return;
         }
     }
@@ -1161,11 +1156,11 @@ void PGMTool::writeHexData()
 {
     QString strDataInput = ui->kHexEdit->toPlainText();
     if (strDataInput.isEmpty()) {
-        QMessageBox::warning(this, tr("错误"), tr("数据不能为空！"));
+        Utils::showMessageBox(tr("错误"), tr("数据不能为空！"));
         return;
     }
 
-    QMessageBox::StandardButton reply = QMessageBox::question(this, tr("确认"), tr("是否写入？"), QMessageBox::Ok | QMessageBox::Cancel);
+    QMessageBox::StandardButton reply = Utils::showQuestionMessageBox(tr("确认"), tr("是否写入？"));
 
     if (reply == QMessageBox::Ok) {
         GameDisplay game = getCurrentGameDisplay();
@@ -1181,13 +1176,13 @@ void PGMTool::writeHexData()
             bool ok;
             int addr = ui->kAddrEdit->text().toInt(&ok, 16);
             if (!ok) {
-                QMessageBox::warning(this, tr("错误"), tr("地址格式不正确"));
+                Utils::showMessageBox(tr("错误"), tr("地址格式不正确"));
                 return;
             }
 
             std::vector<uint8_t> prom = ReadFileToVector(game.promPath);
             if ((addr + data.size()) >= prom.size()) {
-                QMessageBox::warning(this, tr("错误"), tr("写入的数据超出PROM最大范围！"));
+                Utils::showMessageBox(tr("错误"), tr("写入的数据超出PROM最大范围！"));
                 return;
             }
 
@@ -1198,7 +1193,7 @@ void PGMTool::writeHexData()
 
             bool success = WriteVectorToFile(game.promPath, data, addr);
             if (success) {
-                QMessageBox::information(this, tr("成功"), tr("数据写入成功！"));
+                Utils::showMessageBox(tr("成功"), tr("数据写入成功！"));
             }
         }
     }
@@ -1236,14 +1231,14 @@ void PGMTool::onExportPalette()
     QString address = ui->m_dumpPalEdit->text();
     if (address.isEmpty())
     {
-        QMessageBox::warning(this, tr("警告"), tr("地址为空！"));
+        Utils::showMessageBox(tr("警告"), tr("地址为空！"));
         return;
     }
 
     bool ok;
     int palAddr = address.toInt(&ok, 16);
     if (!ok) {
-        QMessageBox::warning(this, tr("警告"), tr("地址格式不正确！"));
+        Utils::showMessageBox(tr("警告"), tr("地址格式不正确！"));
         return;
     }
 
@@ -1326,18 +1321,14 @@ void PGMTool::onExportPalette()
             }
 
             if (success) {
-                QMessageBox::information(this, tr("信息"), tr("保存文件成功！"));
+                Utils::showMessageBox(tr("信息"), tr("保存文件成功！"),QMessageBox::Information);
             } else {
-                QMessageBox::critical(this, tr("错误"), tr("保存文件失败！"));
+                Utils::showMessageBox(tr("错误"), tr("保存文件失败！"));
             }
         }
         catch (const std::exception& e)
         {
-            QMessageBox::critical(
-                this,
-                tr("错误"),
-                tr("发生错误：%1").arg(e.what())
-                );
+            Utils::showMessageBox(tr("错误"),tr("发生错误：%1").arg(e.what()));
         }
     }
 }
@@ -1352,7 +1343,7 @@ void PGMTool::F015LookAction()
 {
     QString address = ui->kF015LookBtn ->text();
     if (address.isEmpty()) {
-        QMessageBox::warning(this, tr("警告"), tr("地址为空！"));
+        Utils::showMessageBox(tr("警告"), tr("地址为空！"));
         return;
     }
 
@@ -1374,7 +1365,7 @@ void PGMTool::F015LookAction()
     // 解析地址
     std::vector<uint32_t> Addresses = ParseHexAddresses(address);
     if (Addresses.empty()) {
-        QMessageBox::warning(this, tr("警告"), tr("地址格式错误！"));
+        Utils::showMessageBox(tr("警告"), tr("地址格式错误！"));
         return;
     }
 
@@ -1408,7 +1399,7 @@ void PGMTool::F015LookAction()
             OriginAdde = PGM2ADDRESS(pgm2Obj->Origin_Array);
 
             if (Addresses.size() < 2) {
-                QMessageBox::warning(this, tr("警告"), tr("色盘地址错误！"));
+                Utils::showMessageBox(tr("警告"), tr("色盘地址错误！"));
                 return;
             }
             tempPal = Addresses[1];
@@ -1417,7 +1408,7 @@ void PGMTool::F015LookAction()
     }
 
     if (orginAddr == 0) {
-        QMessageBox::warning(this, tr("警告"), tr("地址错误！"));
+        Utils::showMessageBox(tr("警告"), tr("地址错误！"));
         return;
     }
 
@@ -1450,14 +1441,14 @@ void PGMTool::ImageListLookAction()
     QString address = ui->kImageLookEdit->text();
     if (address.isEmpty())
     {
-        QMessageBox::warning(this, tr("警告"), tr("地址为空！"));
+        Utils::showMessageBox(tr("警告"), tr("地址为空！"));
         return;
     }
 
     std::vector<DWORD>Addresses = ParseHexAddresses(address);
     if (Addresses.size() < 2)
     {
-        QMessageBox::warning(this, tr("警告"), tr("图片组地址错误！"));
+        Utils::showMessageBox(tr("警告"), tr("图片组地址错误！"));
         return;
     }
     ui->colorPicker->refreshColorSwitchSelected(-1);
@@ -1494,7 +1485,7 @@ void PGMTool::ImageListLookAction()
     else if (game.gameType == PGM2 || game.gameType == PGM2_TYPE1 || game.gameType == PGM2_TYPE2) {
         if (Addresses.size() < 4)
         {
-            QMessageBox::warning(this, tr("警告"), tr("图片组地址错误！"));
+            Utils::showMessageBox(tr("警告"), tr("图片组地址错误！"));
             return;
         }
         objs = PGM2_OBJ{};

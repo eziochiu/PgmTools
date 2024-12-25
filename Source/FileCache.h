@@ -185,7 +185,6 @@ public:
         uint32_t gfx3datapos = 0;
 
         if ((boffset >> 1) > brom.size()) {
-            QMessageBox::critical(nullptr, "错误", "BROM索引错误！");
             return BMPImageInfo();
         }
 
@@ -196,7 +195,6 @@ public:
         boffset += 4;
 
         if (aoffset > arom.size()) {
-            QMessageBox::critical(nullptr, "错误", "AROM索引错误！");
             return BMPImageInfo();
         }
 
@@ -425,7 +423,7 @@ public:
         {
             if (StringToUintx(bromAddress) > 0x2000000 && StringToUintx(bromAddress) < 0x2500000)
             {
-                QMessageBox::critical(nullptr, "错误", "请在0x2100000之后的BROM地址或者0x2000000之前的地址加图，因为第0x2000000-0x24fffff之间数据作为中间跳转区数据! ");
+                Utils::showMessageBox("错误", "请在0x2100000之后的BROM地址或者0x2000000之前的地址加图，因为第0x2000000-0x24fffff之间数据作为中间跳转区数据! ");
                 return {};
             }
             if (StringToUintx(bromAddress) >= 0x2500000)
@@ -461,7 +459,7 @@ public:
                 }
                 if (0 == bFlag)
                 {
-                    QMessageBox::critical(nullptr, "错误", "抱歉，第0x2000000-0x24fffff数据已满，无法加图! ");
+                    Utils::showMessageBox("错误", "抱歉，第0x2000000-0x24fffff数据已满，无法加图! ");
                     return {};
                 }
             }
@@ -481,7 +479,7 @@ public:
         UCHAR* puc = (UCHAR*)hg.data();
         if (0 == puc)
         {
-            QMessageBox::critical(nullptr, "错误", "无法申请读取图片文件的内存0");
+            Utils::showMessageBox("错误", "无法申请读取图片文件的内存0");
             return {};
         }
         rewind(fp);
@@ -540,7 +538,7 @@ public:
             {
                 QString b;
                 b = QString("文件%1不存在!\r\n是否继续?").arg(subPath);
-                QMessageBox::StandardButton nResponse = QMessageBox::question(nullptr, "警告", b, QMessageBox::Ok | QMessageBox::Cancel);
+                QMessageBox::StandardButton nResponse = Utils::showQuestionMessageBox("警告", b);
 
                 if (nResponse == QMessageBox::Ok) {
                     continue;
@@ -556,7 +554,7 @@ public:
             UCHAR* puc = (UCHAR*)hg6.data();
             if (0 == puc)
             {
-                QMessageBox::critical(nullptr, "错误", "无法申请读取当前BMP图片的内存 ");
+                Utils::showMessageBox("错误", "无法申请读取当前BMP图片的内存 ");
                 continue;
             }
             rewind(fp);
@@ -574,7 +572,7 @@ public:
             memcpy(pucPicData, puc + (UINT)(*((UINT*)(&puc[10]))), (imageWidth << 3) * imageHeight);
             if (0 == pucPicData)
             {
-                QMessageBox::critical(nullptr, "错误", "无法申请读取当前BMP图片的内存 ");
+                Utils::showMessageBox("错误", "无法申请读取当前BMP图片的内存 ");
                 continue;
             }
 
@@ -768,7 +766,7 @@ public:
             }
             else
             {
-                QMessageBox::critical(nullptr, "错误", "目标数组空间不足，无法完成复制操作！ ");
+                Utils::showMessageBox("错误", "目标数组空间不足，无法完成复制操作！ ");
                 return {};
             }
         }
@@ -820,7 +818,7 @@ public:
         FILE* writeP = fopen(game.promPath.toLocal8Bit().constData(), "wb");
         if (NULL == writeP)
         {
-            QMessageBox::critical(nullptr, "错误", "无法写入PROM文件! ");
+            Utils::showMessageBox("错误", "无法写入PROM文件! ");
             return {};
         }
         rewind(writeP);
@@ -830,7 +828,7 @@ public:
         FILE* writeB = fopen(game.bromPath.toLocal8Bit().constData(), "wb");
         if (NULL == writeB)
         {
-            QMessageBox::critical(nullptr, "错误", "无法写入BROM文件!");
+            Utils::showMessageBox("错误", "无法写入BROM文件!");
             return {};
         }
         rewind(writeB);
@@ -840,7 +838,7 @@ public:
         FILE* writeA = fopen(game.aromPath.toLocal8Bit().constData(), "wb");
         if (NULL == writeA)
         {
-            QMessageBox::critical(nullptr, "错误", "无法写入AROM文件!");
+            Utils::showMessageBox("错误", "无法写入AROM文件!");
             return {};
         }
         rewind(writeA);
@@ -855,17 +853,17 @@ public:
         // 检查空白地址是否为奇数
         if (StringToUintab(m_sSpaceProm) & 1)
         {
-            QMessageBox::critical(nullptr, "错误", "PROM空白地址不能为奇数 ");
+            Utils::showMessageBox("错误", "PROM空白地址不能为奇数 ");
             return {};
         }
         if (StringToUintab(m_sSpaceBrom) & 1)
         {
-            QMessageBox::critical(nullptr, "错误", "BROM空白地址不能为奇数 ");
+            Utils::showMessageBox("错误", "BROM空白地址不能为奇数 ");
             return{};
         }
         if (StringToUintab(m_sSpaceArom) & 1)
         {
-            QMessageBox::critical(nullptr, "错误", "AROM空白地址不能为奇数 ");
+            Utils::showMessageBox("错误", "AROM空白地址不能为奇数 ");
             return{};
         }
 
@@ -875,7 +873,7 @@ public:
         FILE* fpProm = fopen(game.promPath.toLocal8Bit().constData(), "rb");
         if (fpProm == NULL)
         {
-            QMessageBox::critical(nullptr, "错误", "无法打开PROM!");
+            Utils::showMessageBox("错误", "无法打开PROM!");
             return{};
         }
         fseek(fpProm, 0, SEEK_END);
@@ -890,7 +888,7 @@ public:
         FILE* fpBrom = fopen(game.bromPath.toLocal8Bit().constData(), "rb");
         if (fpBrom == NULL)
         {
-            QMessageBox::critical(nullptr, "错误", "无法打开BROM!");
+            Utils::showMessageBox("错误", "无法打开BROM!");
             return{};
         }
         fseek(fpBrom, 0, SEEK_END);
@@ -906,7 +904,7 @@ public:
         FILE* fpArom = fopen(game.aromPath.toLocal8Bit().constData(), "rb");
         if (fpArom == NULL)
         {
-            QMessageBox::critical(nullptr, "错误", "无法打开AROM!");
+            Utils::showMessageBox("错误", "无法打开AROM!");
             return{};
         }
         fseek(fpArom, 0, SEEK_END);
@@ -933,7 +931,7 @@ public:
             {
                 QString b;
                 b = QString("文件%1不存在!\r\n是否继续?").arg(subPath);
-                QMessageBox::StandardButton nResponse = QMessageBox::question(nullptr, "警告", b, QMessageBox::Ok | QMessageBox::Cancel);
+                QMessageBox::StandardButton nResponse = Utils::showQuestionMessageBox("警告", b);
 
                 if (nResponse == QMessageBox::Ok) {
                     continue;
@@ -949,7 +947,7 @@ public:
             UCHAR* bmpData = (UCHAR*)hgBmpCurrent.data();
             if (0 == bmpData)
             {
-                QMessageBox::critical(nullptr, "错误", "无法申请读取当前BMP图片的内存 ");
+                Utils::showMessageBox("错误", "无法申请读取当前BMP图片的内存 ");
                 continue;
             }
             rewind(fp);
@@ -1041,7 +1039,7 @@ public:
         }
         else
         {
-            QMessageBox::critical(nullptr, "错误", "无法写入PROM文件!");
+            Utils::showMessageBox("错误", "无法写入PROM文件!");
             return{};
         }
 
@@ -1055,7 +1053,7 @@ public:
         }
         else
         {
-            QMessageBox::critical(nullptr, "错误", "无法写入BROM文件!");
+            Utils::showMessageBox("错误", "无法写入BROM文件!");
             return{};
         }
 
@@ -1069,7 +1067,7 @@ public:
         }
         else
         {
-            QMessageBox::critical(nullptr, "错误", "无法写入AROM文件!");
+            Utils::showMessageBox("错误", "无法写入AROM文件!");
             return{};
         }
         // 计算下一个地址
