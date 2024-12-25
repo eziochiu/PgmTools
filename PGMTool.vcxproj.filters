@@ -77,6 +77,9 @@
     <ClCompile Include="Source\pgmtool.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="Source\encrypted_decrypted_rom.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Source\CommonHeader.h">
@@ -149,6 +152,9 @@
     <QtUic Include="UI\pgmtool.ui">
       <Filter>Form Files</Filter>
     </QtUic>
+    <QtUic Include="UI\encrypted_decrypted_rom.ui">
+      <Filter>Form Files</Filter>
+    </QtUic>
   </ItemGroup>
   <ItemGroup>
     <None Include="Image\ic_launcher.png">
@@ -160,5 +166,10 @@
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include=".\PGMTool_resource.rc" />
+  </ItemGroup>
+  <ItemGroup>
+    <QtMoc Include="Source\encrypted_decrypted_rom.h">
+      <Filter>Header Files</Filter>
+    </QtMoc>
   </ItemGroup>
 </Project>

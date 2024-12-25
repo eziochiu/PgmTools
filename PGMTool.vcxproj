@@ -203,6 +203,7 @@
     <ClCompile Include="Source\chexedit.cpp" />
     <ClCompile Include="Source\chextextedit.cpp" />
     <ClCompile Include="Source\colorpickerctrl.cpp" />
+    <ClCompile Include="Source\encrypted_decrypted_rom.cpp" />
     <ClCompile Include="Tools\configreader.cpp" />
     <ClCompile Include="Source\coordinatecalculator.cpp" />
     <ClCompile Include="Source\ctextedit.cpp" />
@@ -213,6 +214,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Source\CommonHeader.h" />
+    <QtMoc Include="Source\encrypted_decrypted_rom.h" />
     <ClInclude Include="Tools\DialogManager.h" />
     <ClInclude Include="Source\FileCache.h" />
     <ClInclude Include="SourceCommonHeader.h" />
@@ -248,6 +250,7 @@
   </ItemGroup>
   <ItemGroup>
     <QtUic Include="UI\coordinatecalculator.ui" />
+    <QtUic Include="UI\encrypted_decrypted_rom.ui" />
     <QtUic Include="UI\imagelookup.ui" />
     <QtUic Include="UI\pgmtool.ui" />
   </ItemGroup>
