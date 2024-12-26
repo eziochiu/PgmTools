@@ -274,7 +274,12 @@ void CoordinateCalculator::DrawOneImage(BMPImageInfo& imageInfo, const std::vect
 
     // 设置调色板
     QVector<QRgb> colorTable = RGB555ToQRgb(palArray);
-    colorTable[colorTable.size()-1] = Cache::FileCache::GetInstance().defaultBackgroundColor;
+    GameDisplay game = m_mainWindow->getCurrentGameDisplay();
+    INT colorIndex = 0;
+    if (game.gameType == GameType::KOV1 || game.gameType == GameType::KOV2)
+        colorIndex = colorTable.size()-1;
+
+    colorTable[colorIndex] = ui->showBackground->checkState() ? qRgba(0, 0, 0, 0) : Cache::FileCache::GetInstance().defaultBackgroundColor;
 
     int current = m_mainWindow->getCurrentSel();
     if (auto* coordinateInfo = std::get_if<KOV1CoordinateInfo>(&m_coordinateInfos[current])) {
@@ -342,5 +347,12 @@ void CoordinateCalculator::on_outputBtn_pressed()
 void CoordinateCalculator::on_showCenterCheck_stateChanged(int state)
 {
     ui->k_imageView->setShowCenter(state);
+}
+
+
+void CoordinateCalculator::on_showBackground_stateChanged(int show)
+{
+    ui->k_imageView->setBorderVisible(show);
+    DrawOneImage(imageInfo, m_palArray, ui->k_imageView);
 }
 

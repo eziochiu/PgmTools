@@ -38,6 +38,8 @@ private slots:
 
     void on_showCenterCheck_stateChanged(int arg1);
 
+    void on_showBackground_stateChanged(int arg1);
+
 private:
     Ui::CoordinateCalculator *ui;
 

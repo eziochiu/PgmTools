@@ -63,10 +63,10 @@ QColor ImageWidget::getThemeColor() const
 void ImageWidget::paintEvent(QPaintEvent* event)
 {
     QPainter painter(this);
-    painter.setRenderHint(QPainter::Antialiasing);
+    painter.setRenderHint(QPainter::Antialiasing, false);
 
     int tenCenterX = rect().width() / 2 - m_borderWidth;
-    int tenCenterY = rect().height() / 2 - m_borderWidth;
+    int tenCenterY = rect().height() / 2;
     int crossSize = 10;
 
     QRect crossRect(tenCenterX - crossSize, tenCenterY - crossSize, crossSize * 2, crossSize * 2);
@@ -81,7 +81,7 @@ void ImageWidget::paintEvent(QPaintEvent* event)
         QPoint targetCenter;
         if (m_needOffset) {
             int centerX = rect().width() / 2 - 2 * m_borderWidth;
-            int centerY = rect().height() / 2 - 2 * m_borderWidth;
+            int centerY = rect().height() / 2 - m_borderWidth;
             int imageX = centerX + m_pixmap.width()/2;
             int imageY = centerY + m_pixmap.height()/2;
             imageX -= m_offset.x();
@@ -102,6 +102,9 @@ void ImageWidget::paintEvent(QPaintEvent* event)
     QColor themeColor = getThemeColor();
 
     if (m_showBorder) {
+        if (m_pixmap.isNull()) {
+            targetRect.adjust(m_borderWidth, m_borderWidth, -m_borderWidth, -m_borderWidth);
+        }
         QPen pen(m_useCustomBorderColor ? m_customBorderColor : themeColor, m_borderWidth);
         painter.setPen(pen);
         painter.drawRect(targetRect);
