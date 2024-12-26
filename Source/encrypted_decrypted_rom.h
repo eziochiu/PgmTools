@@ -24,7 +24,7 @@ private slots:
 
     void on_comboBox_currentIndexChanged(int index);
 
-
+    void processRomFile();
 
 private:
     Ui::encrypted_decrypted_ROM *ui;

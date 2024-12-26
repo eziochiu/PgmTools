@@ -17,11 +17,6 @@
 #include <QWidget>
 
 
-
-
-
-QString fileName;
-
 encrypted_decrypted_ROM::encrypted_decrypted_ROM(QWidget *parent)
     : QDialog(parent)
     , ui(new Ui::encrypted_decrypted_ROM)
@@ -44,330 +39,274 @@ encrypted_decrypted_ROM::~encrypted_decrypted_ROM()
 
 void encrypted_decrypted_ROM::on_pushButton_clicked()
 {
-    fileName=QFileDialog::getOpenFileName(nullptr,tr("请选择ROM文件"),"",tr("所有文件(*.*)"));
+    QString fileName = QFileDialog::getOpenFileName(nullptr,tr("请选择ROM文件"),"",tr("所有文件(*.*)"));
     if(!fileName.isEmpty())
     {
         ui->lineEdit_ROM_path->setText(fileName);//显示ROM路径
     }
 }
 
-
-void encrypted_decrypted_ROM::on_pushButton_2_clicked()
+void encrypted_decrypted_ROM::processRomFile()
 {
+    QString filePath = ui->lineEdit_ROM_path->text();
 
-
-    int nSel=ui->comboBox->currentIndex();
-    qDebug()<<nSel;
-
-    FILE *fp=fopen(fileName.toStdString().c_str(),"rb");
-    if(NULL==fp)
-    {
-        QMessageBox::warning(this,"警告","无法打开ROM文件!");
-        qDebug()<<"无法打开ROM文件!\r\n"<<fileName.toStdString().c_str();
+    if (filePath.isEmpty()) {
+        QMessageBox::warning(this, tr("警告"), tr("请先选择ROM文件!"));
         return;
     }
-    fseek(fp,0,SEEK_END);
-    int nLen=ftell(fp);
+
+#ifdef Q_OS_WIN
+    FILE *fp = _wfopen(filePath.toStdWString().c_str(), L"rb");
+#else
+    FILE *fp = fopen(filePath.toLocal8Bit().constData(), "rb");
+#endif
+
+    if (NULL == fp) {
+        QMessageBox::warning(this, "警告", "无法打开ROM文件!");
+        qDebug() << "无法打开ROM文件!\r\n" << filePath;
+        return;
+    }
+
+    fseek(fp, 0, SEEK_END);
+    int nLen = ftell(fp);
     rewind(fp);
-    UINT8 *pucRom=new UINT8[nLen];
-    fread(pucRom,1,nLen,fp);
+    UINT8 *pucRom = new UINT8[nLen];
+    fread(pucRom, 1, nLen, fp);
     fclose(fp);
 
-    UINT16 *pus=(UINT16*)pucRom;
-    int nf=nLen;
+    UINT16 *pus = (UINT16*)pucRom;
+    int nSel = ui->comboBox->currentIndex();
 
-    switch(nSel)
-    {
+    switch(nSel) {
     case 0:
-        pgm_decrypt_kov(pus,nf);
+        pgm_decrypt_kov(pus,nLen);
         break;
     case 1:
-        pgm_decrypt_kovsh(pus,nf);
+        pgm_decrypt_kovsh(pus,nLen);
         break;
     case 2:
-        pgm_decrypt_kovshp(pus,nf);
+        pgm_decrypt_kovshp(pus,nLen);
         break;
     case 3:
-        pgm_decrypt_kov2(pus,nf);
+        pgm_decrypt_kov2(pus,nLen);
         break;
     case 4:
-        pgm_decrypt_kov2p(pus,nf);
+        pgm_decrypt_kov2p(pus,nLen);
         break;
     case 5:
-        pgm_decrypt_theglad(pus,nf);
+        pgm_decrypt_theglad(pus,nLen);
         break;
     case 6:
-        pgm_decrypt_oldsplus(pus,nf);
+        pgm_decrypt_oldsplus(pus,nLen);
         break;
     case 7:
-        pgm_decrypt_photoy2k(pus,nf);
+        pgm_decrypt_photoy2k(pus,nLen);
         break;
     case 8:
-        pgm_decrypt_py2k2(pus,nf);
+        pgm_decrypt_py2k2(pus,nLen);
         break;
     case 9:
-        pgm_decrypt_pstar(pus,nf);
+        pgm_decrypt_pstar(pus,nLen);
         break;
     case 10:
-        pgm_decrypt_dfront(pus,nf);
+        pgm_decrypt_dfront(pus,nLen);
         break;
     case 11:
-        pgm_decrypt_ddp2(pus,nf);
+        pgm_decrypt_ddp2(pus,nLen);
         break;
     case 12:
-        pgm_decrypt_mm(pus,nf);
+        pgm_decrypt_mm(pus,nLen);
         break;
     case 13:
-        pgm_decrypt_killbldp(pus,nf);
+        pgm_decrypt_killbldp(pus,nLen);
         break;
     case 14:
-        pgm_decrypt_svg(pus,nf);
+        pgm_decrypt_svg(pus,nLen);
         break;
     case 15:
-        pgm_decrypt_svgpcb(pus,nf);
+        pgm_decrypt_svgpcb(pus,nLen);
         break;
     case 16:
-        pgm_decrypt_ket(pus,nf);
+        pgm_decrypt_ket(pus,nLen);
         break;
     case 17:
-        pgm_decrypt_espgal(pus,nf);
+        pgm_decrypt_espgal(pus,nLen);
         break;
     case 18:
-        pgm_decrypt_happy6in1(pus,nf);
+        pgm_decrypt_happy6in1(pus,nLen);
         break;
     case 19:
-        pgm_decrypt_puzzli2(pus,nf);
+        pgm_decrypt_puzzli2(pus,nLen);
         break;
     case 20:
-        pgm_decrypt_lhzb3(pus,nf);
+        pgm_decrypt_lhzb3(pus,nLen);
         break;
     case 21:
-        pgm_decrypt_lhzb4(pus,nf);
+        pgm_decrypt_lhzb4(pus,nLen);
         break;
     case 22:
-        pgm_decrypt_sddz(pus,nf);
+        pgm_decrypt_sddz(pus,nLen);
         break;
     case 23:
-        pgm_decrypt_sdwx(pus,nf);
+        pgm_decrypt_sdwx(pus,nLen);
         break;
     case 24:
-        pgm_decrypt_chessc2(pus,nf);
+        pgm_decrypt_chessc2(pus,nLen);
         break;
     case 25:
-        pgm_decrypt_kov(pus,nf);
+        pgm_decrypt_kov(pus,nLen);
         break;
     case 26:
-        pgm_decrypt_klxyj(pus,nf);
+        pgm_decrypt_klxyj(pus,nLen);
         break;
     case 27:
-        pgm_decrypt_gonefsh2(pus,nf);
+        pgm_decrypt_gonefsh2(pus,nLen);
         break;
     case 28:
-        pgm_decrypt_mgfx(pus,nf);
+        pgm_decrypt_mgfx(pus,nLen);
         break;
     case 29:
-        pgm_decrypt_fearless(pus,nf);
+        pgm_decrypt_fearless(pus,nLen);
         break;
     case 30:
-        pgm_decrypt_pgm3in1(pus,nf);
+        pgm_decrypt_pgm3in1(pus,nLen);
         break;
-
     case 31:
-
-        decrypter_rom(pus,nf,orleg2_key);
+        decrypter_rom(pus,nLen,orleg2_key);
         break;
-
     case 32:
-
-        decrypter_rom(pus,nf,m312cn_key);
+        decrypter_rom(pus,nLen,m312cn_key);
         break;
     case 33:
-
-        decrypter_rom(pus,nf,cjddzsp_key);
+        decrypter_rom(pus,nLen,cjddzsp_key);
         break;
     case 34:
-
-        decrypter_rom(pus,nf,cjdh2_key);
+        decrypter_rom(pus,nLen,cjdh2_key);
         break;
-
-    case 35://kov100
-
-        {
-            UINT16 *pus_kov3=new UINT16[nf/2];
-            {
-                for (int i = 0; i < nf/2; i++)
-                {
-                    pus_kov3[i] = pus[i^0x3e8aa8]^0xc530;
-                }
-            }
-            memcpy(pus,pus_kov3,nf);
-
-            decrypter_rom(pus,nf,kov3_key);
-            delete [] pus_kov3;
+    case 35: {
+        UINT16 *pus_kov3=new UINT16[nLen/2];
+        for (int i = 0; i < nLen/2; i++) {
+            pus_kov3[i] = pus[i^0x3e8aa8]^0xc530;
         }
+        memcpy(pus,pus_kov3,nLen);
+        decrypter_rom(pus,nLen,kov3_key);
+        delete [] pus_kov3;
         break;
-    case 36://kov102
-
-        {
-            UINT16 *pus_kov3=new UINT16[nf/2];
-            {
-                for (int i = 0; i < nf/2; i++)
-                {
-                    pus_kov3[i] = pus[i^0x021d37]^0x81d0;
-                }
-            }
-            memcpy(pus,pus_kov3,nf);
-
-            decrypter_rom(pus,nf,kov3_key);
-            delete [] pus_kov3;
+    }
+    case 36: {
+        UINT16 *pus_kov3=new UINT16[nLen/2];
+        for (int i = 0; i < nLen/2; i++) {
+            pus_kov3[i] = pus[i^0x021d37]^0x81d0;
         }
+        memcpy(pus,pus_kov3,nLen);
+        decrypter_rom(pus,nLen,kov3_key);
+        delete [] pus_kov3;
         break;
-
-
-
-    case 37://kov104
-
-
-
-
-        {
-            UINT16 *pus_kov3=new UINT16[nf/2];
-            {
-                for (int i = 0; i < nf/2; i++)
-                {
-                    pus_kov3[i] = pus[i^0x18ec71]^0xb89d;
-                }
-            }
-            memcpy(pus,pus_kov3,nf);
-
-            decrypter_rom(pus,nf,kov3_key);
-            delete [] pus_kov3;
+    }
+    case 37: {
+        UINT16 *pus_kov3=new UINT16[nLen/2];
+        for (int i = 0; i < nLen/2; i++) {
+            pus_kov3[i] = pus[i^0x18ec71]^0xb89d;
         }
+        memcpy(pus,pus_kov3,nLen);
+        decrypter_rom(pus,nLen,kov3_key);
+        delete [] pus_kov3;
         break;
-
+    }
     case 38:
-
-        decrypter_rom(pus,nf,kov2_key);
+        decrypter_rom(pus,nLen,kov2_key);
         break;
     case 39:
-
-        decrypter_rom(pus,nf,ddpdoj_key);
+        decrypter_rom(pus,nLen,ddpdoj_key);
         break;
     case 40:
-
-        decrypter_rom_encrypt(pus,nf,orleg2_key);
+        decrypter_rom_encrypt(pus,nLen,orleg2_key);
         break;
     case 41:
-
-        decrypter_rom_encrypt(pus,nf,m312cn_key);
+        decrypter_rom_encrypt(pus,nLen,m312cn_key);
         break;
     case 42:
-
-
-        decrypter_rom_encrypt(pus,nf,cjddzsp_key);
+        decrypter_rom_encrypt(pus,nLen,cjddzsp_key);
         break;
     case 43:
-
-
-        decrypter_rom_encrypt(pus,nf,cjdh2_key);
+        decrypter_rom_encrypt(pus,nLen,cjdh2_key);
         break;
-    case 44://kov100
-
-        {
-            decrypter_rom_encrypt(pus,nf,kov3_key);
-            UINT16 *pus_kov3=new UINT16[nf/2];
-            {
-                for (int i = 0; i < nf/2; i++)
-                {
-                    pus_kov3[i] = pus[i^0x3e8aa8]^0xc530;
-                }
-            }
-            memcpy(pus,pus_kov3,nf);
-            delete [] pus_kov3;
+    case 44: {
+        decrypter_rom_encrypt(pus,nLen,kov3_key);
+        UINT16 *pus_kov3=new UINT16[nLen/2];
+        for (int i = 0; i < nLen/2; i++) {
+            pus_kov3[i] = pus[i^0x3e8aa8]^0xc530;
         }
+        memcpy(pus,pus_kov3,nLen);
+        delete [] pus_kov3;
         break;
-    case 45://kov102
-
-
-
-        {
-            decrypter_rom_encrypt(pus,nf,kov3_key);
-            UINT16 *pus_kov3=new UINT16[nf/2];
-            {
-                for (int i = 0; i < nf/2; i++)
-                {
-                    pus_kov3[i] = pus[i^0x021d37]^0x81d0;
-                }
-            }
-            memcpy(pus,pus_kov3,nf);
-            delete [] pus_kov3;
+    }
+    case 45: {
+        decrypter_rom_encrypt(pus,nLen,kov3_key);
+        UINT16 *pus_kov3=new UINT16[nLen/2];
+        for (int i = 0; i < nLen/2; i++) {
+            pus_kov3[i] = pus[i^0x021d37]^0x81d0;
         }
+        memcpy(pus,pus_kov3,nLen);
+        delete [] pus_kov3;
         break;
-
-    case 46://kov104
-
-
-
-
-
-        {
-            decrypter_rom_encrypt(pus,nf,kov3_key);
-            UINT16 *pus_kov3=new UINT16[nf/2];
-            {
-                for (int i = 0; i < nf/2; i++)
-                {
-                    pus_kov3[i] = pus[i^0x18ec71]^0xb89d;
-                }
-            }
-            memcpy(pus,pus_kov3,nf);
-            delete [] pus_kov3;
+    }
+    case 46: {
+        decrypter_rom_encrypt(pus,nLen,kov3_key);
+        UINT16 *pus_kov3=new UINT16[nLen/2];
+        for (int i = 0; i < nLen/2; i++) {
+            pus_kov3[i] = pus[i^0x18ec71]^0xb89d;
         }
+        memcpy(pus,pus_kov3,nLen);
+        delete [] pus_kov3;
         break;
+    }
     case 47:
-
-
-        decrypter_rom_encrypt(pus,nf,kov2_key);
+        decrypter_rom_encrypt(pus,nLen,kov2_key);
         break;
     case 48:
-
-
-        decrypter_rom_encrypt(pus,nf,ddpdoj_key);
+        decrypter_rom_encrypt(pus,nLen,ddpdoj_key);
         break;
-
     case 49:
-        pgm_decrypt_killbld(pus,nf);
+        pgm_decrypt_killbld(pus,nLen);
         break;
-
     default:
-        QMessageBox::warning(this,"警告","请选择游戏名称!");
-        break;
+        QMessageBox::warning(this, "警告", "请选择游戏名称!");
+        delete[] pucRom;
+        return;
+    }
 
-      }
-    FILE *fp2=fopen(fileName.toStdString().c_str(),"wb");
-    if(NULL==fp2)
-    {
-        QMessageBox::warning(this,"警告","无法写入ROM文件!");
+#ifdef Q_OS_WIN
+    FILE *fp2 = _wfopen(filePath.toStdWString().c_str(), L"wb");
+#else
+    FILE *fp2 = fopen(filePath.toLocal8Bit().constData(), "wb");
+#endif
+
+    if (NULL == fp2) {
+        QMessageBox::warning(this, "警告", "无法写入ROM文件!");
+        delete[] pucRom;
         return;
     }
     rewind(fp2);
-    fwrite(pucRom,1,nLen,fp2);
+    fwrite(pucRom, 1, nLen, fp2);
     fclose(fp2);
 
-
-    if(pucRom)
-    {
-        delete[]pucRom;
-        pucRom=0;
+    if (pucRom) {
+        delete[] pucRom;
+        pucRom = nullptr;
     }
-    QMessageBox::information(this, "恭喜","操作成功!");
+    QMessageBox::information(this, "恭喜", "操作成功!");
+}
 
 
+void encrypted_decrypted_ROM::on_pushButton_2_clicked()
+{
+    processRomFile();
 }
 
 
 void encrypted_decrypted_ROM::on_comboBox_activated(int index)
 {
-
 
 }
 
