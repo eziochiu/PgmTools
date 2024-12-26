@@ -21,8 +21,7 @@ public:
     ~CoordinateCalculator();
 
 public:
-    void updateView(bool flush);
-    void OnUpdateView();
+    void OnUpdateView(bool flush);
 
 protected:
     bool pointInRect(const QPoint& point, const QRect& rect);
@@ -63,6 +62,7 @@ private:
     void DrawOneImage(BMPImageInfo& imageInfo, const std::vector<uint16_t>& palArray, ImageWidget* widget);
     void updateImagePostion();
     void centerColorWidgetSelected(const QColor& color, int index);
+    void updateView(bool flush);
 };
 
 #endif // COORDINATECALCULATOR_H

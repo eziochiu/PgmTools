@@ -27,9 +27,6 @@ public:
         update();
     }
 
-    bool m_showCenter = true;
-    QColor m_centerColor = Qt::red;
-
     void setShowCenter(bool show) {
         m_showCenter = show;
         update();
@@ -45,6 +42,11 @@ public:
         update();
     }
 
+    void setNeedOffset(bool need) {
+        m_needOffset = need;
+        update();
+    }
+
 protected:
     void paintEvent(QPaintEvent* event) override;
     void changeEvent(QEvent *event) override;
@@ -52,6 +54,9 @@ protected:
 
 private:
     QPixmap m_pixmap;
+    bool m_showCenter = false;
+    QColor m_centerColor = Qt::red;
+    bool m_needOffset{false};
     bool m_showBorder{false};
     bool m_showCrossLine{false};
     QColor m_customBorderColor{Qt::black};

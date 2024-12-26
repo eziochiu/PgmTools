@@ -12,15 +12,19 @@ CoordinateCalculator::CoordinateCalculator(QWidget *parent)
 {
     ui->setupUi(this);
     ui->fatherView->setBorderVisible(true);
-    ui->k_imageView->setCrossLineVisible(true);
+
     ui->showCenterCheck->setChecked(true);
+
+    ui->k_imageView->setCrossLineVisible(true);
+    ui->k_imageView->setShowCenter(true);
+    ui->k_imageView->setNeedOffset(true);
     //k_imageView安装事件触发器
     ui->k_imageView->setFocusPolicy(Qt::StrongFocus);
     ui->k_imageView->installEventFilter(this);
     ui->k_imageView->setFocusPolicy(Qt::StrongFocus);
     ui->k_imageView->setAttribute(Qt::WA_Hover);
 
-    OnUpdateView();
+    OnUpdateView(true);
 
     QVector<QColor> colors = { QColor(255, 0, 0) };
     ui->CenterColorWidget->setColorButtonCount(1, 1, colors);
@@ -39,9 +43,11 @@ CoordinateCalculator::~CoordinateCalculator()
     delete ui;
 }
 
-void CoordinateCalculator::OnUpdateView()
+void CoordinateCalculator::OnUpdateView(bool flush)
 {
-    m_coordinateInfos = m_mainWindow->imageCoordinate;
+    if (flush) {
+        m_coordinateInfos = m_mainWindow->imageCoordinate;
+    }
     m_coordinateInfosCopy = m_mainWindow->imageCoordinate;
     updateView(true);
 }

@@ -60,7 +60,6 @@ HEADERS += \
 FORMS += \
     UI/encrypted_decrypted_rom.ui \
     UI/coordinatecalculator.ui \
-    UI/encrypted_decrypted_rom.ui \
     UI/imagelookup.ui \
     UI/pgmtool.ui
 

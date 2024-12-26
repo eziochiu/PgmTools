@@ -79,15 +79,18 @@ void ImageWidget::paintEvent(QPaintEvent* event)
     if (!m_pixmap.isNull()) {
         targetRect = m_pixmap.rect();
         QPoint targetCenter;
-        int centerX = rect().width() / 2 - 2 * m_borderWidth;
-        int centerY = rect().height() / 2 - 2 * m_borderWidth;
-        int imageX = centerX + m_pixmap.width()/2;
-        int imageY = centerY + m_pixmap.height()/2;
-        imageX -= m_offset.x();
-        imageY -= m_offset.y();
-        targetCenter.setX(imageX);
-        targetCenter.setY(imageY);
-
+        if (m_needOffset) {
+            int centerX = rect().width() / 2 - 2 * m_borderWidth;
+            int centerY = rect().height() / 2 - 2 * m_borderWidth;
+            int imageX = centerX + m_pixmap.width()/2;
+            int imageY = centerY + m_pixmap.height()/2;
+            imageX -= m_offset.x();
+            imageY -= m_offset.y();
+            targetCenter.setX(imageX);
+            targetCenter.setY(imageY);
+        } else {
+            targetCenter = rect().center();
+        }
         targetRect.moveCenter(targetCenter);
 
         // 绘制图片

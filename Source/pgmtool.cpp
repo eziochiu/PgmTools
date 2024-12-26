@@ -595,7 +595,7 @@ void PGMTool::updateImageLookUpWindow(bool resetWeapon)
         imageLook->OnUpdateView();
     }
     if (coordinateDialog) {
-        coordinateDialog->OnUpdateView();
+        coordinateDialog->OnUpdateView(resetWeapon);
     }
 }
 
@@ -1063,7 +1063,7 @@ void PGMTool::handleKeyPageUp()
     // 确保新选中的单元格可见
     ensureItemVisible();
 
-    updateImageLookUpWindow(true);
+    updateImageLookUpWindow(false);
 }
 
 void PGMTool::handleKeyPageDown()
@@ -1074,7 +1074,7 @@ void PGMTool::handleKeyPageDown()
     // 确保新选中的单元格可见
     ensureItemVisible();
 
-    updateImageLookUpWindow(true);
+    updateImageLookUpWindow(false);
 }
 
 void PGMTool::moveTableSelection(int rowDelta)
@@ -1094,7 +1094,7 @@ void PGMTool::moveTableSelection(int rowDelta)
     // 确保新选中的单元格可见
     ensureItemVisible();
 
-    updateImageLookUpWindow(true);
+    updateImageLookUpWindow(false);
 }
 
 void PGMTool::ensureItemVisible()
