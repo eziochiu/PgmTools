@@ -85,18 +85,18 @@ if (pRomAddress.left(2).toUpper() != "0X")\
     }\
 
 namespace Utils {
-    inline void showMessageBox(const QString& title, const QString& text, QMessageBox::Icon icon = QMessageBox::Critical) {
+    inline void showMessageBox(const QString& title, const QString& text, QMessageBox::Icon icon = QMessageBox::Critical, QWidget *parent = nullptr) {
         QMetaObject::invokeMethod(qApp, [=]() {
-            QMessageBox msgBox(icon, title, text, QMessageBox::Ok, nullptr);
+            QMessageBox msgBox(icon, title, text, QMessageBox::Ok, parent);
             msgBox.exec();
         }, Qt::QueuedConnection);
     }
 
     // 带结果返回的询问框
-    inline QMessageBox::StandardButton showQuestionMessageBox(const QString& title,const QString& text, QMessageBox::StandardButtons buttons = QMessageBox::Ok | QMessageBox::Cancel) {
+    inline QMessageBox::StandardButton showQuestionMessageBox(const QString& title, const QString& text, QMessageBox::StandardButtons buttons = QMessageBox::Ok | QMessageBox::Cancel, QWidget *parent = nullptr) {
         QMessageBox::StandardButton result = QMessageBox::Cancel;
         QMetaObject::invokeMethod(qApp, [&]() {
-            result = QMessageBox::question(nullptr, title, text, buttons);
+            result = QMessageBox::question(parent, title, text, buttons);
         }, Qt::BlockingQueuedConnection);
         return result;
     }
@@ -1276,7 +1276,7 @@ inline UINT HexStringToUint(const QString& hexStr)
 /// <param name="filePath"></param>
 inline void serializeKovCoordinates(const std::vector<Kov_Coordinate>& coordinates, const QString& filePath) {
     QFile file(filePath);
-    if (!file.open(QIODevice::ReadOnly | QIODevice::Unbuffered)) {
+    if (!file.open(QIODevice::ReadWrite | QIODevice::Unbuffered)) {
         std::cerr << "Failed to open file for writing.\n";
         return;
     }
@@ -1292,7 +1292,7 @@ inline void serializeKovCoordinates(const std::vector<Kov_Coordinate>& coordinat
 
 inline void serializeCollElemDatas(const std::vector<std::vector<Kov_CollDataElem>>& collDataElems, const QString& filePath) {
     QFile file(filePath);
-    if (!file.open(QIODevice::ReadOnly)) {
+    if (!file.open(QIODevice::ReadWrite)) {
         std::cerr << "Failed to open file for writing.\n";
         return;
     }

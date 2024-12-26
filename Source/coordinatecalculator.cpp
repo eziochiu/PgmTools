@@ -4,6 +4,7 @@
 #include "FileCache.h"
 #include "imagewidget.h"
 #include <QEvent>
+#include <QFileDialog>
 
 CoordinateCalculator::CoordinateCalculator(QWidget *parent)
     : QDialog(parent)
@@ -104,8 +105,11 @@ void CoordinateCalculator::updateView(bool flush) {
 }
 
 void CoordinateCalculator::updateImagePostion() {
-    DrawOneImage(imageInfo, m_palArray, ui->k_imageView);
-    INT32 current = m_mainWindow->getCurrentSel();
+
+    int current = m_mainWindow->getCurrentSel();
+    if (auto* coordinateInfo = std::get_if<KOV1CoordinateInfo>(&m_coordinateInfos[current])) {
+        ui->k_imageView->setOffset(UINT16_TO_INT16(coordinateInfo->x), UINT16_TO_INT16(coordinateInfo->y));
+    }
     updateInfo(current);
 }
 
@@ -217,6 +221,22 @@ bool CoordinateCalculator::eventFilter(QObject *watched, QEvent *event)
 void CoordinateCalculator::keyPressEvent(QKeyEvent *event)
 {
     int current = m_mainWindow->getCurrentSel();
+
+    if (event->key() == Qt::Key_W || event->key() == Qt::Key_S) {
+        if (m_mainWindow) {
+            switch (event->key()) {
+            case Qt::Key_W:
+                m_mainWindow->handleKeyUp();
+                break;
+            case Qt::Key_S:
+                m_mainWindow->handleKeyDown();
+                break;
+            }
+            updateView(true);
+            return;
+        }
+    }
+
     if (auto* coordinateInfo = std::get_if<KOV1CoordinateInfo>(&m_coordinateInfos[current])) {
         switch (event->key()) {
         case Qt::Key_Left:
@@ -281,17 +301,41 @@ void CoordinateCalculator::DrawOneImage(BMPImageInfo& imageInfo, const std::vect
 
 void CoordinateCalculator::on_recoverBtn_pressed()
 {
-
+    INT32 current = m_mainWindow->getCurrentSel();
+    if (auto* coordinateInfo = std::get_if<KOV1CoordinateInfo>(&m_coordinateInfos[current])) {
+        if (auto* coordinateInfo2 = std::get_if<KOV1CoordinateInfo>(&m_coordinateInfosCopy[current])) {
+            coordinateInfo->x = coordinateInfo2->x;
+            coordinateInfo->y = coordinateInfo2->y;
+            updateImagePostion();
+        }
+    }
 }
 
 void CoordinateCalculator::on_recoverAllBtn_pressed()
 {
-
+    m_coordinateInfos = m_coordinateInfosCopy;
+    updateImagePostion();
 }
 
 void CoordinateCalculator::on_outputBtn_pressed()
 {
+    QString filePath = QFileDialog::getSaveFileName(this, tr("保存文件"), QDir::currentPath() + "/坐标.rom", tr("ROM文件 (*.rom);;所有文件 (*)"));
 
+    if (!filePath.isEmpty()) {
+        if (!filePath.endsWith(".rom", Qt::CaseInsensitive)) {
+            filePath += ".rom";
+        }
+        QFileInfo checkFile(filePath);
+        if (checkFile.exists()) {
+            QMessageBox::StandardButton reply;
+            reply = Utils::showQuestionMessageBox(tr("确认覆盖"), tr("文件已存在，是否要覆盖？"), QMessageBox::Yes|QMessageBox::No, this);
+            if (reply == QMessageBox::No) {
+                return;
+            }
+        }
+
+        serializeKovCoordinates(m_coordinateInfos, filePath);
+    }
 }
 
 

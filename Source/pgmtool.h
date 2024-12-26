@@ -54,6 +54,10 @@ public:
     std::vector<uint8_t> bromHandle;
     std::vector<uint8_t> aromHandle;
     Ui::PGMTool* getUi() { return ui; }
+
+    void handleKeyUp();
+    void handleKeyDown();
+
 private slots:
     void on_m_gameList_activated(int index);
 
@@ -133,8 +137,6 @@ private:
     void NextPal();
 
     // 处理键盘事件的槽函数
-    void handleKeyUp();
-    void handleKeyDown();
     void handleKeyLeft();
     void handleKeyRight();
     void handleKeyPageUp();
