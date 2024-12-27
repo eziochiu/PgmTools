@@ -128,8 +128,6 @@ public:
 
         std::vector<uint8_t> brom = FileCache::GetInstance().GetBromHandle();
         std::vector<uint8_t> arom = FileCache::GetInstance().GetAromHandle();
-        bool bIsMoreThan16_32MB = (brom.size() <= 0x2000000 && brom.size() > 0x1000000);
-        bool bIsMoreThan32MB = (brom.size() > 0x2000000);
 
         uiAdrPicFront = KOVSWAPNOADDR(bromPtr) & 0xFFFFFF;
         uiAdrPicReal = (uiAdrPicFront + uiAdrBase);
@@ -148,31 +146,10 @@ public:
 
         // 地址修正
         if (((uiAdrPicReal >> 16) & 0xff) == 0x7F) {
-            if (bIsMoreThan16_32MB) {
-                if ((brom[((uiAdrPicReal & 0xffff) << 3) + 0x1000000] == 0xEF) &&
-                    (brom[((uiAdrPicReal & 0xffff) << 3) + 0x1000001] == 0xBE) &&
-                    (brom[((uiAdrPicReal & 0xffff) << 3) + 0x1000002] == 0xAD) &&
-                    (brom[((uiAdrPicReal & 0xffff) << 3) + 0x1000003] == 0xDE))
-                {
-                    int oboff = uiAdrPicReal;
-                    uiAdrPicReal = (brom[((oboff & 0xffff) << 3) + 0x1000004] << 0) |
-                                   (brom[((oboff & 0xffff) << 3) + 0x1000005] << 8) |
-                                   (brom[((oboff & 0xffff) << 3) + 0x1000006] << 16) |
-                                   (brom[((oboff & 0xffff) << 3) + 0x1000007] << 24);
-                }
-            }
-            else if (bIsMoreThan32MB) {
-                if ((brom[((uiAdrPicReal & 0xffff) << 3) + 0x2000000] == 0xBF) &&
-                    (brom[((uiAdrPicReal & 0xffff) << 3) + 0x2000001] == 0xDE) &&
-                    (brom[((uiAdrPicReal & 0xffff) << 3) + 0x2000002] == 0xAE) &&
-                    (brom[((uiAdrPicReal & 0xffff) << 3) + 0x2000003] == 0xED))
-                {
-                    int oboff = uiAdrPicReal;
-                    uiAdrPicReal = (brom[((oboff & 0xffff) << 3) + 0x2000004] << 0) |
-                                   (brom[((oboff & 0xffff) << 3) + 0x2000005] << 8) |
-                                   (brom[((oboff & 0xffff) << 3) + 0x2000006] << 16) |
-                                   (brom[((oboff & 0xffff) << 3) + 0x2000007] << 24);
-                }
+            if ((brom[((uiAdrPicReal & 0xffff) << 3) + 0x1000000] == 0xEF) && (brom[((uiAdrPicReal & 0xffff) << 3) + 0x1000001] == 0xBE) && (brom[((uiAdrPicReal & 0xffff) << 3) + 0x1000002] == 0xAD) && (brom[((uiAdrPicReal & 0xffff) << 3) + 0x1000003] == 0xDE))
+            {
+                int oboff = uiAdrPicReal;
+                uiAdrPicReal = (brom[((oboff & 0xffff) << 3) + 0x1000004] << 0) | (brom[((oboff & 0xffff) << 3) + 0x1000005] << 8) | (brom[((oboff & 0xffff) << 3) + 0x1000006] << 16) | (brom[((oboff & 0xffff) << 3) + 0x1000007] << 24);
             }
         }
 
@@ -189,8 +166,7 @@ public:
         }
 
         wide /= 16;
-        aoffset = (brom[boffset + 3] << 24) | (brom[boffset + 2] << 16) |
-                  (brom[boffset + 1] << 8) | brom[boffset];
+        aoffset = (brom[boffset + 3] << 24) | (brom[boffset + 2] << 16) | (brom[boffset + 1] << 8) | brom[boffset];
         aoffset >>= 1;
         boffset += 4;
 
@@ -266,8 +242,7 @@ public:
         return 0x0;
     }
 
-    BMPImageInfo GetPGM2Image(const GameDisplay& currentGame, const PGM2_Image_List& imageInfo,
-                              uint32_t bm_base, uint32_t cg_base, const std::vector<uint16_t>& pal) {
+    BMPImageInfo GetPGM2Image(const GameDisplay& currentGame, const PGM2_Image_List& imageInfo, uint32_t bm_base, uint32_t cg_base, const std::vector<uint16_t>& pal) {
         const auto& bromHandle = FileCache::GetInstance().GetBromHandle();
         const auto& aromHandle = FileCache::GetInstance().GetAromHandle();
 
@@ -305,10 +280,7 @@ public:
             for (uint32_t j = 0; j < paletteDataLength / 2; j++) {
                 uint16_t colorData = cgData[j];
                 // 保持原始的位运算逻辑
-                colorData = (((colorData >> 0) & 7) << 0) |
-                            (((colorData >> 8) & 7) << 3) |
-                            (((colorData >> 3) & 7) << 8) |
-                            (((colorData >> 11) & 7) << 11);
+                colorData = (((colorData >> 0) & 7) << 0) | (((colorData >> 8) & 7) << 3) | (((colorData >> 3) & 7) << 8) | (((colorData >> 11) & 7) << 11);
                 paletteIndices[2 * j + 0] = colorData % 0x100;
                 paletteIndices[2 * j + 1] = colorData / 0x100;
             }
@@ -419,48 +391,35 @@ public:
         UINT uiAdrWantedB0 = 0;
         UINT uiAdrWantedB8 = 0;
         QString mm2 = "";
-        if (type == 2)//32m加图
+        if (type == 2)//额外的索引加图
         {
-            if (StringToUintx(bromAddress) > 0x2000000 && StringToUintx(bromAddress) < 0x2500000)
-            {
-                Utils::showMessageBox("错误", "请在0x2100000之后的BROM地址或者0x2000000之前的地址加图，因为第0x2000000-0x24fffff之间数据作为中间跳转区数据! ");
-                return {};
-            }
-            if (StringToUintx(bromAddress) >= 0x2500000)
-            {
-                FILE* fp_b = fopen(game.bromPath.toLocal8Bit().constData(), "rb");
-                rewind(fp_b);
-                fseek(fp_b, 0x2000000, 0);
-                UINT8* pucB = new UINT8[0x500000];
-                fread(pucB, 1, 0x500000, fp_b);
-                fclose(fp_b);
+            FILE* fp_b = fopen(game.bromPath.toLocal8Bit().constData(), "rb");
+            rewind(fp_b);
+            fseek(fp_b, 0, 0);
+            UINT8* pucB = new UINT8[0x500000];
+            fread(pucB, 1, 0x500000, fp_b);
+            fclose(fp_b);
 
-                bool bFlag = 1;
-                for (int iii = 0; iii < 0x500000; iii += 8)
+            bool bFlag = 1;
+            for (int iii = 0; iii < 0x500000; iii += 8)
+            {
+                UINT uiNum = imageCount * 8;
+                bFlag = 1;
+                for (int jjj = 0; jjj < uiNum; jjj++)
                 {
-                    UINT uiNum = imageCount * 8;
-                    bFlag = 1;
-                    for (int jjj = 0; jjj < uiNum; jjj++)
+                    if (((iii + jjj) < 0x500000))
                     {
-                        if (((iii + jjj) < 0x500000))
+                        if ((0 != pucB[iii + jjj]))
                         {
-                            if ((0 != pucB[iii + jjj]))
-                            {
-                                bFlag = 0;
-                                break;
-                            }
+                            bFlag = 0;
+                            break;
                         }
                     }
-                    if (1 == bFlag) {
-                        uiAdrWantedB0 = iii;
-                        uiAdrWantedB8 = uiAdrWantedB0 / 8;
-                        break;
-                    }
                 }
-                if (0 == bFlag)
-                {
-                    Utils::showMessageBox("错误", "抱歉，第0x2000000-0x24fffff数据已满，无法加图! ");
-                    return {};
+                if (1 == bFlag) {
+                    uiAdrWantedB0 = iii;
+                    uiAdrWantedB8 = uiAdrWantedB0 / 8;
+                    break;
                 }
             }
         }
@@ -847,8 +806,7 @@ public:
         return { nAddA ,nAddB, sPicInfo };
     }
 
-    struct JoinRom_Structure joinImageToPGM2Roms(GameDisplay game, QString& suffix, QString& m_sSpaceProm, QString& m_sSpaceBrom, QString& m_sSpaceArom, QString& m_sBaseBrom, QString& m_sBaseArom, INT32 imageCount, QString& imagePath, INT progress,
-                                                 QProgressBar* k_processbar = nullptr) {
+    struct JoinRom_Structure joinImageToPGM2Roms(GameDisplay game, QString& suffix, QString& m_sSpaceProm, QString& m_sSpaceBrom, QString& m_sSpaceArom, QString& m_sBaseBrom, QString& m_sBaseArom, INT32 imageCount, QString& imagePath, INT progress, QProgressBar* k_processbar = nullptr) {
         UINT nAddB = 0, nAddA = 0;
         // 检查空白地址是否为奇数
         if (StringToUintab(m_sSpaceProm) & 1)
