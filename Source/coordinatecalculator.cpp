@@ -11,6 +11,7 @@ CoordinateCalculator::CoordinateCalculator(QWidget *parent)
     , ui(new Ui::CoordinateCalculator)
     , m_mainWindow(qobject_cast<PGMTool*>(parent))
 {
+    setWindowFlags(Qt::Window | Qt::WindowMinimizeButtonHint | Qt::WindowMaximizeButtonHint | Qt::WindowCloseButtonHint);
     ui->setupUi(this);
     ui->fatherView->setBorderVisible(true);
 
