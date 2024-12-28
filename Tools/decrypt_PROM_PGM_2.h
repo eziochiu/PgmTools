@@ -482,133 +482,6 @@ UINT16 rol(UINT16 num, int shift)
 
     return r|l;
 }
-/*
-void iga_u16_decode(UINT16* rom, int len, int ixor)
-{
-    int i;
-
-    for (i = 1; i < len / 2; i += 2)
-    {
-        UINT16 x = ixor;
-
-        if ((i >> 1) & 0x000001) x ^= 0x0010;
-        if ((i >> 1) & 0x000002) x ^= 0x2004;
-        if ((i >> 1) & 0x000004) x ^= 0x0801;
-        if ((i >> 1) & 0x000008) x ^= 0x0300;
-        if ((i >> 1) & 0x000010) x ^= 0x0080;
-        if ((i >> 1) & 0x000020) x ^= 0x0020;
-        if ((i >> 1) & 0x000040) x ^= 0x4008;
-        if ((i >> 1) & 0x000080) x ^= 0x1002;
-        if ((i >> 1) & 0x000100) x ^= 0x0400;
-        if ((i >> 1) & 0x000200) x ^= 0x0040;
-        if ((i >> 1) & 0x000400) x ^= 0x8000;
-
-        rom[i] ^= x;
-        rom[i] = BITSWAP16(rom[i], 8, 9, 10, 11, 12, 13, 14, 15, 0, 1, 2, 3, 4, 5, 6, 7);
-    }
-}
-
-void iga_u16_encode(UINT16* rom, int len, int ixor)
-{
-    int i;
-
-    for (i = 1; i < len / 2; i += 2)
-    {
-        UINT16 x = ixor;
-
-        if ((i >> 1) & 0x000001) x ^= 0x0010;
-        if ((i >> 1) & 0x000002) x ^= 0x2004;
-        if ((i >> 1) & 0x000004) x ^= 0x0801;
-        if ((i >> 1) & 0x000008) x ^= 0x0300;
-        if ((i >> 1) & 0x000010) x ^= 0x0080;
-        if ((i >> 1) & 0x000020) x ^= 0x0020;
-        if ((i >> 1) & 0x000040) x ^= 0x4008;
-        if ((i >> 1) & 0x000080) x ^= 0x1002;
-        if ((i >> 1) & 0x000100) x ^= 0x0400;
-        if ((i >> 1) & 0x000200) x ^= 0x0040;
-        if ((i >> 1) & 0x000400) x ^= 0x8000;
-
-        rom[i] = BITSWAP16(rom[i], 8, 9, 10, 11, 12, 13, 14, 15, 0, 1, 2, 3, 4, 5, 6, 7);
-
-        rom[i] ^= x;
-    }
-}
-
-void iga_u12_decode(UINT16* rom, int len, int ixor)
-{
-    int i;
-
-    for (i = 0; i < len / 2; i += 2)
-    {
-        UINT16 x = ixor;
-
-        if ((i >> 1) & 0x000001) x ^= 0x9004;
-        if ((i >> 1) & 0x000002) x ^= 0x0028;
-        if ((i >> 1) & 0x000004) x ^= 0x0182;
-        if ((i >> 1) & 0x000008) x ^= 0x0010;
-        if ((i >> 1) & 0x000010) x ^= 0x2040;
-        if ((i >> 1) & 0x000020) x ^= 0x0801;
-        if ((i >> 1) & 0x000040) x ^= 0x0000;
-        if ((i >> 1) & 0x000080) x ^= 0x0000;
-        if ((i >> 1) & 0x000100) x ^= 0x4000;
-        if ((i >> 1) & 0x000200) x ^= 0x0600;
-        if ((i >> 1) & 0x000400) x ^= 0x0000;
-
-        rom[i] ^= x;
-        rom[i] = BITSWAP16(rom[i], 8, 9, 10, 11, 12, 13, 14, 15, 0, 1, 2, 3, 4, 5, 6, 7);
-    }
-}
-
-void iga_u12_encode(UINT16* rom, int len, int ixor)
-{
-    int i;
-
-    for (i = 0; i < len / 2; i += 2)
-    {
-        UINT16 x = ixor;
-
-        if ((i >> 1) & 0x000001) x ^= 0x9004;
-        if ((i >> 1) & 0x000002) x ^= 0x0028;
-        if ((i >> 1) & 0x000004) x ^= 0x0182;
-        if ((i >> 1) & 0x000008) x ^= 0x0010;
-        if ((i >> 1) & 0x000010) x ^= 0x2040;
-        if ((i >> 1) & 0x000020) x ^= 0x0801;
-        if ((i >> 1) & 0x000040) x ^= 0x0000;
-        if ((i >> 1) & 0x000080) x ^= 0x0000;
-        if ((i >> 1) & 0x000100) x ^= 0x4000;
-        if ((i >> 1) & 0x000200) x ^= 0x0600;
-        if ((i >> 1) & 0x000400) x ^= 0x0000;
-
-        rom[i] = BITSWAP16(rom[i], 8, 9, 10, 11, 12, 13, 14, 15, 0, 1, 2, 3, 4, 5, 6, 7);
-
-        rom[i] ^= x;
-    }
-}
-
-
-void pgm2_decrypted_mask_rom(UINT32* rom, int len, UINT32 realspritekey)
-{
-    for (int i = 0; i < len / 4; i++) {
-        UINT32 temp = rom[i] ^ (Swap32(realspritekey));
-        rom[i] = temp;
-    }
-}
-
-void sprite_colour_decode(UINT16* rom, int len)
-{
-    int i;
-
-    for (i = 0; i < len / 2; i++)
-    {
-        rom[i] = BITSWAP16(rom[i], 15, 14, // unused - 6bpp
-                           13, 12, 11,
-                           5, 4, 3,
-                           7, 6, // unused - 6bpp
-                           10, 9, 8,
-                           2, 1, 0);
-    }
-}
-*/
 UINT16 rol_encrypt(UINT16 num, int shift)
 {
     UINT16 r = num>>shift;
@@ -655,4 +528,162 @@ void decrypter_rom_encrypt(UINT16*rom,UINT32 size,UINT16* ptable)
 }
 
 
+static void iga_u16_decode(UINT16 *rom1, int len, int ixor)
+{
+    int i;
+
+    for (i = 1; i < len / 2; i+=2)
+    {
+        UINT16 x = ixor;
+
+        if ( (i>>1) & 0x000001) x ^= 0x0010;
+        if ( (i>>1) & 0x000002) x ^= 0x2004;
+        if ( (i>>1) & 0x000004) x ^= 0x0801;
+        if ( (i>>1) & 0x000008) x ^= 0x0300;
+        if ( (i>>1) & 0x000010) x ^= 0x0080;
+        if ( (i>>1) & 0x000020) x ^= 0x0020;
+        if ( (i>>1) & 0x000040) x ^= 0x4008;
+        if ( (i>>1) & 0x000080) x ^= 0x1002;
+        if ( (i>>1) & 0x000100) x ^= 0x0400;
+        if ( (i>>1) & 0x000200) x ^= 0x0040;
+        if ( (i>>1) & 0x000400) x ^= 0x8000;
+
+        rom1[i] ^= x;
+        rom1[i] = BITSWAP16(rom1[i], 8,9,10,11,12,13,14,15,0,1,2,3,4,5,6,7);
+    }
+}
+static void iga_u12_decode(UINT16* rom2, int len, int ixor)
+{
+    int i;
+
+    for (i = 0; i < len / 2; i+=2)
+    {
+        UINT16 x = ixor;
+
+        if ( (i>>1) & 0x000001) x ^= 0x9004;
+        if ( (i>>1) & 0x000002) x ^= 0x0028;
+        if ( (i>>1) & 0x000004) x ^= 0x0182;
+        if ( (i>>1) & 0x000008) x ^= 0x0010;
+        if ( (i>>1) & 0x000010) x ^= 0x2040;
+        if ( (i>>1) & 0x000020) x ^= 0x0801;
+        if ( (i>>1) & 0x000040) x ^= 0x0000;
+        if ( (i>>1) & 0x000080) x ^= 0x0000;
+        if ( (i>>1) & 0x000100) x ^= 0x4000;
+        if ( (i>>1) & 0x000200) x ^= 0x0600;
+        if ( (i>>1) & 0x000400) x ^= 0x0000;
+
+        rom2[i] ^= x;
+        rom2[i] = BITSWAP16(rom2[i], 8,9,10,11,12,13,14,15,0,1,2,3,4,5,6,7);
+    }
+}
+
+static void iga_u16_encode(UINT16 * rom1, int len, int ixor)
+{
+    int i;
+
+    for (i = 1; i < len / 2; i+=2)
+    {
+        rom1[i] = BITSWAP16(rom1[i], 8,9 ,10,11,12,13,14,15,0,1,2,3,4,5,6,7);
+        //rom1[i] = BITSWAP16(rom1[i], 8,9 ,10,11,12,13,14,15,0,1,2,3,4,5,6,7);
+                                    //15,14,13,12,11,10,09,08,7,6,5,4,3,2,1,0
+        UINT16 x = ixor;
+
+        if ( (i>>1) & 0x000001) x ^= 0x0010;
+        if ( (i>>1) & 0x000002) x ^= 0x2004;
+        if ( (i>>1) & 0x000004) x ^= 0x0801;
+        if ( (i>>1) & 0x000008) x ^= 0x0300;
+        if ( (i>>1) & 0x000010) x ^= 0x0080;
+        if ( (i>>1) & 0x000020) x ^= 0x0020;
+        if ( (i>>1) & 0x000040) x ^= 0x4008;
+        if ( (i>>1) & 0x000080) x ^= 0x1002;
+        if ( (i>>1) & 0x000100) x ^= 0x0400;
+        if ( (i>>1) & 0x000200) x ^= 0x0040;
+        if ( (i>>1) & 0x000400) x ^= 0x8000;
+
+        rom1[i] ^= x;
+
+    }
+}
+static void iga_u12_encode(UINT16* rom2, int len, int ixor)
+{
+    int i;
+
+    for (i = 0; i < len / 2; i+=2)
+    {
+        rom2[i] = BITSWAP16(rom2[i], 8,9,10,11,12,13,14,15,0,1,2,3,4,5,6,7);
+        UINT16 x = ixor;
+
+        if ( (i>>1) & 0x000001) x ^= 0x9004;
+        if ( (i>>1) & 0x000002) x ^= 0x0028;
+        if ( (i>>1) & 0x000004) x ^= 0x0182;
+        if ( (i>>1) & 0x000008) x ^= 0x0010;
+        if ( (i>>1) & 0x000010) x ^= 0x2040;
+        if ( (i>>1) & 0x000020) x ^= 0x0801;
+        if ( (i>>1) & 0x000040) x ^= 0x0000;
+        if ( (i>>1) & 0x000080) x ^= 0x0000;
+        if ( (i>>1) & 0x000100) x ^= 0x4000;
+        if ( (i>>1) & 0x000200) x ^= 0x0600;
+        if ( (i>>1) & 0x000400) x ^= 0x0000;
+
+        rom2[i] ^= x;
+
+    }
+}
+
+static void sprite_colour_encode(UINT16* rom, int len)
+{
+    int i;
+
+    for (i = 0; i < len / 2; i++)
+    {
+        rom[i] = BITSWAP16(rom[i], 15, 14, 13, 12, 11,5, 4, 3,7, 6, 10, 9, 8,2, 1, 0  );
+        //rom[i] = BITSWAP16(rom[i], 15, 14, 13, 12, 11,5, 4, 3,7, 6, 10, 9, 8,2, 1, 0  );
+        //						     15, 14, 13, 12, 11,10,9, 8,7,6,  5,  4, 3,2, 1,0
+    }
+}
+
+#define SWAP32_new(l) (((l) >> 24) | \
+    (((l) & 0x00ff0000) >> 8)  | \
+    (((l) & 0x0000ff00) << 8)  | \
+((l) << 24))
+UINT32 reverse_bits(UINT32 value)
+{
+    UINT32 result = 0;
+    int bits = sizeof(UINT32) * 8;
+    for (int i = 0; i < bits; i++)
+    {
+        result = (result << 1) | (value & 1);
+        value >>= 1;
+    }
+    return result;
+}
+void pgm2_dump_decrypted_mask_rom(UINT32*src,int lensprites_mask,UINT32 realspritekey)
+{
+    //brom
+
+    for(int i = 0; i < lensprites_mask/4; i++)
+    {
+        UINT32 temp = src[i] ^ realspritekey;
+        src[i] = SWAP32_new(reverse_bits(temp ^ 0xFFFFFFFF));
+    }
+
+
+}
+void pgm2_dump_encrypted_mask_rom(UINT32*src,int lensprites_mask,UINT32 realspritekey)
+{
+    //brom
+
+    for(int i = 0; i < lensprites_mask/4; i++)
+    {
+// 		UINT32 temp = src[i] ^ realspritekey;
+// 		src[i] = SWAP32_new(reverse_bits(temp ^ 0xFFFFFFFF));
+        src[i]=SWAP32_new(src[i]);
+        src[i]=reverse_bits(src[i]);
+        src[i]=src[i]^0xffffffff;
+        src[i]=src[i]^realspritekey;
+
+    }
+
+
+}
 
