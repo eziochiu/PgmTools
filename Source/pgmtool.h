@@ -7,7 +7,8 @@
 #include "imagelookup.h"
 #include "coordinatecalculator.h"
 #include "Tools/DialogManager.h"
-#include "Source/encrypted_decrypted_rom.h"
+#include "encrypted_decrypted_rom.h"
+#include "judgeview.h"
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -102,6 +103,8 @@ private slots:
     void on_pushButton_3_clicked();
 
 
+    void on_pushButton_2_clicked();
+
 protected:
     bool eventFilter(QObject *obj, QEvent *event) override;
     void setupKeyboardEvents();
@@ -129,6 +132,7 @@ private:
     ImageLookup *imageLook = nullptr;
     CoordinateCalculator *coordinateDialog = nullptr;
     encrypted_decrypted_ROM *pedr=nullptr;
+    JudgeView *judgeView = nullptr;
     void OutportPalFile();
     void ImportPalFile();
     void WritePalHex();

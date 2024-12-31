@@ -85,14 +85,12 @@
       <Optimization>MaxSpeed</Optimization>
       <PreprocessorDefinitions>_WINDOWS;UNICODE;_UNICODE;WIN32;_ENABLE_EXTENDED_ALIGNED_STORAGE;WIN64;NDEBUG;QT_NO_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <PreprocessToFile>false</PreprocessToFile>
-      <ProgramDataBaseFileName>
-      </ProgramDataBaseFileName>
+      <ProgramDataBaseFileName></ProgramDataBaseFileName>
       <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
       <SuppressStartupBanner>true</SuppressStartupBanner>
       <TreatWChar_tAsBuiltInType>true</TreatWChar_tAsBuiltInType>
       <WarningLevel>Level3</WarningLevel>
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
-      <LanguageStandard_C>Default</LanguageStandard_C>
     </ClCompile>
     <Link>
       <AdditionalDependencies>$(QTDIR)\lib\Qt6EntryPoint.lib;shell32.lib;%(AdditionalDependencies)</AdditionalDependencies>
@@ -203,25 +201,22 @@
     <ClCompile Include="Source\chexedit.cpp" />
     <ClCompile Include="Source\chextextedit.cpp" />
     <ClCompile Include="Source\colorpickerctrl.cpp" />
-    <ClCompile Include="Source\encrypted_decrypted_rom.cpp" />
-    <ClCompile Include="Source\judgeview.cpp" />
     <ClCompile Include="Tools\configreader.cpp" />
     <ClCompile Include="Source\coordinatecalculator.cpp" />
     <ClCompile Include="Source\ctextedit.cpp" />
+    <ClCompile Include="Tools\dragdroplineedit.cpp" />
+    <ClCompile Include="Source\encrypted_decrypted_rom.cpp" />
     <ClCompile Include="Source\imagelookup.cpp" />
     <ClCompile Include="Source\imagewidget.cpp" />
+    <ClCompile Include="Source\judgeview.cpp" />
     <ClCompile Include="Source\main.cpp" />
     <ClCompile Include="Source\pgmtool.cpp" />
-    <ClCompile Include="Tools\dragdroplineedit.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Source\CommonHeader.h" />
-    <QtMoc Include="Source\encrypted_decrypted_rom.h" />
-    <QtMoc Include="Source\judgeview.h" />
     <ClInclude Include="Tools\DialogManager.h" />
     <ClInclude Include="Source\FileCache.h" />
     <ClInclude Include="SourceCommonHeader.h" />
-    <QtMoc Include="Tools\dragdroplineedit.h" />
     <ClInclude Include="Tools\StructType.h" />
     <QtMoc Include="Source\chexedit.h" />
     <QtMoc Include="Source\chextextedit.h" />
@@ -232,8 +227,11 @@
     <QtMoc Include="Source\custombutton.h" />
     <ClInclude Include="Tools\decrypt_PROM_PGM_1.h" />
     <ClInclude Include="Tools\decrypt_PROM_PGM_2.h" />
+    <QtMoc Include="Tools\dragdroplineedit.h" />
+    <QtMoc Include="Source\encrypted_decrypted_rom.h" />
     <QtMoc Include="Source\imagelookup.h" />
     <QtMoc Include="Source\imagewidget.h" />
+    <QtMoc Include="Source\judgeview.h" />
     <QtMoc Include="Source\pgmtool.h" />
   </ItemGroup>
   <ItemGroup>
@@ -256,6 +254,7 @@
     <QtUic Include="UI\coordinatecalculator.ui" />
     <QtUic Include="UI\encrypted_decrypted_rom.ui" />
     <QtUic Include="UI\imagelookup.ui" />
+    <QtUic Include="UI\judgeview.ui" />
     <QtUic Include="UI\pgmtool.ui" />
   </ItemGroup>
   <ItemGroup>

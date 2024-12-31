@@ -6,6 +6,7 @@ JudgeView::JudgeView(QWidget *parent)
     , ui(new Ui::JudgeView)
 {
     ui->setupUi(this);
+    setWindowFlags(Qt::Window | Qt::WindowMinimizeButtonHint | Qt::WindowMaximizeButtonHint | Qt::WindowCloseButtonHint);
 }
 
 JudgeView::~JudgeView()

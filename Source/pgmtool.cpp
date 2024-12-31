@@ -143,6 +143,10 @@ PGMTool::~PGMTool()
     if (pedr) {
         delete pedr;
     }
+    if (judgeView)
+    {
+        delete judgeView;
+    }
 }
 
 void PGMTool::GetGameConfigPath(bool refresh)
@@ -1552,4 +1556,10 @@ void PGMTool::on_pushButton_3_clicked()
 
 
 
+
+
+void PGMTool::on_pushButton_2_clicked()
+{
+    DialogManager::showDialog(judgeView, "判定计算器", this);
+}
 
