@@ -83,6 +83,9 @@
     <ClCompile Include="Tools\dragdroplineedit.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="Source\judgeview.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Source\CommonHeader.h">
@@ -175,6 +178,9 @@
       <Filter>Header Files</Filter>
     </QtMoc>
     <QtMoc Include="Tools\dragdroplineedit.h">
+      <Filter>Header Files</Filter>
+    </QtMoc>
+    <QtMoc Include="Source\judgeview.h">
       <Filter>Header Files</Filter>
     </QtMoc>
   </ItemGroup>

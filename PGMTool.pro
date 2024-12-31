@@ -33,7 +33,8 @@ SOURCES += \
     Source/main.cpp \
     Source/pgmtool.cpp \
     Tools/configreader.cpp \
-    Tools/dragdroplineedit.cpp
+    Tools/dragdroplineedit.cpp \
+    Source/judgeview.cpp
 
 HEADERS += \
     Source/encrypted_decrypted_rom.h \
@@ -55,12 +56,14 @@ HEADERS += \
     Tools/configreader.h \
     Tools/decrypt_PROM_PGM_1.h \
     Tools/decrypt_PROM_PGM_2.h \
-    Tools/dragdroplineedit.h
+    Tools/dragdroplineedit.h \
+    Source/judgeview.h
 
 FORMS += \
     UI/encrypted_decrypted_rom.ui \
     UI/coordinatecalculator.ui \
     UI/imagelookup.ui \
+    UI/judgeview.ui \
     UI/pgmtool.ui
 
 # Default rules for deployment.

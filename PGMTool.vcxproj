@@ -204,6 +204,7 @@
     <ClCompile Include="Source\chextextedit.cpp" />
     <ClCompile Include="Source\colorpickerctrl.cpp" />
     <ClCompile Include="Source\encrypted_decrypted_rom.cpp" />
+    <ClCompile Include="Source\judgeview.cpp" />
     <ClCompile Include="Tools\configreader.cpp" />
     <ClCompile Include="Source\coordinatecalculator.cpp" />
     <ClCompile Include="Source\ctextedit.cpp" />
@@ -216,6 +217,7 @@
   <ItemGroup>
     <ClInclude Include="Source\CommonHeader.h" />
     <QtMoc Include="Source\encrypted_decrypted_rom.h" />
+    <QtMoc Include="Source\judgeview.h" />
     <ClInclude Include="Tools\DialogManager.h" />
     <ClInclude Include="Source\FileCache.h" />
     <ClInclude Include="SourceCommonHeader.h" />
