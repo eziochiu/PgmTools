@@ -2,6 +2,7 @@
 #include "ui_judgeview.h"
 #include "pgmtool.h"
 #include "FileCache.h"
+#include <QFileDialog>
 #include "imagewidget.h"
 
 JudgeView::JudgeView(QWidget *parent)
@@ -51,13 +52,13 @@ JudgeView::~JudgeView()
 
 void JudgeView::closeEvent(QCloseEvent* event)
 {
-	if (QMessageBox::question(this, "确认", "未保存的数据将会丢失,确定要关闭窗口吗？", QMessageBox::Yes | QMessageBox::No) == QMessageBox::Yes) {
-		event->accept();
-		QDialog::closeEvent(event);
-	}
-	else {
-		event->ignore();
-	}
+    if (QMessageBox::question(this, "确认", "未保存的数据将会丢失,确定要关闭窗口吗？", QMessageBox::Yes | QMessageBox::No) == QMessageBox::Yes) {
+        event->accept();
+        QDialog::closeEvent(event);
+    }
+    else {
+        event->ignore();
+    }
 }
 
 void JudgeView::keyPressEvent(QKeyEvent *event)
@@ -94,7 +95,6 @@ void JudgeView::keyPressEvent(QKeyEvent *event)
 
 void JudgeView::updateView(bool flush) {
     if (!flush) return;
-    Kov_Img_Packges imagePack = m_mainWindow->imagePack;
     RoleDisplay role = m_mainWindow->getCurrentRoleDisplay();
     GameDisplay game = m_mainWindow->getCurrentGameDisplay();
     INT32 index = m_mainWindow->getCurrentSel();
@@ -360,160 +360,160 @@ void JudgeView::GetCollDataElemInfo() {
     Kov_Role roleInfo = m_mainWindow->character;
     Kov_OBJs objInfo = m_mainWindow->objs;
 
-	INT32 collIndexAddr = 0;
-	INT32 collDataAddr = 0;
-	INT32 ImageCount = 0;
-	INT32 byteSize = 0;
-	INT32 countSize = 2;
+    INT32 collIndexAddr = 0;
+    INT32 collDataAddr = 0;
+    INT32 ImageCount = 0;
+    INT32 byteSize = 0;
+    INT32 countSize = 2;
     QString filePath;
-	GameType gameType = game.gameType;
+    GameType gameType = game.gameType;
     if (m_mainWindow->isObjLooking)
-	{
-		if (const auto* kovObj = std::get_if<PGM1_OBJ>(&objInfo)) {
-			const Kov1_ImgPack* pack = std::get_if<Kov1_ImgPack>(&imagePack);
-			ImageCount = pack->ImgCnt;
-			byteSize = sizeof(Kov1CollDataElem);
-			collIndexAddr = kovObj->Coll_Index_Array != 0 ? KOVSWAP(kovObj->Coll_Index_Array) : 0;
-			collDataAddr = kovObj->Coll_Data_Array != 0 ? KOVSWAP(kovObj->Coll_Data_Array) : 0;
-			filePath = game.promPath;
-			gameType = KOV1;
-		}
-		else if (const auto* kovObj = std::get_if<PGM2_OBJ>(&objInfo)) {
-			const PGM2_ImgPack* pack = std::get_if<PGM2_ImgPack>(&imagePack);
-			ImageCount = pack->ImgCnt;
-			if (game.gameType == PGM2_TYPE2)
-			{
-				byteSize = sizeof(Kov1CollDataElem);
-				countSize = 2;
-				collIndexAddr = kovObj->Coll_Index_Array != 0 ? PGM2ADDRESS(kovObj->Coll_Index_Array) : 0;
-				collDataAddr = kovObj->Coll_Data_Array != 0 ? PGM2ADDRESS(kovObj->Coll_Data_Array) : 0;
-				filePath = game.promPath;
-			}
-			else {
-				collIndexAddr = kovObj->Coll_Index_Array != 0 ? PGM2ADDRESS(kovObj->Coll_Index_Array) : 0;
-				collDataAddr = kovObj->Coll_Data_Array != 0 ? PGM2ADDRESS(kovObj->Coll_Data_Array) : 0;
-			}
-			filePath = game.promPath;
-		}
-	}
-	else
-	{
-		if (const auto* kovRole = std::get_if<KOV1_Role_Struc>(&roleInfo)) {
-			const Kov1_ImgPack* pack = std::get_if<Kov1_ImgPack>(&imagePack);
-			ImageCount = pack->ImgCnt;
-			byteSize = sizeof(Kov1CollDataElem);
-			collIndexAddr = KOVSWAP(kovRole->Coll_Index_Array);
-			collDataAddr = KOVSWAP(kovRole->Coll_Data_Array);
-			filePath = game.promPath;
-		}
-		else if (const auto* kovRole = std::get_if<KOV2_Role_Struc>(&roleInfo)) {
-			const Kov1_ImgPack* pack = std::get_if<Kov1_ImgPack>(&imagePack);
-			ImageCount = pack->ImgCnt;
-			byteSize = sizeof(Kov2CollDataElem);
-			countSize = 4;
-			collIndexAddr = role.roleJudgeIndex;
-			collDataAddr = role.roleJudgeData;
-			filePath = game.internalArmPath;
-		}
-		else if (const auto* kovRole = std::get_if<PGM2Role>(&roleInfo)) {
-			const PGM2_ImgPack* pack = std::get_if<PGM2_ImgPack>(&imagePack);
-			ImageCount = pack->ImgCnt;
-			byteSize = sizeof(Kov3CollDataElem);
-			countSize = 4;
-			collIndexAddr = PGM2ADDRESS(kovRole->pCollIndexTbl);
-			collDataAddr = PGM2ADDRESS(kovRole->pCollTbl);
-			filePath = game.promPath;
-		}
-		else if (const auto* kovRole = std::get_if<KOV2nl_Role_Struc>(&roleInfo)) {
-			const PGM2_ImgPack* pack = std::get_if<PGM2_ImgPack>(&imagePack);
-			ImageCount = pack->ImgCnt;
-			byteSize = sizeof(Kov1CollDataElem);
-			countSize = 2;
-			collIndexAddr = PGM2ADDRESS(kovRole->Coll_Index_Array);
-			collDataAddr = PGM2ADDRESS(kovRole->Coll_Data_Array);
-			filePath = game.promPath;
-		}
-	}
+    {
+        if (const auto* kovObj = std::get_if<PGM1_OBJ>(&objInfo)) {
+            const Kov1_ImgPack* pack = std::get_if<Kov1_ImgPack>(&imagePack);
+            ImageCount = pack->ImgCnt;
+            byteSize = sizeof(Kov1CollDataElem);
+            collIndexAddr = kovObj->Coll_Index_Array != 0 ? KOVSWAP(kovObj->Coll_Index_Array) : 0;
+            collDataAddr = kovObj->Coll_Data_Array != 0 ? KOVSWAP(kovObj->Coll_Data_Array) : 0;
+            filePath = game.promPath;
+            gameType = KOV1;
+        }
+        else if (const auto* kovObj = std::get_if<PGM2_OBJ>(&objInfo)) {
+            const PGM2_ImgPack* pack = std::get_if<PGM2_ImgPack>(&imagePack);
+            ImageCount = pack->ImgCnt;
+            if (game.gameType == PGM2_TYPE2)
+            {
+                byteSize = sizeof(Kov1CollDataElem);
+                countSize = 2;
+                collIndexAddr = kovObj->Coll_Index_Array != 0 ? PGM2ADDRESS(kovObj->Coll_Index_Array) : 0;
+                collDataAddr = kovObj->Coll_Data_Array != 0 ? PGM2ADDRESS(kovObj->Coll_Data_Array) : 0;
+                filePath = game.promPath;
+            }
+            else {
+                collIndexAddr = kovObj->Coll_Index_Array != 0 ? PGM2ADDRESS(kovObj->Coll_Index_Array) : 0;
+                collDataAddr = kovObj->Coll_Data_Array != 0 ? PGM2ADDRESS(kovObj->Coll_Data_Array) : 0;
+            }
+            filePath = game.promPath;
+        }
+    }
+    else
+    {
+        if (const auto* kovRole = std::get_if<KOV1_Role_Struc>(&roleInfo)) {
+            const Kov1_ImgPack* pack = std::get_if<Kov1_ImgPack>(&imagePack);
+            ImageCount = pack->ImgCnt;
+            byteSize = sizeof(Kov1CollDataElem);
+            collIndexAddr = KOVSWAP(kovRole->Coll_Index_Array);
+            collDataAddr = KOVSWAP(kovRole->Coll_Data_Array);
+            filePath = game.promPath;
+        }
+        else if (const auto* kovRole = std::get_if<KOV2_Role_Struc>(&roleInfo)) {
+            const Kov1_ImgPack* pack = std::get_if<Kov1_ImgPack>(&imagePack);
+            ImageCount = pack->ImgCnt;
+            byteSize = sizeof(Kov2CollDataElem);
+            countSize = 4;
+            collIndexAddr = role.roleJudgeIndex;
+            collDataAddr = role.roleJudgeData;
+            filePath = game.internalArmPath;
+        }
+        else if (const auto* kovRole = std::get_if<PGM2Role>(&roleInfo)) {
+            const PGM2_ImgPack* pack = std::get_if<PGM2_ImgPack>(&imagePack);
+            ImageCount = pack->ImgCnt;
+            byteSize = sizeof(Kov3CollDataElem);
+            countSize = 4;
+            collIndexAddr = PGM2ADDRESS(kovRole->pCollIndexTbl);
+            collDataAddr = PGM2ADDRESS(kovRole->pCollTbl);
+            filePath = game.promPath;
+        }
+        else if (const auto* kovRole = std::get_if<KOV2nl_Role_Struc>(&roleInfo)) {
+            const PGM2_ImgPack* pack = std::get_if<PGM2_ImgPack>(&imagePack);
+            ImageCount = pack->ImgCnt;
+            byteSize = sizeof(Kov1CollDataElem);
+            countSize = 2;
+            collIndexAddr = PGM2ADDRESS(kovRole->Coll_Index_Array);
+            collDataAddr = PGM2ADDRESS(kovRole->Coll_Data_Array);
+            filePath = game.promPath;
+        }
+    }
     m_collIndexVector.clear();
     m_collDataVector.clear();
 
-	if (collIndexAddr != 0)
-	{
+    if (collIndexAddr != 0)
+    {
         ReadCollIndexWithVariant(filePath, collIndexAddr, m_collIndexVector, ImageCount * countSize, gameType);
         if (m_collIndexVector.size() == ImageCount)
-		{
-			for (int i = 0; i < ImageCount; i++)
-			{
+        {
+            for (int i = 0; i < ImageCount; i++)
+            {
                 if (const auto* collAttr = std::get_if<UINT16>(&m_collIndexVector[i])) {
-					if (collAttr != 0)  // 假设0表示没有碰撞数据
-					{
-						std::vector<Kov_CollDataElem> subData;
-						if (ReadCollDataWithVariant(filePath, collDataAddr + (*collAttr >> 4) * byteSize, subData, *collAttr, gameType))
-						{
+                    if (collAttr != 0)  // 假设0表示没有碰撞数据
+                    {
+                        std::vector<Kov_CollDataElem> subData;
+                        if (ReadCollDataWithVariant(filePath, collDataAddr + (*collAttr >> 4) * byteSize, subData, *collAttr, gameType))
+                        {
                             m_collDataVector.push_back(subData);  // 通过索引直接赋值
-						}
-					}
-				}
+                        }
+                    }
+                }
                 else if (const auto* collAttr = std::get_if<UINT32>(&m_collIndexVector[i])) {
-					if (collAttr != 0)  // 假设0表示没有碰撞数据
-					{
-						std::vector<Kov_CollDataElem> subData;
-						INT32 fileOffset = game.gameType == KOV2 ? collDataAddr + (((*collAttr) & 0xFFFF)) * byteSize : collDataAddr + ((*collAttr) & 0xFFF) * byteSize;
-						if (ReadCollDataWithVariant(filePath, fileOffset, subData, *collAttr, game.gameType))
-						{
+                    if (collAttr != 0)  // 假设0表示没有碰撞数据
+                    {
+                        std::vector<Kov_CollDataElem> subData;
+                        INT32 fileOffset = game.gameType == KOV2 ? collDataAddr + (((*collAttr) & 0xFFFF)) * byteSize : collDataAddr + ((*collAttr) & 0xFFF) * byteSize;
+                        if (ReadCollDataWithVariant(filePath, fileOffset, subData, *collAttr, game.gameType))
+                        {
                             m_collDataVector.push_back(subData);  // 通过索引直接赋值
-						}
-					}
-				}
+                        }
+                    }
+                }
 
-			}
-		}
-	}
-	else {
+            }
+        }
+    }
+    else {
         for (INT32 index = 0; index < ImageCount; index++)
-		{
-			std::vector<Kov_CollDataElem> tempElem;
-			if (game.gameType == KOV1)
-			{
+        {
+            std::vector<Kov_CollDataElem> tempElem;
+            if (game.gameType == KOV1)
+            {
                 m_collIndexVector.push_back(static_cast<UINT16>((index << 4) + 1));
-				Kov1CollDataElem collData;
-				memset(&collData, 0, sizeof(Kov1CollDataElem));
-				tempElem.push_back(collData);
-			}
-			else if (game.gameType == PGM2_TYPE2)
-			{
+                Kov1CollDataElem collData;
+                memset(&collData, 0, sizeof(Kov1CollDataElem));
+                tempElem.push_back(collData);
+            }
+            else if (game.gameType == PGM2_TYPE2)
+            {
                 m_collIndexVector.push_back(static_cast<UINT16>((index << 4) + 1));
-				Kov1CollDataElem collData;
-				memset(&collData, 0, sizeof(Kov2nlCollDataElem));
-				tempElem.push_back(collData);
-			}
-			else if (game.gameType == KOV2)
-			{
+                Kov1CollDataElem collData;
+                memset(&collData, 0, sizeof(Kov2nlCollDataElem));
+                tempElem.push_back(collData);
+            }
+            else if (game.gameType == KOV2)
+            {
                 if ((m_mainWindow->isObjLooking && game.gameType == KOV2 && m_mainWindow->isImagesLookObj == false))
-				{
+                {
                     m_collIndexVector.push_back(static_cast<UINT16>((index << 4) + 1));
-					Kov1CollDataElem collData;
-					memset(&collData, 0, sizeof(Kov1CollDataElem));
-					tempElem.push_back(collData);
-				}
-				else
-				{
+                    Kov1CollDataElem collData;
+                    memset(&collData, 0, sizeof(Kov1CollDataElem));
+                    tempElem.push_back(collData);
+                }
+                else
+                {
                     m_collIndexVector.push_back(static_cast<UINT32>(index | (1 << 16)));
-					Kov2CollDataElem collData;
-					memset(&collData, 0, sizeof(Kov2CollDataElem));
-					tempElem.push_back(collData);
-				}
-			}
-			else if (game.gameType == PGM2 || game.gameType == PGM2_TYPE1)
-			{
+                    Kov2CollDataElem collData;
+                    memset(&collData, 0, sizeof(Kov2CollDataElem));
+                    tempElem.push_back(collData);
+                }
+            }
+            else if (game.gameType == PGM2 || game.gameType == PGM2_TYPE1)
+            {
                 m_collIndexVector.push_back(static_cast<UINT32>(index | (1 << 12)));
-				Kov3CollDataElem collData;
-				memset(&collData, 0, sizeof(Kov3CollDataElem));
-				tempElem.push_back(collData);
-			}
+                Kov3CollDataElem collData;
+                memset(&collData, 0, sizeof(Kov3CollDataElem));
+                tempElem.push_back(collData);
+            }
             m_collDataVector.push_back(tempElem);
-		}
-	}
+        }
+    }
     m_collIndexVectorCopy = m_collIndexVector;
     m_collDataVectorCopy = m_collDataVector;
 }
@@ -544,3 +544,253 @@ void JudgeView::DrawOneImage(BMPImageInfo& imageInfo, const std::vector<uint16_t
     ui->kImageWidget->setUnattackColor(m_unattackLineColor);
     ui->kImageWidget->updateView(m_imageInfo, colorTable, m_collDataVector[current], current);
 }
+
+void JudgeView::on_kActActionBtn_clicked()
+{
+    m_attackState = true;
+}
+
+
+void JudgeView::on_kDefActionBtn_clicked()
+{
+    m_attackState = false;
+}
+
+void JudgeView::exportCollIndexVectorToBin(const QString& filePath)
+{
+    try {
+        QFile file(filePath);
+        if (!file.open(QIODevice::WriteOnly)) {
+            throw std::runtime_error("无法打开文件进行写入");
+        }
+
+        QDataStream stream(&file);
+        stream.setByteOrder(QDataStream::LittleEndian);  // 设置字节序
+
+        for (const auto& elem : m_collIndexVector) {
+            std::visit([&stream](auto&& arg) {
+                using T = std::decay_t<decltype(arg)>;
+                if constexpr (std::is_same_v<T, UINT16>) {
+                    stream.writeRawData(reinterpret_cast<const char*>(&arg), sizeof(UINT16));
+                }
+                else if constexpr (std::is_same_v<T, UINT32>) {
+                    stream.writeRawData(reinterpret_cast<const char*>(&arg), sizeof(UINT32));
+                }
+            }, elem);
+        }
+
+        file.close();
+    }
+    catch (const std::runtime_error& e) {
+        QMessageBox::warning(this, "错误", QString("文件错误: %1").arg(e.what()));
+    }
+}
+
+void JudgeView::on_kOutPutBtn_clicked()
+{
+    QString indexFilePath = QFileDialog::getSaveFileName(this, "导出判定索引", QDir::currentPath() + "/判定索引.rom", "ROM文件 (*.rom);;所有文件 (*.*)");
+
+    if (!indexFilePath.isEmpty()) {
+        if (QFile::exists(indexFilePath)) {
+            QMessageBox::StandardButton reply = Utils::showQuestionMessageBox("确认覆盖", "文件 " + indexFilePath + " 已存在，是否覆盖？", QMessageBox::Yes | QMessageBox::No, this);
+
+            if (reply == QMessageBox::No) {
+                return;
+            }
+        }
+
+        exportCollIndexVectorToBin(indexFilePath);
+
+        QString dataFilePath = QFileDialog::getSaveFileName(this, "导出判定数据", QDir::currentPath() + "/判定数据.rom", "ROM文件 (*.rom);;所有文件 (*.*)");
+
+        if (!dataFilePath.isEmpty()) {
+            if (QFile::exists(dataFilePath)) {
+                QMessageBox::StandardButton reply = Utils::showQuestionMessageBox("确认覆盖", "文件 " + dataFilePath + " 已存在，是否覆盖？", QMessageBox::Yes | QMessageBox::No, this);
+
+                if (reply == QMessageBox::No) {
+                    return;
+                }
+            }
+
+            serializeCollElemDatas(m_collDataVector, dataFilePath);
+        }
+    }
+}
+
+void JudgeView::on_kRecoverBtn_clicked()
+{
+    QMessageBox::StandardButton nResponse = Utils::showQuestionMessageBox("警告", "未保存的数据将会丢失,确定要恢复吗？", QMessageBox::Yes | QMessageBox::No, this);
+
+    if (nResponse == QMessageBox::Ok) {
+        m_collDataVector = m_collDataVectorCopy;
+        m_collIndexVector = m_collIndexVectorCopy;
+        updateView(true);
+    }
+}
+
+void JudgeView::InsertDataAtIndex(size_t index, const Kov_CollDataElem& newData) {
+    if (index >= m_collDataVector.size()) {
+        throw std::out_of_range("Index out of range.");
+    }
+    GameDisplay game = m_mainWindow->getCurrentGameDisplay();
+    // 检查collDataVector[index]的所有元素是否都为0且大小为1
+    if (m_collDataVector[index].size() == 1) {
+        auto& elem = m_collDataVector[index][0];
+        bool allZeros = std::visit([](auto&& arg) -> bool {
+            using T = std::decay_t<decltype(arg)>;
+            if constexpr (std::is_same_v<T, Kov1CollDataElem> || std::is_same_v<T, Kov2CollDataElem> || std::is_same_v<T, Kov3CollDataElem> || std::is_same_v<T, Kov2nlCollDataElem>) {
+                return (arg.yHeight == 0 && arg.Width == 0);
+            }
+            else {
+                return arg == 0;
+            }
+        }, elem);
+
+        if (allZeros) {
+            m_collDataVector[index][0] = newData;
+            return;
+        }
+    }
+    m_collDataVector[index].push_back(newData);
+
+    if (game.gameType == KOV1 || game.gameType == PGM2_TYPE2)
+    {
+        std::get<UINT16>(m_collIndexVector[index]) += 1;
+    }
+    else if (game.gameType == KOV2)
+    {
+        std::get<UINT32>(m_collIndexVector[index]) += (1 << 16);
+    }
+    else if (game.gameType == PGM2 || game.gameType == PGM2_TYPE1)
+    {
+        std::get<UINT32>(m_collIndexVector[index]) += (1 << 12);
+    }
+
+    for (size_t i = index + 1; i < m_collIndexVector.size(); ++i) {
+        if (game.gameType == KOV1 || game.gameType == PGM2_TYPE2)
+        {
+            std::get<UINT16>(m_collIndexVector[i]) += (1 << 4);
+        }
+        else if (game.gameType == KOV2 || game.gameType == PGM2 || game.gameType == PGM2_TYPE1)
+        {
+            std::get<UINT32>(m_collIndexVector[i]) += 1;
+        }
+    }
+}
+
+//using Kov_CollDataElem = std::variant<Kov1CollDataElem, Kov2CollDataElem, Kov3CollDataElem, Kov2nlCollDataElem>;
+void JudgeView::RemoveDataFromEnd(size_t index) {
+    if (index >= m_collDataVector.size()) {
+        throw std::out_of_range("Index out of range.");
+    }
+
+    // 如果二级数组的大小为1，则不执行删除操作
+    if (m_collDataVector[index].size() == 1) {
+    REMOVEONE:
+        if (auto* collData = std::get_if<Kov1CollDataElem>(&m_collDataVector[index][0])) {
+            memset(collData, 0, sizeof(Kov1CollDataElem));
+        }
+        else if (auto* collData = std::get_if<Kov2CollDataElem>(&m_collDataVector[index][0]))
+        {
+            memset(collData, 0, sizeof(Kov2CollDataElem));
+        }
+        else if (auto* collData = std::get_if<Kov2nlCollDataElem>(&m_collDataVector[index][0]))
+        {
+            memset(collData, 0, sizeof(Kov2nlCollDataElem));
+        }
+        else if (auto* collData = std::get_if<Kov3CollDataElem>(&m_collDataVector[index][0]))
+        {
+            memset(collData, 0, sizeof(Kov3CollDataElem));
+        }
+        return;
+    }
+
+    m_collDataVector[index].erase(m_collDataVector[index].begin() + 1, m_collDataVector[index].end());
+
+    RecalculateCollIndexVector();
+    goto REMOVEONE;
+}
+
+
+void JudgeView::RecalculateCollIndexVector() {
+    UINT16 currentOffset = 0;
+    GameDisplay game = m_mainWindow->getCurrentGameDisplay();
+    for (size_t i = 0; i < m_collDataVector.size(); ++i) {
+        if (game.gameType == KOV1 || game.gameType == PGM2_TYPE2)
+        {
+            std::get<UINT16>(m_collIndexVector[i]) = (currentOffset << 4) | m_collDataVector[i].size();
+            currentOffset += m_collDataVector[i].size();
+        }
+        else if (game.gameType == KOV2)
+        {
+            std::get<UINT32>(m_collIndexVector[i]) = currentOffset | m_collDataVector[i].size() << 16;
+            currentOffset += m_collDataVector[i].size();
+        }
+        else if (game.gameType == PGM2 || game.gameType == PGM2_TYPE1)
+        {
+            std::get<UINT32>(m_collIndexVector[i]) = currentOffset | m_collDataVector[i].size() << 12;
+            currentOffset += m_collDataVector[i].size();
+        }
+    }
+}
+
+
+void JudgeView::on_k_ClearCurrentBtn_clicked()
+{
+    INT32 current = m_mainWindow->getCurrentSel();
+    RemoveDataFromEnd(current);
+    updateView(true);
+}
+
+
+void JudgeView::on_k_ClearAllBtn_clicked()
+{
+    GameDisplay game = m_mainWindow->getCurrentGameDisplay();
+    UINT16 index = 0x0000;
+    UINT32 index2 = 0x00000000;
+    for (auto& indexElem : m_collIndexVector) {
+        if (auto* collAttr = std::get_if<UINT16>(&indexElem)) {
+            if (game.gameType == KOV1 || game.gameType == PGM2_TYPE2)
+            {
+                *collAttr = (index << 4) + 1;
+            }
+            index++;
+        }
+        else if (auto* collAttr = std::get_if<UINT32>(&indexElem))
+        {
+            if (game.gameType == KOV2)
+            {
+                *collAttr = index2 | (1 << 16);
+            }
+            else if (game.gameType == PGM2 || game.gameType == PGM2_TYPE1)
+            {
+                *collAttr = index2 | (1 << 12);
+            }
+            index2++;
+        }
+    }
+
+    for (auto& dataElem : m_collDataVector) {
+        if (dataElem.size() > 1)
+        {
+            dataElem.erase(dataElem.begin() + 1, dataElem.end());
+        }
+        if (auto* collData = std::get_if<Kov1CollDataElem>(&dataElem[0])) {
+            memset(collData, 0, sizeof(Kov1CollDataElem));
+        }
+        else if (auto* collData = std::get_if<Kov2CollDataElem>(&dataElem[0]))
+        {
+            memset(collData, 0, sizeof(Kov2CollDataElem));
+        }
+        else if (auto* collData = std::get_if<Kov2nlCollDataElem>(&dataElem[0]))
+        {
+            memset(collData, 0, sizeof(Kov2nlCollDataElem));
+        }
+        else if (auto* collData = std::get_if<Kov3CollDataElem>(&dataElem[0]))
+        {
+            memset(collData, 0, sizeof(Kov3CollDataElem));
+        }
+    }
+    updateView(true);
+}
+

@@ -22,6 +22,19 @@ public:
 
     void OnUpdateView(bool flush);
 
+private slots:
+    void on_kActActionBtn_clicked();
+
+    void on_kDefActionBtn_clicked();
+
+    void on_kRecoverBtn_clicked();
+
+    void on_kOutPutBtn_clicked();
+
+    void on_k_ClearCurrentBtn_clicked();
+
+    void on_k_ClearAllBtn_clicked();
+
 private:
     void closeEvent(QCloseEvent* event) override;
     void keyPressEvent(QKeyEvent *event) override;
@@ -60,27 +73,10 @@ private:
     void GetCollDataElemInfo();
     void updateView(bool flush);
     void OnUpdateInfo(INT32 current, QString & indexAddrss, QString& collDataAddrss, QString & indexData);
-
-    void calculateKOV1Address(UINT16 collAddr, INT32 baseAddr, INT32 dataAddr, INT32 index, INT32 size, QString& indexAddrss, QString& indexData, QString& collDataAddrss) {
-        INT32 indexAddr = KOVSWAP(baseAddr) + index * 2;
-        indexAddrss = QString("%1").arg(indexAddr, 0, 16);
-        indexData = QString("%1").arg(collAddr, 4, 16, QLatin1Char('0'));
-        collDataAddrss = QString("%1").arg((collAddr >> 4) * size + KOVSWAP(dataAddr), 0, 16);
-    }
-
-    void calculatePGM2Address(UINT32 collAddr, INT32 baseAddr, INT32 dataAddr, INT32 index, INT32 size, bool isType2, QString& indexAddrss, QString& indexData, QString& collDataAddrss) {
-        INT32 indexAddr = PGM2ADDRESS(baseAddr) + index * (isType2 ? 2 : 4);
-        indexAddrss = QString("%1").arg(indexAddr, 0, 16);
-        indexData = QString("%1").arg(collAddr, isType2 ? 4 : 8, 16, QLatin1Char('0'));
-
-        if(isType2) {
-            UINT16 temp = ((collAddr & 0xFFF) << 4) | ((collAddr >> 12) & 0xF);
-            collDataAddrss = QString("%1").arg((temp >> 4) * size + PGM2ADDRESS(dataAddr), 0, 16);
-        } else {
-            collAddr &= 0xFFF;
-            collDataAddrss = QString("%1").arg(collAddr * size + PGM2ADDRESS(dataAddr), 0, 16);
-        }
-    }
+    void exportCollIndexVectorToBin(const QString& filePath);
+    void InsertDataAtIndex(size_t index, const Kov_CollDataElem& newData);
+    void RemoveDataFromEnd(size_t index);
+    void RecalculateCollIndexVector();
 };
 
 #endif // JUDGEVIEW_H
