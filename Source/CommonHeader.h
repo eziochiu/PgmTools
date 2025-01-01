@@ -594,7 +594,7 @@ inline std::vector<uint32_t> ReadDwordBinaryData(const QString& filePath, uint32
 // 根据游戏类型读取数据，并处理不同的格式
 inline bool ReadCollIndexWithVariant(const QString& filePath, uint32_t offset, std::vector<Kov_CollElem>& outData, uint32_t numElements, GameType gameType) {
     if (gameType == KOV1 || gameType == PGM2_TYPE2) {
-        std::vector<uint16_t> tempData = ReadBinaryData(filePath, offset, numElements * sizeof(uint16_t));
+        std::vector<uint16_t> tempData = ReadBinaryData(filePath, offset, numElements);
         for (const auto& item : tempData) {
             if (gameType == PGM2_TYPE2) {
                 uint16_t temp = ((item & 0xFFF) << 4) | ((item >> 12) & 0xF);
@@ -605,7 +605,7 @@ inline bool ReadCollIndexWithVariant(const QString& filePath, uint32_t offset, s
         }
         return true;
     } else if (gameType == KOV2 || gameType == PGM2 || gameType == PGM2_TYPE1) {
-        std::vector<uint32_t> tempData = ReadDwordBinaryData(filePath, offset, numElements * sizeof(uint32_t));
+        std::vector<uint32_t> tempData = ReadDwordBinaryData(filePath, offset, numElements);
         for (const auto& item : tempData) {
             outData.push_back(item);
         }

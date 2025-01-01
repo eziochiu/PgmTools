@@ -7,7 +7,7 @@
     <x>0</x>
     <y>0</y>
     <width>800</width>
-    <height>500</height>
+    <height>577</height>
    </rect>
   </property>
   <property name="minimumSize">
@@ -36,22 +36,28 @@
        <number>0</number>
       </property>
       <item>
-       <widget class="ImageWidget" name="widget_13" native="true">
+       <widget class="ImageWidget" name="kBorderWidget" native="true">
+        <property name="sizePolicy">
+         <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
+          <horstretch>2</horstretch>
+          <verstretch>0</verstretch>
+         </sizepolicy>
+        </property>
         <layout class="QGridLayout" name="gridLayout_7">
          <property name="leftMargin">
-          <number>0</number>
+          <number>1</number>
          </property>
          <property name="topMargin">
-          <number>0</number>
+          <number>1</number>
          </property>
          <property name="rightMargin">
-          <number>0</number>
+          <number>1</number>
          </property>
          <property name="bottomMargin">
-          <number>0</number>
+          <number>1</number>
          </property>
          <item row="0" column="0">
-          <widget class="ImageWidget" name="widget_29" native="true"/>
+          <widget class="CJudgePicture" name="kImageWidget" native="true"/>
          </item>
         </layout>
        </widget>
@@ -59,20 +65,20 @@
       <item>
        <widget class="QWidget" name="widget_14" native="true">
         <property name="sizePolicy">
-         <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
-          <horstretch>0</horstretch>
+         <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
+          <horstretch>1</horstretch>
           <verstretch>0</verstretch>
          </sizepolicy>
         </property>
         <property name="minimumSize">
          <size>
-          <width>280</width>
+          <width>0</width>
           <height>0</height>
          </size>
         </property>
         <property name="maximumSize">
          <size>
-          <width>280</width>
+          <width>16777215</width>
           <height>16777215</height>
          </size>
         </property>
@@ -188,41 +194,32 @@
                      <item>
                       <widget class="QLabel" name="label_3">
                        <property name="sizePolicy">
-                        <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
+                        <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
                          <horstretch>0</horstretch>
                          <verstretch>0</verstretch>
                         </sizepolicy>
                        </property>
                        <property name="minimumSize">
                         <size>
-                         <width>40</width>
+                         <width>0</width>
                          <height>0</height>
                         </size>
                        </property>
                        <property name="maximumSize">
                         <size>
-                         <width>40</width>
+                         <width>16777215</width>
                          <height>16777215</height>
                         </size>
                        </property>
                        <property name="text">
-                        <string>图片ID:</string>
+                        <string>图片编号:</string>
                        </property>
                       </widget>
                      </item>
                      <item>
-                      <widget class="QTextEdit" name="textEdit">
-                       <property name="sizePolicy">
-                        <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
-                         <horstretch>0</horstretch>
-                         <verstretch>0</verstretch>
-                        </sizepolicy>
-                       </property>
-                       <property name="verticalScrollBarPolicy">
-                        <enum>Qt::ScrollBarAlwaysOff</enum>
-                       </property>
-                       <property name="horizontalScrollBarPolicy">
-                        <enum>Qt::ScrollBarAlwaysOff</enum>
+                      <widget class="CHexEdit" name="k_ImageIdEdit">
+                       <property name="inputMethodHints">
+                        <set>Qt::ImhUppercaseOnly</set>
                        </property>
                        <property name="readOnly">
                         <bool>true</bool>
@@ -250,20 +247,20 @@
                      <item>
                       <widget class="QLabel" name="label_4">
                        <property name="sizePolicy">
-                        <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
+                        <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
                          <horstretch>0</horstretch>
                          <verstretch>0</verstretch>
                         </sizepolicy>
                        </property>
                        <property name="minimumSize">
                         <size>
-                         <width>40</width>
+                         <width>0</width>
                          <height>0</height>
                         </size>
                        </property>
                        <property name="maximumSize">
                         <size>
-                         <width>40</width>
+                         <width>16777215</width>
                          <height>16777215</height>
                         </size>
                        </property>
@@ -273,18 +270,9 @@
                       </widget>
                      </item>
                      <item>
-                      <widget class="QTextEdit" name="textEdit_3">
-                       <property name="sizePolicy">
-                        <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
-                         <horstretch>0</horstretch>
-                         <verstretch>0</verstretch>
-                        </sizepolicy>
-                       </property>
-                       <property name="verticalScrollBarPolicy">
-                        <enum>Qt::ScrollBarAlwaysOff</enum>
-                       </property>
-                       <property name="horizontalScrollBarPolicy">
-                        <enum>Qt::ScrollBarAlwaysOff</enum>
+                      <widget class="QLineEdit" name="k_IndexDataEdit">
+                       <property name="inputMethodHints">
+                        <set>Qt::ImhUppercaseOnly</set>
                        </property>
                        <property name="readOnly">
                         <bool>true</bool>
@@ -330,20 +318,20 @@
                      <item>
                       <widget class="QLabel" name="label_5">
                        <property name="sizePolicy">
-                        <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
+                        <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
                          <horstretch>0</horstretch>
                          <verstretch>0</verstretch>
                         </sizepolicy>
                        </property>
                        <property name="minimumSize">
                         <size>
-                         <width>40</width>
+                         <width>0</width>
                          <height>0</height>
                         </size>
                        </property>
                        <property name="maximumSize">
                         <size>
-                         <width>40</width>
+                         <width>16777215</width>
                          <height>16777215</height>
                         </size>
                        </property>
@@ -353,18 +341,9 @@
                       </widget>
                      </item>
                      <item>
-                      <widget class="QTextEdit" name="textEdit_2">
-                       <property name="sizePolicy">
-                        <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
-                         <horstretch>0</horstretch>
-                         <verstretch>0</verstretch>
-                        </sizepolicy>
-                       </property>
-                       <property name="verticalScrollBarPolicy">
-                        <enum>Qt::ScrollBarAlwaysOff</enum>
-                       </property>
-                       <property name="horizontalScrollBarPolicy">
-                        <enum>Qt::ScrollBarAlwaysOff</enum>
+                      <widget class="QLineEdit" name="k_IndexAddrEdit">
+                       <property name="inputMethodHints">
+                        <set>Qt::ImhUppercaseOnly</set>
                        </property>
                        <property name="readOnly">
                         <bool>true</bool>
@@ -392,20 +371,20 @@
                      <item>
                       <widget class="QLabel" name="label_6">
                        <property name="sizePolicy">
-                        <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
+                        <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
                          <horstretch>0</horstretch>
                          <verstretch>0</verstretch>
                         </sizepolicy>
                        </property>
                        <property name="minimumSize">
                         <size>
-                         <width>40</width>
+                         <width>0</width>
                          <height>0</height>
                         </size>
                        </property>
                        <property name="maximumSize">
                         <size>
-                         <width>40</width>
+                         <width>16777215</width>
                          <height>16777215</height>
                         </size>
                        </property>
@@ -415,18 +394,9 @@
                       </widget>
                      </item>
                      <item>
-                      <widget class="QTextEdit" name="textEdit_4">
-                       <property name="sizePolicy">
-                        <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
-                         <horstretch>0</horstretch>
-                         <verstretch>0</verstretch>
-                        </sizepolicy>
-                       </property>
-                       <property name="verticalScrollBarPolicy">
-                        <enum>Qt::ScrollBarAlwaysOff</enum>
-                       </property>
-                       <property name="horizontalScrollBarPolicy">
-                        <enum>Qt::ScrollBarAlwaysOff</enum>
+                      <widget class="QLineEdit" name="k_DataAddrEdit">
+                       <property name="inputMethodHints">
+                        <set>Qt::ImhUppercaseOnly</set>
                        </property>
                        <property name="readOnly">
                         <bool>true</bool>
@@ -519,7 +489,7 @@
                       </widget>
                      </item>
                      <item>
-                      <widget class="QPushButton" name="pushButton_5">
+                      <widget class="QPushButton" name="k_ClearCurrentBtn">
                        <property name="sizePolicy">
                         <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
                          <horstretch>0</horstretch>
@@ -529,10 +499,13 @@
                        <property name="text">
                         <string>清除本图</string>
                        </property>
+                       <property name="autoDefault">
+                        <bool>false</bool>
+                       </property>
                       </widget>
                      </item>
                      <item>
-                      <widget class="QPushButton" name="pushButton_6">
+                      <widget class="QPushButton" name="k_ClearAllBtn">
                        <property name="sizePolicy">
                         <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
                          <horstretch>0</horstretch>
@@ -541,6 +514,9 @@
                        </property>
                        <property name="text">
                         <string>清除所有</string>
+                       </property>
+                       <property name="autoDefault">
+                        <bool>false</bool>
                        </property>
                       </widget>
                      </item>
@@ -563,7 +539,7 @@
                       <number>0</number>
                      </property>
                      <item row="0" column="0">
-                      <widget class="QTextEdit" name="textEdit_5">
+                      <widget class="QTextEdit" name="k_ActTextEdit">
                        <property name="styleSheet">
                         <string notr="true">background-color: transparent;</string>
                        </property>
@@ -640,7 +616,7 @@
                       <number>0</number>
                      </property>
                      <item row="0" column="0">
-                      <widget class="QTextEdit" name="textEdit_6">
+                      <widget class="QTextEdit" name="k_DefTextEdit">
                        <property name="styleSheet">
                         <string notr="true">background-color: transparent;</string>
                        </property>
@@ -731,6 +707,9 @@
            </property>
            <property name="text">
             <string>1倍</string>
+           </property>
+           <property name="checked">
+            <bool>true</bool>
            </property>
            <attribute name="buttonGroup">
             <string notr="true">scaleButtonGroup</string>
@@ -825,7 +804,7 @@
              <number>0</number>
             </property>
             <item>
-             <widget class="QPushButton" name="pushButton_3">
+             <widget class="QPushButton" name="kActActionBtn">
               <property name="sizePolicy">
                <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
                 <horstretch>0</horstretch>
@@ -834,6 +813,9 @@
               </property>
               <property name="text">
                <string>增加攻击框</string>
+              </property>
+              <property name="autoDefault">
+               <bool>false</bool>
               </property>
              </widget>
             </item>
@@ -851,7 +833,7 @@
              </widget>
             </item>
             <item>
-             <widget class="ColorPickerCtrl" name="widget_9" native="true">
+             <widget class="ColorPickerCtrl" name="kActColorCtrl" native="true">
               <property name="sizePolicy">
                <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
                 <horstretch>0</horstretch>
@@ -897,7 +879,7 @@
              <number>0</number>
             </property>
             <item>
-             <widget class="QPushButton" name="pushButton_4">
+             <widget class="QPushButton" name="kDefActionBtn">
               <property name="sizePolicy">
                <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
                 <horstretch>0</horstretch>
@@ -906,6 +888,9 @@
               </property>
               <property name="text">
                <string>增加受击框</string>
+              </property>
+              <property name="autoDefault">
+               <bool>false</bool>
               </property>
              </widget>
             </item>
@@ -923,7 +908,7 @@
              </widget>
             </item>
             <item>
-             <widget class="ColorPickerCtrl" name="widget_11" native="true">
+             <widget class="ColorPickerCtrl" name="kDefColorCtrl" native="true">
               <property name="sizePolicy">
                <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
                 <horstretch>0</horstretch>
@@ -978,7 +963,7 @@
           <number>0</number>
          </property>
          <item>
-          <widget class="QPushButton" name="pushButton_2">
+          <widget class="QPushButton" name="kOutPutBtn">
            <property name="sizePolicy">
             <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
              <horstretch>0</horstretch>
@@ -988,10 +973,13 @@
            <property name="text">
             <string>导出</string>
            </property>
+           <property name="autoDefault">
+            <bool>false</bool>
+           </property>
           </widget>
          </item>
          <item>
-          <widget class="QPushButton" name="pushButton">
+          <widget class="QPushButton" name="kRecoverBtn">
            <property name="sizePolicy">
             <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
              <horstretch>0</horstretch>
@@ -1000,6 +988,9 @@
            </property>
            <property name="text">
             <string>恢复</string>
+           </property>
+           <property name="autoDefault">
+            <bool>false</bool>
            </property>
           </widget>
          </item>
@@ -1013,15 +1004,26 @@
  </widget>
  <customwidgets>
   <customwidget>
+   <class>ImageWidget</class>
+   <extends>QWidget</extends>
+   <header location="global">Source/imagewidget.h</header>
+   <container>1</container>
+  </customwidget>
+  <customwidget>
    <class>ColorPickerCtrl</class>
    <extends>QWidget</extends>
    <header location="global">Source/colorpickerctrl.h</header>
    <container>1</container>
   </customwidget>
   <customwidget>
-   <class>ImageWidget</class>
+   <class>CHexEdit</class>
+   <extends>QLineEdit</extends>
+   <header location="global">Source/chexedit.h</header>
+  </customwidget>
+  <customwidget>
+   <class>CJudgePicture</class>
    <extends>QWidget</extends>
-   <header location="global">Source/imagewidget.h</header>
+   <header location="global">Source/CJudgePicture.h</header>
    <container>1</container>
   </customwidget>
  </customwidgets>

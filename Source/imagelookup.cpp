@@ -31,6 +31,7 @@ ImageLookup::ImageLookup(QWidget *parent)
     ui->scaleButtonGroup->addButton(ui->k2XButton, 1);
     ui->scaleButtonGroup->addButton(ui->k3XButton, 2);
     ui->scaleButtonGroup->addButton(ui->k4XButton, 3);
+    m_ScaleType = X1;
     updateData(true);
 }
 
@@ -323,7 +324,7 @@ void ImageLookup::DrawOneImage(BMPImageInfo& imageInfo, const std::vector<uint16
     image.setColorTable(colorTable);
 
     // 计算缩放
-    int zoom = 4;
+    int zoom = 1;
     switch (m_ScaleType) {
     case X1: zoom = 1; break;
     case X2: zoom = 2; break;
@@ -335,10 +336,6 @@ void ImageLookup::DrawOneImage(BMPImageInfo& imageInfo, const std::vector<uint16
     // 计算目标尺寸
     int targetWidth = imageInfo.width * zoom;
     int targetHeight = imageInfo.height * zoom;
-
-    qDebug() << "Original size:" << imageInfo.width << "x" << imageInfo.height;
-    qDebug() << "Target size:" << targetWidth << "x" << targetHeight;
-    qDebug() << "Zoom factor:" << zoom;
 
     // 创建目标图像
     QImage scaledImage;

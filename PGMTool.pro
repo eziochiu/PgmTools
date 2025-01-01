@@ -22,6 +22,7 @@ RCC_DIR = $$DESTDIR/generated/rcc
 UI_DIR = $$DESTDIR/generated/ui
 
 SOURCES += \
+    Source/CJudgePicture.cpp \
     Source/chexedit.cpp \
     Source/chextextedit.cpp \
     Source/colorpickerctrl.cpp \
@@ -37,6 +38,7 @@ SOURCES += \
     Source/judgeview.cpp
 
 HEADERS += \
+    Source/CJudgePicture.h \
     Source/encrypted_decrypted_rom.h \
     SourceCommonHeader.h \
     Source/FileCache.h \

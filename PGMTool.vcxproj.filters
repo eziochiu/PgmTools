@@ -86,6 +86,9 @@
     <ClCompile Include="Source\pgmtool.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="Source\CJudgePicture.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Source\CommonHeader.h">
@@ -150,12 +153,8 @@
     </QtMoc>
   </ItemGroup>
   <ItemGroup>
-    <CustomBuild Include="G:\github\PgmToolsNewVersion\build\debug\generated\moc\moc_predefs.h.cbt">
-      <Filter>Generated Files</Filter>
-    </CustomBuild>
-    <CustomBuild Include="G:\github\PgmToolsNewVersion\build\release\generated\moc\moc_predefs.h.cbt">
-      <Filter>Generated Files</Filter>
-    </CustomBuild>
+    <CustomBuild Include=".\build\debug\generated\moc\moc_predefs.h.cbt" />
+    <CustomBuild Include=".\build\release\generated\moc\moc_predefs.h.cbt" />
   </ItemGroup>
   <ItemGroup>
     <QtUic Include="UI\coordinatecalculator.ui">
@@ -183,6 +182,11 @@
     </QtRcc>
   </ItemGroup>
   <ItemGroup>
-    <ResourceCompile Include="G:\github\PgmToolsNewVersion\PGMTool_resource.rc" />
+    <ResourceCompile Include=".\PGMTool_resource.rc" />
+  </ItemGroup>
+  <ItemGroup>
+    <QtMoc Include="Source\CJudgePicture.h">
+      <Filter>Header Files</Filter>
+    </QtMoc>
   </ItemGroup>
 </Project>

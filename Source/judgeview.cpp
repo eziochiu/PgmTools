@@ -1,15 +1,546 @@
 ﻿#include "judgeview.h"
 #include "ui_judgeview.h"
+#include "pgmtool.h"
+#include "FileCache.h"
+#include "imagewidget.h"
 
 JudgeView::JudgeView(QWidget *parent)
     : QDialog(parent)
     , ui(new Ui::JudgeView)
+    , m_mainWindow(qobject_cast<PGMTool*>(parent))
+    , m_attackState(true)
 {
     ui->setupUi(this);
     setWindowFlags(Qt::Window | Qt::WindowMinimizeButtonHint | Qt::WindowMaximizeButtonHint | Qt::WindowCloseButtonHint);
+    connect(ui->scaleButtonGroup, QOverload<int>::of(&QButtonGroup::idClicked), this, &JudgeView::onScaleButtonClicked);
+
+    ui->scaleButtonGroup->addButton(ui->radioButton, 0);
+    ui->scaleButtonGroup->addButton(ui->radioButton_2, 1);
+    ui->scaleButtonGroup->addButton(ui->radioButton_3, 2);
+    ui->scaleButtonGroup->addButton(ui->radioButton_4, 3);
+
+    m_attackLineColor = QColor(0, 0, 0);
+    m_unattackLineColor = QColor(0, 255, 0);
+
+    ui->kBorderWidget->setBorderVisible(true);
+
+    QVector<QColor> colors = { m_attackLineColor };
+    ui->kActColorCtrl->setColorButtonCount(1, 1, colors);
+
+    connect(ui->kActColorCtrl, &ColorPickerCtrl::colorSelected, this, &JudgeView::ackColorWidgetSelected);
+
+    colors = { m_unattackLineColor };
+    ui->kDefColorCtrl->setColorButtonCount(1, 1, colors);
+    connect(ui->kDefColorCtrl, &ColorPickerCtrl::colorSelected, this, &JudgeView::defColorWidgetSelected);
+
+    OnUpdateView(true);
+}
+
+void JudgeView::OnUpdateView(bool flush)
+{
+    if (flush) {
+        GetCollDataElemInfo();
+    }
+    updateView(true);
 }
 
 JudgeView::~JudgeView()
 {
     delete ui;
+}
+
+void JudgeView::closeEvent(QCloseEvent* event)
+{
+	if (QMessageBox::question(this, "确认", "未保存的数据将会丢失,确定要关闭窗口吗？", QMessageBox::Yes | QMessageBox::No) == QMessageBox::Yes) {
+		event->accept();
+		QDialog::closeEvent(event);
+	}
+	else {
+		event->ignore();
+	}
+}
+
+void JudgeView::keyPressEvent(QKeyEvent *event)
+{
+    if (event->key() == Qt::Key_W || event->key() == Qt::Key_S) {
+        if (m_mainWindow) {
+            switch (event->key()) {
+            case Qt::Key_W:
+                m_mainWindow->handleKeyUp();
+                break;
+            case Qt::Key_S:
+                m_mainWindow->handleKeyDown();
+                break;
+            }
+            updateView(true);
+            return;
+        }
+    }
+
+    if (event->key() == Qt::Key_W || event->key() == Qt::Key_S) {
+        if (m_mainWindow) {
+            switch (event->key()) {
+            case Qt::Key_Q:
+                m_attackState = true;
+                break;
+            case Qt::Key_E:
+                m_attackState = false;
+                break;
+            }
+            return;
+        }
+    }
+}
+
+void JudgeView::updateView(bool flush) {
+    if (!flush) return;
+    Kov_Img_Packges imagePack = m_mainWindow->imagePack;
+    RoleDisplay role = m_mainWindow->getCurrentRoleDisplay();
+    GameDisplay game = m_mainWindow->getCurrentGameDisplay();
+    INT32 index = m_mainWindow->getCurrentSel();
+    Kov_Role roleInfo = m_mainWindow->character;
+    INT32 current = m_mainWindow->getCurrentSel();
+    Kov_OBJs objInfo = m_mainWindow->objs;
+
+    INT32 Base_Index = 0;
+    INT32 Arom_Index = 0;
+    QString indexAddrss;
+    QString indexData;
+    QString collDataAddrss;
+    INT32 size = 10;
+    if (m_mainWindow->isObjLooking)
+    {
+        if (const auto* kovObj = std::get_if<PGM1_OBJ>(&objInfo)) {
+            Base_Index = kovObj->Base_Index;
+            if (game.gameType == KOV2)
+            {
+                size = 16;
+            }
+            INT indexAddr = 0;
+            if (kovObj->Coll_Index_Array != 0)
+            {
+                const auto* collInfo = std::get_if<UINT16>(&m_collIndexVector[current]);
+                WORD collAddr = *collInfo;
+                indexAddr = KOVSWAP(kovObj->Coll_Index_Array) + index * 2;
+                indexAddrss = QString("%1").arg(indexAddr, 0, 16);
+                indexData = QString("%1").arg(collAddr, 4, 16, QLatin1Char('0'));
+                collDataAddrss = QString("%1").arg((collAddr >> 4) * size + KOVSWAP(kovObj->Coll_Data_Array), 0, 16);
+            }
+        }
+        else if (const auto* kovObj = std::get_if<PGM2_OBJ>(&objInfo)) {
+            Base_Index = kovObj->pBromIndex;
+            Arom_Index = kovObj->pAromIndex;
+            INT indexAddr = 0;
+            if (kovObj->Coll_Index_Array != 0)
+            {
+                if (game.gameType == PGM2_TYPE2)
+                {
+                    const auto* collInfo = std::get_if<UINT16>(&m_collIndexVector[current]);
+                    WORD collAddr = *collInfo;
+                    indexAddr = PGM2ADDRESS(kovObj->Coll_Index_Array) + index * 2;
+                    indexAddrss = QString("%1").arg(indexAddr, 0, 16);
+                    indexData = QString("%1").arg(collAddr, 4, 16, QLatin1Char('0'));
+                    UINT16 temp = ((collAddr & 0xFFF) << 4) | ((collAddr >> 12) & 0xF);
+                    collDataAddrss = QString("%1").arg((temp >> 4) * size + PGM2ADDRESS(kovObj->Coll_Data_Array), 0, 16);
+                }
+                else
+                {
+                    const auto* collInfo = std::get_if<UINT32>(&m_collIndexVector[current]);
+                    DWORD collAddr = *collInfo;
+                    indexAddr = PGM2ADDRESS(kovObj->Coll_Index_Array) + index * 4;
+                    indexAddrss = QString("%1").arg(indexAddr, 0, 16);
+                    indexData = QString("%1").arg(collAddr, 4, 16, QLatin1Char('0'));
+                    collAddr &= 0xFFFF;
+                    UINT16 temp = ((collAddr & 0xFFF) << 4) | ((collAddr >> 12) & 0xF);
+                    collDataAddrss = QString("%1").arg((temp >> 4) * size + PGM2ADDRESS(kovObj->Coll_Data_Array), 0, 16);
+                }
+            }
+        }
+    }
+    else
+    {
+        if (const auto* kovRole = std::get_if<KOV1_Role_Struc>(&roleInfo)) {
+            const auto* collInfo = std::get_if<UINT16>(&m_collIndexVector[current]);
+            WORD collAddr = *collInfo;
+            Base_Index = kovRole->Base_Index;
+            INT indexAddr = KOVSWAP(kovRole->Coll_Index_Array) + index * 2;
+            indexAddrss = QString("%1").arg(indexAddr, 0, 16);
+            indexData = QString("%1").arg(collAddr, 4, 16, QLatin1Char('0'));
+            collDataAddrss = QString("%1").arg((collAddr >> 4) * size + KOVSWAP(kovRole->Coll_Data_Array), 0, 16);
+        }
+        else if (const auto* kovRole = std::get_if<KOV2_Role_Struc>(&roleInfo)) {
+            const auto* collInfo = std::get_if<UINT32>(&m_collIndexVector[current]);
+            DWORD collAddr = *collInfo;
+            Base_Index = kovRole->Base_Index;
+            size = 16;
+            INT indexAddr = (role.roleJudgeIndex) + index * 4;
+            indexAddrss = QString("%1").arg(indexAddr, 0, 16);
+            indexData = QString("%1").arg(collAddr, 8, 16, QLatin1Char('0')); // 8位16进制
+            collDataAddrss = QString("%1").arg(((collAddr & 0xFFFF)) * size + role.roleJudgeData, 0, 16);
+        }
+        else if (const auto* kovRole = std::get_if<PGM2Role>(&roleInfo)) {
+            const auto* collInfo = std::get_if<UINT32>(&m_collIndexVector[current]);
+            DWORD collAddr = *collInfo;
+            Base_Index = kovRole->pBrom;
+            Arom_Index = kovRole->pArom;
+            INT indexAddr = PGM2ADDRESS(kovRole->pCollIndexTbl) + index * 4;
+            indexAddrss = QString("%1").arg(indexAddr, 0, 16);
+            indexData = QString("%1").arg(collAddr, 8, 16, QLatin1Char('0'));
+            collAddr &= 0xFFF;
+            collDataAddrss = QString("%1").arg(collAddr * size + PGM2ADDRESS(kovRole->pCollTbl), 0, 16);
+        }
+        else if (const auto* kovRole = std::get_if<KOV2nl_Role_Struc>(&roleInfo)) {
+            const auto* collInfo = std::get_if<UINT16>(&m_collIndexVector[current]);
+            WORD collAddr = *collInfo;
+            Base_Index = kovRole->pBrom;
+            Arom_Index = kovRole->pArom;
+            INT indexAddr = PGM2ADDRESS(kovRole->Coll_Index_Array) + index * 2;
+            indexAddrss = QString("%1").arg(indexAddr, 0, 16);
+            indexData = QString("%1").arg(collAddr, 4, 16, QLatin1Char('0'));
+            collDataAddrss = QString("%1").arg((collAddr >> 4) * size + PGM2ADDRESS(kovRole->Coll_Data_Array), 0, 16);
+        }
+    }
+
+    m_palArray = m_mainWindow->PalHexArray;
+
+    if (const auto* image = std::get_if<Kov1_ImgList>(&(m_mainWindow->getCurrentImageList()))) {
+        m_imageInfo = Cache::FileCache::GetInstance().GetImage(image->BromPtr, image->width, image->height, game, KOVSWAPNOADDR(Base_Index), game.gameType);
+    }
+    else if (const auto* image = std::get_if<Kov2_ImgList>(&(m_mainWindow->getCurrentImageList()))) {
+        m_imageInfo = Cache::FileCache::GetInstance().GetImage(image->BromPtr, image->width, image->height, game, KOVSWAPNOADDR(Base_Index), game.gameType);
+    }
+    else if (const auto* image = std::get_if<PGM2_Image_List>(&(m_mainWindow->getCurrentImageList()))) {
+        m_imageInfo = Cache::FileCache::GetInstance().GetPGM2Image(game, *image, Base_Index, Arom_Index, m_palArray);
+    }
+
+    DrawOneImage(m_imageInfo,m_palArray,current);
+    OnUpdateInfo(current, indexAddrss, collDataAddrss, indexData);
+}
+
+void JudgeView::OnUpdateInfo(INT32 current, QString& indexAddrss, QString& collDataAddrss, QString& indexData) {
+    // 更新基本信息显示
+    ui->k_ImageIdEdit->setText(QString("%1").arg(current, 3, 10, QChar('0')));
+    ui->k_IndexAddrEdit->setText(indexAddrss);
+    ui->k_DataAddrEdit->setText(collDataAddrss);
+    ui->k_IndexDataEdit->setText(indexData);
+
+    std::vector<Kov_CollDataElem> collDataElem = m_collDataVector[current];
+    QString attackInfo;
+    QString unAttackInfo;
+
+    for (auto& dataElem : collDataElem) {
+        if (const auto* data = std::get_if<Kov1CollDataElem>(&dataElem)) {
+            QString info = QString("(X:%1 Y:%2 W:%3 H:%4)\n"
+                                   "%5%6 %7%8 %9 %10%11 %12\n\n")
+                               .arg(UINT16_TO_INT16(data->xAxis))
+                               .arg(UINT16_TO_INT16(data->yAxis))
+                               .arg(data->Width / 4)
+                               .arg(data->yHeight)
+                               .arg(data->yAxis, 2, 16, QChar('0'))
+                               .arg(data->yHeight, 2, 16, QChar('0'))
+                               .arg(data->collAttr1, 2, 16, QChar('0'))
+                               .arg(data->zHeight1, 2, 16, QChar('0'))
+                               .arg(data->xAxis, 4, 16, QChar('0'))
+                               .arg(data->collAttr2, 2, 16, QChar('0'))
+                               .arg(data->zHeight2, 2, 16, QChar('0'))
+                               .arg(data->Width, 4, 16, QChar('0'));
+
+            if (data->collAttr2) {
+                attackInfo += info;
+            } else {
+                unAttackInfo += info;
+            }
+        }
+        else if (const auto* data = std::get_if<Kov2CollDataElem>(&dataElem)) {
+            QString info = QString("(X:%1 Y:%2 W:%3 H:%4)\n"
+                                   "%5 %6 %7%8 %9 %10%11 %12 %13 %14\n\n")
+                               .arg(UINT16_TO_INT16(data->xAxis))
+                               .arg(UINT16_TO_INT16(data->yAxis))
+                               .arg(data->Width)
+                               .arg(data->yHeight & 0xFF)
+                               .arg(data->yAxis, 4, 16, QChar('0'))
+                               .arg(data->yHeight, 4, 16, QChar('0'))
+                               .arg(data->collAttr1, 2, 16, QChar('0'))
+                               .arg(data->zHeight1, 2, 16, QChar('0'))
+                               .arg(data->xAxis, 4, 16, QChar('0'))
+                               .arg(data->zHeight2, 2, 16, QChar('0'))
+                               .arg(data->collAttr2, 2, 16, QChar('0'))
+                               .arg(data->Width, 4, 16, QChar('0'))
+                               .arg(data->Reserved >> 16, 4, 16, QChar('0'))
+                               .arg(data->Reserved & 0xFFFF, 4, 16, QChar('0'));
+
+            if (data->collAttr2) {
+                attackInfo += info;
+            } else {
+                unAttackInfo += info;
+            }
+        }
+        else if (const auto* data = std::get_if<Kov2nlCollDataElem>(&dataElem)) {
+            QString info = QString("(X:%1 Y:%2 W:%3 H:%4)\n"
+                                   "%5%6 %7%8 %9 %10%11 %12\n\n")
+                               .arg(UINT16_TO_INT16(data->xAxis))
+                               .arg(UINT16_TO_INT16(data->yAxis))
+                               .arg(data->Width)
+                               .arg(data->yHeight)
+                               .arg(data->yAxis, 2, 16, QChar('0'))
+                               .arg(data->yHeight, 2, 16, QChar('0'))
+                               .arg(data->collAttr1, 2, 16, QChar('0'))
+                               .arg(data->zHeight1, 2, 16, QChar('0'))
+                               .arg(data->xAxis, 4, 16, QChar('0'))
+                               .arg(data->collAttr2, 2, 16, QChar('0'))
+                               .arg(data->zHeight2, 2, 16, QChar('0'))
+                               .arg(data->Width, 4, 16, QChar('0'));
+
+            if (data->collAttr2) {
+                attackInfo += info;
+            } else {
+                unAttackInfo += info;
+            }
+        }
+        else if (const auto* data = std::get_if<Kov3CollDataElem>(&dataElem)) {
+            QString info = QString("(X:%1 Y:%2 W:%3 H:%4)\n"
+                                   "%5 %6 %7%8 %9 %10%11 %12\n\n")
+                               .arg(UINT16_TO_INT16(data->xAxis))
+                               .arg(UINT16_TO_INT16(data->yAxis))
+                               .arg(data->Width)
+                               .arg(data->yHeight)
+                               .arg(data->yAxis, 4, 16, QChar('0'))
+                               .arg(data->yHeight, 4, 16, QChar('0'))
+                               .arg(data->collAttr1, 2, 16, QChar('0'))
+                               .arg(data->zHeight1, 2, 16, QChar('0'))
+                               .arg(data->xAxis, 4, 16, QChar('0'))
+                               .arg(data->collAttr2, 2, 16, QChar('0'))
+                               .arg(data->zHeight2, 2, 16, QChar('0'))
+                               .arg(data->Width, 4, 16, QChar('0'));
+
+            if (data->collAttr2) {
+                attackInfo += info;
+            } else {
+                unAttackInfo += info;
+            }
+        }
+    }
+
+    ui->k_ActTextEdit->setText(attackInfo.isEmpty() ? "暂无" : attackInfo);
+    ui->k_DefTextEdit->setText(unAttackInfo.isEmpty() ? "暂无" : unAttackInfo);
+}
+
+void JudgeView::ackColorWidgetSelected(const QColor& color, int index)
+{
+    m_attackLineColor = color;
+    ui->kActColorCtrl->updateButtonColor(color, index);
+    ui->kImageWidget->setAttackColor(color);
+}
+
+void JudgeView::defColorWidgetSelected(const QColor& color, int index)
+{
+    m_unattackLineColor = color;
+    ui->kDefColorCtrl->updateButtonColor(color, index);
+    ui->kImageWidget->setUnattackColor(color);
+}
+
+void JudgeView::onScaleButtonClicked(int id)
+{
+    m_ScaleType = static_cast<ScaleType>(id);
+    int zoom = 1;
+    switch (m_ScaleType) {
+    case X1: zoom = 1; break;
+    case X2: zoom = 2; break;
+    case X3: zoom = 3; break;
+    case X4: zoom = 4; break;
+    default: zoom = 1; break;
+    }
+    ui->kImageWidget->setZoom(zoom);
+}
+
+void JudgeView::GetCollDataElemInfo() {
+    Kov_Img_Packges imagePack = m_mainWindow->imagePack;
+    RoleDisplay role = m_mainWindow->getCurrentRoleDisplay();
+    GameDisplay game = m_mainWindow->getCurrentGameDisplay();
+    Kov_Role roleInfo = m_mainWindow->character;
+    Kov_OBJs objInfo = m_mainWindow->objs;
+
+	INT32 collIndexAddr = 0;
+	INT32 collDataAddr = 0;
+	INT32 ImageCount = 0;
+	INT32 byteSize = 0;
+	INT32 countSize = 2;
+    QString filePath;
+	GameType gameType = game.gameType;
+    if (m_mainWindow->isObjLooking)
+	{
+		if (const auto* kovObj = std::get_if<PGM1_OBJ>(&objInfo)) {
+			const Kov1_ImgPack* pack = std::get_if<Kov1_ImgPack>(&imagePack);
+			ImageCount = pack->ImgCnt;
+			byteSize = sizeof(Kov1CollDataElem);
+			collIndexAddr = kovObj->Coll_Index_Array != 0 ? KOVSWAP(kovObj->Coll_Index_Array) : 0;
+			collDataAddr = kovObj->Coll_Data_Array != 0 ? KOVSWAP(kovObj->Coll_Data_Array) : 0;
+			filePath = game.promPath;
+			gameType = KOV1;
+		}
+		else if (const auto* kovObj = std::get_if<PGM2_OBJ>(&objInfo)) {
+			const PGM2_ImgPack* pack = std::get_if<PGM2_ImgPack>(&imagePack);
+			ImageCount = pack->ImgCnt;
+			if (game.gameType == PGM2_TYPE2)
+			{
+				byteSize = sizeof(Kov1CollDataElem);
+				countSize = 2;
+				collIndexAddr = kovObj->Coll_Index_Array != 0 ? PGM2ADDRESS(kovObj->Coll_Index_Array) : 0;
+				collDataAddr = kovObj->Coll_Data_Array != 0 ? PGM2ADDRESS(kovObj->Coll_Data_Array) : 0;
+				filePath = game.promPath;
+			}
+			else {
+				collIndexAddr = kovObj->Coll_Index_Array != 0 ? PGM2ADDRESS(kovObj->Coll_Index_Array) : 0;
+				collDataAddr = kovObj->Coll_Data_Array != 0 ? PGM2ADDRESS(kovObj->Coll_Data_Array) : 0;
+			}
+			filePath = game.promPath;
+		}
+	}
+	else
+	{
+		if (const auto* kovRole = std::get_if<KOV1_Role_Struc>(&roleInfo)) {
+			const Kov1_ImgPack* pack = std::get_if<Kov1_ImgPack>(&imagePack);
+			ImageCount = pack->ImgCnt;
+			byteSize = sizeof(Kov1CollDataElem);
+			collIndexAddr = KOVSWAP(kovRole->Coll_Index_Array);
+			collDataAddr = KOVSWAP(kovRole->Coll_Data_Array);
+			filePath = game.promPath;
+		}
+		else if (const auto* kovRole = std::get_if<KOV2_Role_Struc>(&roleInfo)) {
+			const Kov1_ImgPack* pack = std::get_if<Kov1_ImgPack>(&imagePack);
+			ImageCount = pack->ImgCnt;
+			byteSize = sizeof(Kov2CollDataElem);
+			countSize = 4;
+			collIndexAddr = role.roleJudgeIndex;
+			collDataAddr = role.roleJudgeData;
+			filePath = game.internalArmPath;
+		}
+		else if (const auto* kovRole = std::get_if<PGM2Role>(&roleInfo)) {
+			const PGM2_ImgPack* pack = std::get_if<PGM2_ImgPack>(&imagePack);
+			ImageCount = pack->ImgCnt;
+			byteSize = sizeof(Kov3CollDataElem);
+			countSize = 4;
+			collIndexAddr = PGM2ADDRESS(kovRole->pCollIndexTbl);
+			collDataAddr = PGM2ADDRESS(kovRole->pCollTbl);
+			filePath = game.promPath;
+		}
+		else if (const auto* kovRole = std::get_if<KOV2nl_Role_Struc>(&roleInfo)) {
+			const PGM2_ImgPack* pack = std::get_if<PGM2_ImgPack>(&imagePack);
+			ImageCount = pack->ImgCnt;
+			byteSize = sizeof(Kov1CollDataElem);
+			countSize = 2;
+			collIndexAddr = PGM2ADDRESS(kovRole->Coll_Index_Array);
+			collDataAddr = PGM2ADDRESS(kovRole->Coll_Data_Array);
+			filePath = game.promPath;
+		}
+	}
+    m_collIndexVector.clear();
+    m_collDataVector.clear();
+
+	if (collIndexAddr != 0)
+	{
+        ReadCollIndexWithVariant(filePath, collIndexAddr, m_collIndexVector, ImageCount * countSize, gameType);
+        if (m_collIndexVector.size() == ImageCount)
+		{
+			for (int i = 0; i < ImageCount; i++)
+			{
+                if (const auto* collAttr = std::get_if<UINT16>(&m_collIndexVector[i])) {
+					if (collAttr != 0)  // 假设0表示没有碰撞数据
+					{
+						std::vector<Kov_CollDataElem> subData;
+						if (ReadCollDataWithVariant(filePath, collDataAddr + (*collAttr >> 4) * byteSize, subData, *collAttr, gameType))
+						{
+                            m_collDataVector.push_back(subData);  // 通过索引直接赋值
+						}
+					}
+				}
+                else if (const auto* collAttr = std::get_if<UINT32>(&m_collIndexVector[i])) {
+					if (collAttr != 0)  // 假设0表示没有碰撞数据
+					{
+						std::vector<Kov_CollDataElem> subData;
+						INT32 fileOffset = game.gameType == KOV2 ? collDataAddr + (((*collAttr) & 0xFFFF)) * byteSize : collDataAddr + ((*collAttr) & 0xFFF) * byteSize;
+						if (ReadCollDataWithVariant(filePath, fileOffset, subData, *collAttr, game.gameType))
+						{
+                            m_collDataVector.push_back(subData);  // 通过索引直接赋值
+						}
+					}
+				}
+
+			}
+		}
+	}
+	else {
+        for (INT32 index = 0; index < ImageCount; index++)
+		{
+			std::vector<Kov_CollDataElem> tempElem;
+			if (game.gameType == KOV1)
+			{
+                m_collIndexVector.push_back(static_cast<UINT16>((index << 4) + 1));
+				Kov1CollDataElem collData;
+				memset(&collData, 0, sizeof(Kov1CollDataElem));
+				tempElem.push_back(collData);
+			}
+			else if (game.gameType == PGM2_TYPE2)
+			{
+                m_collIndexVector.push_back(static_cast<UINT16>((index << 4) + 1));
+				Kov1CollDataElem collData;
+				memset(&collData, 0, sizeof(Kov2nlCollDataElem));
+				tempElem.push_back(collData);
+			}
+			else if (game.gameType == KOV2)
+			{
+                if ((m_mainWindow->isObjLooking && game.gameType == KOV2 && m_mainWindow->isImagesLookObj == false))
+				{
+                    m_collIndexVector.push_back(static_cast<UINT16>((index << 4) + 1));
+					Kov1CollDataElem collData;
+					memset(&collData, 0, sizeof(Kov1CollDataElem));
+					tempElem.push_back(collData);
+				}
+				else
+				{
+                    m_collIndexVector.push_back(static_cast<UINT32>(index | (1 << 16)));
+					Kov2CollDataElem collData;
+					memset(&collData, 0, sizeof(Kov2CollDataElem));
+					tempElem.push_back(collData);
+				}
+			}
+			else if (game.gameType == PGM2 || game.gameType == PGM2_TYPE1)
+			{
+                m_collIndexVector.push_back(static_cast<UINT32>(index | (1 << 12)));
+				Kov3CollDataElem collData;
+				memset(&collData, 0, sizeof(Kov3CollDataElem));
+				tempElem.push_back(collData);
+			}
+            m_collDataVector.push_back(tempElem);
+		}
+	}
+    m_collIndexVectorCopy = m_collIndexVector;
+    m_collDataVectorCopy = m_collDataVector;
+}
+
+void JudgeView::DrawOneImage(BMPImageInfo& imageInfo, const std::vector<uint16_t>& palArray, INT32 current) {
+    // 设置调色板
+    QVector<QRgb> colorTable = RGB555ToQRgb(palArray);
+    GameDisplay game = m_mainWindow->getCurrentGameDisplay();
+    INT colorIndex = 0;
+    if (game.gameType == GameType::KOV1 || game.gameType == GameType::KOV2)
+        colorIndex = colorTable.size() - 1;
+
+    colorTable[colorIndex] = Cache::FileCache::GetInstance().defaultBackgroundColor;
+
+    // 计算缩放
+    int zoom = 1;
+    switch (m_ScaleType) {
+        case X1: zoom = 1; break;
+        case X2: zoom = 2; break;
+        case X3: zoom = 3; break;
+        case X4: zoom = 4; break;
+        default: zoom = 1; break;
+    }
+    // 设置缩放
+    ui->kImageWidget->setZoom(zoom);
+    // 设置颜色
+    ui->kImageWidget->setAttackColor(m_attackLineColor);
+    ui->kImageWidget->setUnattackColor(m_unattackLineColor);
+    ui->kImageWidget->updateView(m_imageInfo, colorTable, m_collDataVector[current], current);
 }

@@ -209,6 +209,9 @@
                      <height>16777215</height>
                     </size>
                    </property>
+                   <property name="inputMethodHints">
+                    <set>Qt::ImhUppercaseOnly</set>
+                   </property>
                    <property name="readOnly">
                     <bool>true</bool>
                    </property>
@@ -246,6 +249,9 @@
                      <width>80</width>
                      <height>16777215</height>
                     </size>
+                   </property>
+                   <property name="inputMethodHints">
+                    <set>Qt::ImhUppercaseOnly</set>
                    </property>
                    <property name="readOnly">
                     <bool>true</bool>
@@ -303,6 +309,9 @@
                      <height>16777215</height>
                     </size>
                    </property>
+                   <property name="inputMethodHints">
+                    <set>Qt::ImhUppercaseOnly</set>
+                   </property>
                    <property name="readOnly">
                     <bool>true</bool>
                    </property>
@@ -334,6 +343,9 @@
                      <width>80</width>
                      <height>16777215</height>
                     </size>
+                   </property>
+                   <property name="inputMethodHints">
+                    <set>Qt::ImhUppercaseOnly</set>
                    </property>
                    <property name="readOnly">
                     <bool>true</bool>
@@ -566,9 +578,10 @@
  </widget>
  <customwidgets>
   <customwidget>
-   <class>CHexEdit</class>
-   <extends>QLineEdit</extends>
-   <header location="global">Source/chexedit.h</header>
+   <class>ImageWidget</class>
+   <extends>QWidget</extends>
+   <header location="global">Source/imagewidget.h</header>
+   <container>1</container>
   </customwidget>
   <customwidget>
    <class>ColorPickerCtrl</class>
@@ -577,10 +590,9 @@
    <container>1</container>
   </customwidget>
   <customwidget>
-   <class>ImageWidget</class>
-   <extends>QWidget</extends>
-   <header location="global">Source/imagewidget.h</header>
-   <container>1</container>
+   <class>CHexEdit</class>
+   <extends>QLineEdit</extends>
+   <header location="global">Source/chexedit.h</header>
   </customwidget>
  </customwidgets>
  <resources/>
