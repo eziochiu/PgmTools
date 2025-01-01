@@ -27,6 +27,8 @@ public:
         update();
     }
 
+    bool m_isAttack{ false };
+
 protected:
     void paintEvent(QPaintEvent* event) override;
 
@@ -39,7 +41,6 @@ private:
     QVector<QRgb> m_colorTable;
     std::vector<Kov_CollDataElem> m_collDataElem;
     INT32 m_current;
-    bool m_isAttack{ false };
     int m_zoom{1};
     QColor m_attackColor{Qt::black};
     QColor m_unattackColor{Qt::green};

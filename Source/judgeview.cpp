@@ -89,14 +89,16 @@ void JudgeView::keyPressEvent(QKeyEvent *event)
         }
     }
 
-    if (event->key() == Qt::Key_W || event->key() == Qt::Key_S) {
+    if (event->key() == Qt::Key_Q || event->key() == Qt::Key_E) {
         if (m_mainWindow) {
             switch (event->key()) {
             case Qt::Key_Q:
                 m_attackState = true;
+                ui->kImageWidget->m_isAttack = m_attackState;
                 break;
             case Qt::Key_E:
                 m_attackState = false;
+                ui->kImageWidget->m_isAttack = m_attackState;
                 break;
             }
             return;
@@ -550,12 +552,14 @@ void JudgeView::DrawOneImage(BMPImageInfo& imageInfo, const std::vector<uint16_t
 void JudgeView::on_kActActionBtn_clicked()
 {
     m_attackState = true;
+    ui->kImageWidget->m_isAttack = m_attackState;
 }
 
 
 void JudgeView::on_kDefActionBtn_clicked()
 {
     m_attackState = false;
+    ui->kImageWidget->m_isAttack = m_attackState;
 }
 
 void JudgeView::exportCollIndexVectorToBin(const QString& filePath)
@@ -622,7 +626,7 @@ void JudgeView::on_kRecoverBtn_clicked()
 {
     QMessageBox::StandardButton nResponse = Utils::showQuestionMessageBoxDirect("警告", "未保存的数据将会丢失,确定要恢复吗？", QMessageBox::Yes | QMessageBox::No, this);
 
-    if (nResponse == QMessageBox::Ok) {
+    if (nResponse == QMessageBox::Yes) {
         m_collDataVector = m_collDataVectorCopy;
         m_collIndexVector = m_collIndexVectorCopy;
         updateView(true);
