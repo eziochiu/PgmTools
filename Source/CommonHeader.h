@@ -85,6 +85,7 @@ if (pRomAddress.left(2).toUpper() != "0X")\
     }\
 
 namespace Utils {
+// 异步显示消息框
     inline void showMessageBox(const QString& title, const QString& text, QMessageBox::Icon icon = QMessageBox::Critical, QWidget *parent = nullptr) {
         QMetaObject::invokeMethod(qApp, [=]() {
             QMessageBox msgBox(icon, title, text, QMessageBox::Ok, parent);
@@ -92,13 +93,24 @@ namespace Utils {
         }, Qt::QueuedConnection);
     }
 
-    // 带结果返回的询问框
+    // 直接显示消息框
+    inline void showMessageBoxDirect(const QString& title, const QString& text, QMessageBox::Icon icon = QMessageBox::Critical, QWidget *parent = nullptr) {
+        QMessageBox msgBox(icon, title, text, QMessageBox::Ok, parent);
+        msgBox.exec();
+    }
+
+    // 异步询问框
     inline QMessageBox::StandardButton showQuestionMessageBox(const QString& title, const QString& text, QMessageBox::StandardButtons buttons = QMessageBox::Ok | QMessageBox::Cancel, QWidget *parent = nullptr) {
         QMessageBox::StandardButton result = QMessageBox::Cancel;
         QMetaObject::invokeMethod(qApp, [&]() {
             result = QMessageBox::question(parent, title, text, buttons);
         }, Qt::BlockingQueuedConnection);
         return result;
+    }
+
+    // 直接询问框
+    inline QMessageBox::StandardButton showQuestionMessageBoxDirect(const QString& title, const QString& text, QMessageBox::StandardButtons buttons = QMessageBox::Ok | QMessageBox::Cancel, QWidget *parent = nullptr) {
+        return QMessageBox::question(parent, title, text, buttons);
     }
 }
 

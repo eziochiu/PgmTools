@@ -553,7 +553,8 @@
                      <item row="0" column="0">
                       <widget class="QTextEdit" name="k_ActTextEdit">
                        <property name="styleSheet">
-                        <string notr="true">background-color: transparent;</string>
+                        <string notr="true">background-color: transparent;
+text-transform: uppercase;</string>
                        </property>
                        <property name="verticalScrollBarPolicy">
                         <enum>Qt::ScrollBarAlwaysOn</enum>
@@ -630,7 +631,8 @@
                      <item row="0" column="0">
                       <widget class="QTextEdit" name="k_DefTextEdit">
                        <property name="styleSheet">
-                        <string notr="true">background-color: transparent;</string>
+                        <string notr="true">background-color: transparent;
+text-transform: uppercase;</string>
                        </property>
                        <property name="verticalScrollBarPolicy">
                         <enum>Qt::ScrollBarAlwaysOn</enum>

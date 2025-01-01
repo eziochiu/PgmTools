@@ -3,7 +3,7 @@
 #include "pgmtool.h"
 #include "FileCache.h"
 #include <QFileDialog>
-#include "imagewidget.h"
+#include <QtGlobal>
 
 JudgeView::JudgeView(QWidget *parent)
     : QDialog(parent)
@@ -12,6 +12,9 @@ JudgeView::JudgeView(QWidget *parent)
     , m_attackState(true)
 {
     ui->setupUi(this);
+
+    setMouseTrackingForAllChildren(this);
+
     setWindowFlags(Qt::Window | Qt::WindowMinimizeButtonHint | Qt::WindowMaximizeButtonHint | Qt::WindowCloseButtonHint);
     connect(ui->scaleButtonGroup, QOverload<int>::of(&QButtonGroup::idClicked), this, &JudgeView::onScaleButtonClicked);
 
@@ -35,6 +38,14 @@ JudgeView::JudgeView(QWidget *parent)
     connect(ui->kDefColorCtrl, &ColorPickerCtrl::colorSelected, this, &JudgeView::defColorWidgetSelected);
 
     OnUpdateView(true);
+}
+
+void JudgeView::setMouseTrackingForAllChildren(QWidget* widget)
+{
+    widget->setMouseTracking(true);
+    for(auto* child : widget->findChildren<QWidget*>()) {
+        child->setMouseTracking(true);
+    }
 }
 
 void JudgeView::OnUpdateView(bool flush)
@@ -213,7 +224,7 @@ void JudgeView::updateView(bool flush) {
         m_imageInfo = Cache::FileCache::GetInstance().GetPGM2Image(game, *image, Base_Index, Arom_Index, m_palArray);
     }
 
-    DrawOneImage(m_imageInfo,m_palArray,current);
+    DrawOneImage(m_imageInfo, m_palArray, current);
     OnUpdateInfo(current, indexAddrss, collDataAddrss, indexData);
 }
 
@@ -350,6 +361,7 @@ void JudgeView::onScaleButtonClicked(int id)
     case X4: zoom = 4; break;
     default: zoom = 1; break;
     }
+    m_zoom = zoom;
     ui->kImageWidget->setZoom(zoom);
 }
 
@@ -527,22 +539,12 @@ void JudgeView::DrawOneImage(BMPImageInfo& imageInfo, const std::vector<uint16_t
         colorIndex = colorTable.size() - 1;
 
     colorTable[colorIndex] = Cache::FileCache::GetInstance().defaultBackgroundColor;
-
-    // 计算缩放
-    int zoom = 1;
-    switch (m_ScaleType) {
-        case X1: zoom = 1; break;
-        case X2: zoom = 2; break;
-        case X3: zoom = 3; break;
-        case X4: zoom = 4; break;
-        default: zoom = 1; break;
-    }
     // 设置缩放
-    ui->kImageWidget->setZoom(zoom);
+    ui->kImageWidget->setZoom(m_zoom);
     // 设置颜色
     ui->kImageWidget->setAttackColor(m_attackLineColor);
     ui->kImageWidget->setUnattackColor(m_unattackLineColor);
-    ui->kImageWidget->updateView(m_imageInfo, colorTable, m_collDataVector[current], current);
+    ui->kImageWidget->updateView(imageInfo, colorTable, m_collDataVector[current], current, m_attackState);
 }
 
 void JudgeView::on_kActActionBtn_clicked()
@@ -592,7 +594,7 @@ void JudgeView::on_kOutPutBtn_clicked()
 
     if (!indexFilePath.isEmpty()) {
         if (QFile::exists(indexFilePath)) {
-            QMessageBox::StandardButton reply = Utils::showQuestionMessageBox("确认覆盖", "文件 " + indexFilePath + " 已存在，是否覆盖？", QMessageBox::Yes | QMessageBox::No, this);
+            QMessageBox::StandardButton reply = Utils::showQuestionMessageBoxDirect("确认覆盖", "文件 " + indexFilePath + " 已存在，是否覆盖？", QMessageBox::Yes | QMessageBox::No, this);
 
             if (reply == QMessageBox::No) {
                 return;
@@ -605,8 +607,7 @@ void JudgeView::on_kOutPutBtn_clicked()
 
         if (!dataFilePath.isEmpty()) {
             if (QFile::exists(dataFilePath)) {
-                QMessageBox::StandardButton reply = Utils::showQuestionMessageBox("确认覆盖", "文件 " + dataFilePath + " 已存在，是否覆盖？", QMessageBox::Yes | QMessageBox::No, this);
-
+                QMessageBox::StandardButton reply = Utils::showQuestionMessageBoxDirect("确认覆盖", "文件 " + dataFilePath + " 已存在，是否覆盖？", QMessageBox::Yes | QMessageBox::No, this);
                 if (reply == QMessageBox::No) {
                     return;
                 }
@@ -619,7 +620,7 @@ void JudgeView::on_kOutPutBtn_clicked()
 
 void JudgeView::on_kRecoverBtn_clicked()
 {
-    QMessageBox::StandardButton nResponse = Utils::showQuestionMessageBox("警告", "未保存的数据将会丢失,确定要恢复吗？", QMessageBox::Yes | QMessageBox::No, this);
+    QMessageBox::StandardButton nResponse = Utils::showQuestionMessageBoxDirect("警告", "未保存的数据将会丢失,确定要恢复吗？", QMessageBox::Yes | QMessageBox::No, this);
 
     if (nResponse == QMessageBox::Ok) {
         m_collDataVector = m_collDataVectorCopy;
@@ -792,5 +793,138 @@ void JudgeView::on_k_ClearAllBtn_clicked()
         }
     }
     updateView(true);
+}
+
+void JudgeView::mousePressEvent(QMouseEvent *event)
+{
+    if (event->button() == Qt::LeftButton) {
+        QRect rect = ui->kImageWidget->rect();
+        // 将窗口坐标转换为JudgeView的局部坐标
+        QPoint globalPos = event->pos();
+        QPoint localPos = ui->kImageWidget->mapFrom(this, globalPos);
+
+        if (rect.contains(localPos)) {
+            m_startPoint = localPos;
+            m_isDrawing = true;
+            m_currentPoint = localPos;
+        }
+    }
+}
+
+void JudgeView::mouseReleaseEvent(QMouseEvent *event)
+{
+    if (event->button() == Qt::LeftButton) {
+        QRect rect = ui->kImageWidget->rect();
+        // 将窗口坐标转换为JudgeView的局部坐标
+        QPoint globalPos = event->pos();
+        QPoint localPos = ui->kImageWidget->mapFrom(this, globalPos);
+
+        if (rect.contains(localPos)) {
+            m_isDrawing = false;
+            m_endPoint = localPos;
+            ui->kImageWidget->resetDrawingRect();
+            // 计算图像显示区域
+            int new_width = qMin<int>(m_imageInfo.width, rect.width());
+            int new_height = qMin<int>(m_imageInfo.height, rect.height());
+            new_width *= m_zoom;
+            new_height *= m_zoom;
+
+            // 计算居中位置
+            int centerX = rect.width() / 2;
+            int centerY = rect.height() / 2;
+            int startX = centerX - (new_width / 2);
+            int startY = centerY - (new_height / 2);
+
+            // 计算选择框范围
+            int xmin = qMin(m_startPoint.x(), m_endPoint.x());
+            int xmax = qMax(m_startPoint.x(), m_endPoint.x());
+            int ymin = qMin(m_startPoint.y(), m_endPoint.y());
+            int ymax = qMax(m_startPoint.y(), m_endPoint.y());
+
+            if ((xmax - xmin) <= 0 || (ymax - ymin) <= 0) return;
+
+            // 计算相对于图像的坐标
+            int p1x = xmin - startX;
+            int p1y = ymin - startY;
+
+            qDebug() << QString("坐标: %1,%2 大小: %3,%4").arg(p1x).arg(p1y).arg(xmax - xmin).arg(ymax - ymin);
+
+            GameDisplay game = m_mainWindow->getCurrentGameDisplay();
+            int current = m_mainWindow->getCurrentSel();
+
+            // 根据不同游戏类型创建不同的碰撞数据
+            if (game.gameType == KOV1 || (m_mainWindow->isObjLooking && game.gameType == KOV2 && !m_mainWindow->isImagesLookObj)) {
+                p1y = qMax(0, p1y);
+                Kov1CollDataElem dataElem;
+                dataElem.yAxis = (p1y / m_zoom) & 0xFF;
+                dataElem.yHeight = ((ymax - ymin) / m_zoom) & 0xFF;
+                dataElem.zHeight1 = 0x06;
+                dataElem.collAttr1 = m_attackState;
+                dataElem.xAxis = (p1x / m_zoom) & 0xFFFF;
+                dataElem.collAttr2 = m_attackState;
+                dataElem.zHeight2 = 0x06;
+                dataElem.Width = (((xmax - xmin) / m_zoom) * 4) & 0xFFFF;
+                InsertDataAtIndex(current, dataElem);
+            }
+            else if (game.gameType == PGM2_TYPE2) {
+                Kov2nlCollDataElem dataElem;
+                dataElem.yAxis = (p1y / m_zoom) & 0xFF;
+                dataElem.yHeight = ((ymax - ymin) / m_zoom) & 0xFF;
+                dataElem.zHeight1 = 0x06;
+                dataElem.collAttr1 = m_attackState;
+                dataElem.xAxis = (p1x / m_zoom) & 0xFFFF;
+                dataElem.collAttr2 = m_attackState;
+                dataElem.zHeight2 = 0x06;
+                dataElem.Width = ((xmax - xmin) / m_zoom) & 0xFFFF;
+                InsertDataAtIndex(current, dataElem);
+            }
+            else if (game.gameType == KOV2) {
+                Kov2CollDataElem dataElem;
+                dataElem.yAxis = (p1y / m_zoom) & 0xFFFF;
+                dataElem.yHeight = ((ymax - ymin) / m_zoom) & 0xFFFF;
+                dataElem.zHeight1 = 0x06;
+                dataElem.collAttr1 = m_attackState;
+                dataElem.xAxis = (p1x / m_zoom) & 0xFFFF;
+                dataElem.collAttr2 = m_attackState;
+                dataElem.zHeight2 = 0x06;
+                dataElem.Width = ((xmax - xmin) / m_zoom) & 0xFFFF;
+                dataElem.Reserved = 0;
+                InsertDataAtIndex(current, dataElem);
+            }
+            else if (game.gameType == PGM2 || game.gameType == PGM2_TYPE1) {
+                Kov3CollDataElem dataElem;
+                dataElem.yAxis = (p1y / m_zoom) & 0xFFFF;
+                dataElem.yHeight = ((ymax - ymin) / m_zoom) & 0xFFFF;
+                dataElem.zHeight1 = 0x06;
+                dataElem.collAttr1 = m_attackState;
+                dataElem.xAxis = (p1x / m_zoom) & 0xFFFF;
+                dataElem.collAttr2 = m_attackState;
+                dataElem.zHeight2 = 0x06;
+                dataElem.Width = ((xmax - xmin) / m_zoom) & 0xFFFF;
+                InsertDataAtIndex(current, dataElem);
+            }
+
+            updateView(true);
+        }
+    }
+}
+
+void JudgeView::mouseMoveEvent(QMouseEvent *event)
+{
+    QPoint localPos = ui->kImageWidget->mapFrom(this, event->pos());
+    QString title = QString("判定计算器 X: %1 - Y: %2").arg(localPos.x()).arg(localPos.y());
+    setWindowTitle(title);
+
+    if (m_isDrawing) {
+        m_currentPoint = localPos;
+
+        int xmin = qMin(m_startPoint.x(), m_currentPoint.x());
+        int xmax = qMax(m_startPoint.x(), m_currentPoint.x());
+        int ymin = qMin(m_startPoint.y(), m_currentPoint.y());
+        int ymax = qMax(m_startPoint.y(), m_currentPoint.y());
+
+        QRect drawRect(QPoint(xmin, ymin), QPoint(xmax, ymax));
+        ui->kImageWidget->setDrawingRect(drawRect);
+    }
 }
 

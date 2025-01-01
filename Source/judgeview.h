@@ -38,6 +38,9 @@ private slots:
 private:
     void closeEvent(QCloseEvent* event) override;
     void keyPressEvent(QKeyEvent *event) override;
+    void mousePressEvent(QMouseEvent *event) override;
+    void mouseReleaseEvent(QMouseEvent *event) override;
+    void mouseMoveEvent(QMouseEvent *event) override;
 
 private:
     Ui::JudgeView *ui;
@@ -54,6 +57,11 @@ private:
 
     QPoint m_startPoint;
     QPoint m_endPoint;
+    int m_zoom{1};
+
+    bool m_isDrawing{false};
+    QPoint m_currentPoint;
+
     bool m_attackState;
     QColor m_attackLineColor;
     QColor m_unattackLineColor;
@@ -77,6 +85,7 @@ private:
     void InsertDataAtIndex(size_t index, const Kov_CollDataElem& newData);
     void RemoveDataFromEnd(size_t index);
     void RecalculateCollIndexVector();
+    void setMouseTrackingForAllChildren(QWidget* widget);
 };
 
 #endif // JUDGEVIEW_H

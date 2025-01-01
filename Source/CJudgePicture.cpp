@@ -10,12 +10,13 @@ CJudgePicture::CJudgePicture(QWidget *parent)
     setAutoFillBackground(true);
 }
 
-void CJudgePicture::updateView(BMPImageInfo& imageInfo, QVector<QRgb>& colorTable, std::vector<Kov_CollDataElem>& collDataElem, INT32 current)
+void CJudgePicture::updateView(BMPImageInfo& imageInfo, QVector<QRgb>& colorTable, std::vector<Kov_CollDataElem>& collDataElem, INT32 current, bool isAttack)
 {
     m_imageInfo = imageInfo;
     m_colorTable = colorTable;
     m_collDataElem = collDataElem;
     m_current = current;
+    m_isAttack = isAttack;
     update();
 }
 
@@ -33,6 +34,18 @@ void CJudgePicture::paintEvent(QPaintEvent* /*event*/)
 
     QPoint imagePos = drawImage(painter);
     drawCurrentRect(painter, imagePos);
+
+    if (!m_drawingRect.isNull()) {
+        painter.save();
+        painter.setRenderHint(QPainter::Antialiasing, false);
+        QPen pen(m_isAttack ? m_attackColor : m_unattackColor);
+        pen.setStyle(Qt::DashLine);
+        pen.setWidth(0);
+        pen.setCosmetic(true);
+        painter.setPen(pen);
+        painter.drawRect(m_drawingRect);
+        painter.restore();
+    }
 }
 
 QPoint CJudgePicture::drawImage(QPainter& painter)

@@ -13,10 +13,19 @@ public:
     explicit CJudgePicture(QWidget *parent = nullptr);
     ~CJudgePicture() override = default;
 
-    void updateView(BMPImageInfo& imageInfo, QVector<QRgb>& colorTable, std::vector<Kov_CollDataElem>& collDataElem, INT32 current);
+    void updateView(BMPImageInfo& imageInfo, QVector<QRgb>& colorTable, std::vector<Kov_CollDataElem>& collDataElem, INT32 current, bool isAttack);
     void setZoom(int zoom) { m_zoom = zoom; update(); }
     void setAttackColor(const QColor& color) { m_attackColor = color; update(); }
     void setUnattackColor(const QColor& color) { m_unattackColor = color; update(); }
+
+    void setDrawingRect(const QRect& rect) {
+        m_drawingRect = rect;
+        update();
+    }
+    void resetDrawingRect() {
+        m_drawingRect = QRect();
+        update();
+    }
 
 protected:
     void paintEvent(QPaintEvent* event) override;
@@ -30,8 +39,10 @@ private:
     QVector<QRgb> m_colorTable;
     std::vector<Kov_CollDataElem> m_collDataElem;
     INT32 m_current;
+    bool m_isAttack{ false };
     int m_zoom{1};
     QColor m_attackColor{Qt::black};
     QColor m_unattackColor{Qt::green};
+    QRect m_drawingRect;
 };
 #endif
