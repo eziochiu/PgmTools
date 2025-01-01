@@ -22,7 +22,7 @@ void CJudgePicture::updateView(BMPImageInfo& imageInfo, QVector<QRgb>& colorTabl
 void CJudgePicture::paintEvent(QPaintEvent* /*event*/)
 {
     QPainter painter(this);
-    painter.setRenderHint(QPainter::Antialiasing);
+    painter.setRenderHint(QPainter::Antialiasing, false);
 
     QRect frameRect = rect().adjusted(0, 0, -1, -1);
     painter.setPen(palette().dark().color());
@@ -116,9 +116,16 @@ void CJudgePicture::drawRect(QPainter& painter, short nX, short nY, uint nWidth,
 {
     painter.save();
 
-    QPen pen(isAttack ? m_attackColor : m_unattackColor, 1);
+    painter.setRenderHint(QPainter::Antialiasing, false);
+
+    QPen pen(isAttack ? m_attackColor : m_unattackColor);
+    pen.setWidth(0);
+    pen.setCosmetic(true);
+
     painter.setPen(pen);
 
-    painter.drawRect(nX, nY, nWidth, nHeight);
+    QRect rect(nX, nY, nWidth, nHeight);
+    painter.drawRect(rect);
+
     painter.restore();
 }

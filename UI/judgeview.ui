@@ -218,6 +218,9 @@
                      </item>
                      <item>
                       <widget class="CHexEdit" name="k_ImageIdEdit">
+                       <property name="styleSheet">
+                        <string notr="true">text-transform: uppercase;</string>
+                       </property>
                        <property name="inputMethodHints">
                         <set>Qt::ImhUppercaseOnly</set>
                        </property>
@@ -271,6 +274,9 @@
                      </item>
                      <item>
                       <widget class="QLineEdit" name="k_IndexDataEdit">
+                       <property name="styleSheet">
+                        <string notr="true">text-transform: uppercase;</string>
+                       </property>
                        <property name="inputMethodHints">
                         <set>Qt::ImhUppercaseOnly</set>
                        </property>
@@ -342,6 +348,9 @@
                      </item>
                      <item>
                       <widget class="QLineEdit" name="k_IndexAddrEdit">
+                       <property name="styleSheet">
+                        <string notr="true">text-transform: uppercase;</string>
+                       </property>
                        <property name="inputMethodHints">
                         <set>Qt::ImhUppercaseOnly</set>
                        </property>
@@ -395,6 +404,9 @@
                      </item>
                      <item>
                       <widget class="QLineEdit" name="k_DataAddrEdit">
+                       <property name="styleSheet">
+                        <string notr="true">text-transform: uppercase;</string>
+                       </property>
                        <property name="inputMethodHints">
                         <set>Qt::ImhUppercaseOnly</set>
                        </property>

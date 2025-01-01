@@ -209,6 +209,9 @@
                      <height>16777215</height>
                     </size>
                    </property>
+                   <property name="styleSheet">
+                    <string notr="true">text-transform: uppercase;</string>
+                   </property>
                    <property name="inputMethodHints">
                     <set>Qt::ImhUppercaseOnly</set>
                    </property>
@@ -249,6 +252,9 @@
                      <width>80</width>
                      <height>16777215</height>
                     </size>
+                   </property>
+                   <property name="styleSheet">
+                    <string notr="true">text-transform: uppercase;</string>
                    </property>
                    <property name="inputMethodHints">
                     <set>Qt::ImhUppercaseOnly</set>
@@ -309,6 +315,9 @@
                      <height>16777215</height>
                     </size>
                    </property>
+                   <property name="styleSheet">
+                    <string notr="true">text-transform: uppercase;</string>
+                   </property>
                    <property name="inputMethodHints">
                     <set>Qt::ImhUppercaseOnly</set>
                    </property>
@@ -343,6 +352,9 @@
                      <width>80</width>
                      <height>16777215</height>
                     </size>
+                   </property>
+                   <property name="styleSheet">
+                    <string notr="true">text-transform: uppercase;</string>
                    </property>
                    <property name="inputMethodHints">
                     <set>Qt::ImhUppercaseOnly</set>
