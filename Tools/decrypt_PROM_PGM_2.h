@@ -660,11 +660,11 @@ UINT32 reverse_bits(UINT32 value)
 void pgm2_dump_decrypted_mask_rom(UINT32*src,int lensprites_mask,UINT32 realspritekey)
 {
     //brom
-
+    realspritekey=SWAP32_new(realspritekey);
     for(int i = 0; i < lensprites_mask/4; i++)
     {
         UINT32 temp = src[i] ^ realspritekey;
-        src[i] = SWAP32_new(reverse_bits(temp ^ 0xFFFFFFFF));
+        src[i] = SWAP32_new(reverse_bits(temp));
     }
 
 
@@ -672,14 +672,14 @@ void pgm2_dump_decrypted_mask_rom(UINT32*src,int lensprites_mask,UINT32 realspri
 void pgm2_dump_encrypted_mask_rom(UINT32*src,int lensprites_mask,UINT32 realspritekey)
 {
     //brom
-
+    realspritekey=SWAP32_new(realspritekey);
     for(int i = 0; i < lensprites_mask/4; i++)
     {
 // 		UINT32 temp = src[i] ^ realspritekey;
 // 		src[i] = SWAP32_new(reverse_bits(temp ^ 0xFFFFFFFF));
         src[i]=SWAP32_new(src[i]);
         src[i]=reverse_bits(src[i]);
-        src[i]=src[i]^0xffffffff;
+        //src[i]=src[i]^0xffffffff;
         src[i]=src[i]^realspritekey;
 
     }
