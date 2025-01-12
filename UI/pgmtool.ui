@@ -1842,7 +1842,7 @@
      <x>0</x>
      <y>0</y>
      <width>900</width>
-     <height>24</height>
+     <height>19</height>
     </rect>
    </property>
    <widget class="QMenu" name="menu">
@@ -1851,7 +1851,6 @@
     </property>
     <addaction name="action"/>
     <addaction name="separator"/>
-    <addaction name="action_3"/>
    </widget>
    <addaction name="menu"/>
   </widget>
@@ -1865,14 +1864,6 @@
    </property>
    <property name="iconVisibleInMenu">
     <bool>true</bool>
-   </property>
-  </action>
-  <action name="action_3">
-   <property name="icon">
-    <iconset theme="QIcon::ThemeIcon::FormatJustifyLeft"/>
-   </property>
-   <property name="text">
-    <string>加声音工具</string>
    </property>
   </action>
  </widget>

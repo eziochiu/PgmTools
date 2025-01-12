@@ -1,7 +1,8 @@
-#ifndef ENCRYPTED_DECRYPTED_ROM_H
+﻿#ifndef ENCRYPTED_DECRYPTED_ROM_H
 #define ENCRYPTED_DECRYPTED_ROM_H
 
 #include <QDialog>
+#include <QFile>
 
 namespace Ui {
 class encrypted_decrypted_ROM;
@@ -26,8 +27,18 @@ private slots:
 
     void processRomFile();
 
+    void on_k_ImportBtn_clicked();
+
+    void on_kOpenMromPathBtn_clicked();
+
+    void on_kOpenSndPathBtn_clicked();
+
 private:
     Ui::encrypted_decrypted_ROM *ui;
+    void dumpPromHex(const QString& promHex);
+    void findAllFiles(const QString& path, QStringList& filenames);
+    QString getPromHex(uint baseAddr, uint length, const QString& fileName);
+    qint64 writeFileToMrom(QFile& mromFile, const QString& filePath, int blankAddress);
 };
 
 #endif // ENCRYPTED_DECRYPTED_ROM_H

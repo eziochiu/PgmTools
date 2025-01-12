@@ -1,21 +1,17 @@
-#include "encrypted_decrypted_rom.h"
+﻿#include "encrypted_decrypted_rom.h"
 #include "ui_encrypted_decrypted_rom.h"
 
 #include "Tools/decrypt_PROM_PGM_1.h"
 #include "Tools/decrypt_PROM_PGM_2.h"
 
 #include <stdio.h>
-
-
-
-
-
 #include <QApplication>
 #include <QFileDialog>
 #include <QDebug>
 #include <QComboBox>
 #include <QVBoxLayout>
 #include <QWidget>
+#include <QDir>
 
 
 encrypted_decrypted_ROM::encrypted_decrypted_ROM(QWidget *parent)
@@ -372,5 +368,177 @@ void encrypted_decrypted_ROM::on_comboBox_currentIndexChanged(int index)
 
 }
 
+void encrypted_decrypted_ROM::findAllFiles(const QString& path, QStringList& filenames) {
+    QDir dir(path);
+    QFileInfoList list = dir.entryInfoList(QDir::Files | QDir::Dirs | QDir::NoDotAndDotDot);
 
+    for(const QFileInfo& fileInfo : list) {
+        if(fileInfo.isDir()) {
+            findAllFiles(fileInfo.absoluteFilePath(), filenames);
+        } else {
+            filenames.append(fileInfo.absoluteFilePath());
+        }
+    }
+}
+
+void encrypted_decrypted_ROM::dumpPromHex(const QString& promHex) {
+    QString fileName = QFileDialog::getSaveFileName(this, tr("保存文件"), "promHex", tr("ROM Files (*.rom *.hex)"));
+
+    if(fileName.isEmpty()) {
+        return;
+    }
+
+    QFile file(fileName);
+    if(!file.open(QIODevice::WriteOnly)) {
+        Utils::showMessageBox(tr("错误"), tr("无法保存PromHex数据!"),QMessageBox::Warning);
+        return;
+    }
+
+    QByteArray buffer;
+    for(int i = 0; i < promHex.length() / 2; i++) {
+        QString hexPair = "0x" + promHex.mid(2 * i, 2);
+        unsigned char byte = StringToUintx(hexPair);
+        buffer.append(byte);
+    }
+
+    file.write(buffer);
+    file.close();
+
+    Utils::showMessageBox(tr("成功"), tr("保存成功!"),QMessageBox::Information);
+}
+
+void encrypted_decrypted_ROM::on_k_ImportBtn_clicked()
+{
+    if(ui->k_sndPathEdit->text().isEmpty()) {
+        Utils::showMessageBox(tr("错误"), tr("SND路径不存在！"),QMessageBox::Warning);
+        return;
+    }
+
+    QString blankAddress = ui->k_blankmEdit->text();
+    UCHARADDRESS(blankAddress);
+
+    QStringList filenames;
+    findAllFiles(ui->k_sndPathEdit->text(), filenames);
+
+    if(filenames.isEmpty()) {
+        Utils::showMessageBox(tr("错误"), tr("路径内没有任何snd文件！"),QMessageBox::Warning);
+        return;
+    }
+
+    QString promHex;
+    QFile mromFile(ui->k_mromPathEdit->text());
+    if(!mromFile.open(QIODevice::ReadWrite)) {
+        Utils::showMessageBox(tr("错误"), tr("无法打开MROM文件！"),QMessageBox::Warning);
+        return;
+    }
+
+    int baseAddr = StringToUintx(blankAddress);
+    if(baseAddr <= 0) {
+        baseAddr = 0;
+    }
+
+    uint currentSection = baseAddr >> 20;
+
+    for(const QString& filename : filenames) {
+        if(filename.toLower().endsWith(".snd")) {
+            QFile file(filename);
+            if(!file.open(QIODevice::ReadOnly)) continue;
+
+            qint64 fileSize = file.size();
+            file.close();
+
+            uint sectionEnd = ((currentSection + 1) << 20) - 1;
+            uint remainSpace = sectionEnd - baseAddr + 1;
+
+            if(fileSize > remainSpace) {
+                currentSection++;
+
+                if(currentSection > 0xF) {
+                    Utils::showMessageBox(tr("警告"), tr("文件 %1 及后续文件无法写入，已超出ROM最大地址范围！").arg(filename),QMessageBox::Warning);
+                    break;
+                }
+
+                baseAddr = currentSection << 20;
+
+                Utils::showMessageBox(tr("提示信息"), tr("文件 %1 (大小：0x%2) 将写入新区域，起始地址: 0x%3").arg(filename).arg(QString::number(fileSize, 16).toUpper()).arg(QString::number(baseAddr, 16).toUpper()),QMessageBox::Information);
+            }
+
+            qint64 tempLength = writeFileToMrom(mromFile, filename, baseAddr);
+            promHex += getPromHex(baseAddr, tempLength, filename);
+
+            baseAddr += tempLength;
+
+            if((baseAddr >> 20) != (int)currentSection) {
+                currentSection = baseAddr >> 20;
+                baseAddr = currentSection << 20;
+            }
+        }
+    }
+
+    mromFile.close();
+    dumpPromHex(promHex);
+    Utils::showMessageBox(tr("成功"), tr("导入完成！"),QMessageBox::Information);
+}
+
+//music-11250.snd->速度值为 11250（十进制）
+//0044->0,0045->1,0046->2,0047->3,0048->4,0049->5,004A->6,004B->7,004C->8,004D->9,004E->10,004F->11,0050->12,0051->13,0052->14,0053->15
+QString encrypted_decrypted_ROM::getPromHex(uint baseAddr, uint length, const QString& fileName) {
+    QString startIndex = QString::number(baseAddr, 16);
+    int index = StringToUintx(startIndex.left(1));
+
+    QString header;
+    if(index >= 0 && index <= 15) {
+        header = QString("004%1").arg(QChar('4' + index));
+    } else {
+        header = "0044";
+    }
+
+    int firstLocation = fileName.indexOf("-");
+    if(firstLocation == -1) {
+        header += "2B11";
+    } else {
+        int lastLocation = fileName.toLower().indexOf(".snd");
+        QString speedString = fileName.mid(firstLocation + 1, lastLocation - firstLocation - 1);
+        header += QString("%1").arg(speedString.toInt(), 4, 16, QChar('0')).toUpper();
+    }
+
+    header += convertSwap32Hex((baseAddr - (index << 20)) << 12);
+    header += convertSwap32Hex((((baseAddr + length - 1) - (index << 20)) << 12));
+
+    return header;
+}
+
+qint64 encrypted_decrypted_ROM::writeFileToMrom(QFile& mromFile, const QString& filePath, int blankAddress) {
+    mromFile.seek(blankAddress);
+
+    QFile inputFile(filePath);
+    if(!inputFile.open(QIODevice::ReadOnly)) {
+        return 0;
+    }
+
+    QByteArray data = inputFile.readAll();
+    inputFile.close();
+
+    mromFile.write(data);
+    return data.size();
+}
+
+void encrypted_decrypted_ROM::on_kOpenMromPathBtn_clicked()
+{
+    QString filePath = QFileDialog::getOpenFileName(this, tr("打开文件"), QString(), tr("所有文件 (*.*)"));
+
+    if(!filePath.isEmpty()) {
+        ui->k_mromPathEdit->setText(filePath);
+    }
+}
+
+
+void encrypted_decrypted_ROM::on_kOpenSndPathBtn_clicked()
+{
+    QString dirPath = QFileDialog::getExistingDirectory(this, tr("选择文件夹"), ui->k_sndPathEdit->text(), QFileDialog::ShowDirsOnly);
+
+    if(!dirPath.isEmpty()) {
+        ui->k_sndPathEdit->setText(dirPath);
+    }
+}
 
