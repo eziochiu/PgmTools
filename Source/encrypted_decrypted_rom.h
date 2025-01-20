@@ -33,6 +33,9 @@ private slots:
 
     void on_kOpenSndPathBtn_clicked();
 
+
+    void on_test_JoinPic_clicked();
+
 private:
     Ui::encrypted_decrypted_ROM *ui;
     void dumpPromHex(const QString& promHex);

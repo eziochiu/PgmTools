@@ -329,482 +329,531 @@ public:
         };
     }
 
-    struct JoinRom_Structure joinImageToRoms(GameDisplay game, INT32 type, QString& suffix, QString& promAddress, QString& bromAddress, QString& aromAddress, QString& baseAddress, INT32 imageCount, QString& imagePath, INT progress, QProgressBar* k_processbar = nullptr) {
-        int pLengh = 0, bLengh = 0, aLengh = 0;
-        FILE* fpp = fopen(game.promPath.toLocal8Bit().constData(), "rb");
-        if (0 == fpp)
+    struct JoinRom_Structure joinImageToRoms(GameDisplay game, INT32 type, QString& suffix, QString& promAddress, QString& bromAddress, QString& aromAddress, QString& baseAddress, INT32 imageCount, QString& imagePath, INT progress, QProgressBar* k_processbar = nullptr)
         {
-            qWarning("无法打开PROM文件!");
-            return {};
-        }
-        fseek(fpp, 0, 2);
-        pLengh = ftell(fpp);
+            QString sPicInfo;
+            UINT nAddB = 0, nAddA = 0;
 
-        QByteArray promArray(pLengh, 0);
-        if (promArray.size() == 0)
-        {
-            qWarning("无法打开PROM文件!");
-            return {};
-        }
 
-        rewind(fpp);
-        fread(promArray.data(), 1, pLengh, fpp);
-        fclose(fpp);
-
-        FILE* fpb = fopen(game.bromPath.toLocal8Bit().constData(), "rb");
-        if (0 == fpb)
-        {
-            qWarning("无法打开BROM文件!");
-            return {};
-        }
-        fseek(fpb, 0, 2);
-        bLengh = ftell(fpb);
-        QByteArray bromArray(bLengh, 0);
-        if (bromArray.size() == NULL)
-        {
-            qWarning("无法打开BROM文件!");
-            return {};
-        }
-
-        rewind(fpb);
-        fread(bromArray.data(), 1, bLengh, fpb);
-        fclose(fpb);
-
-        FILE* fpa = fopen(game.aromPath.toLocal8Bit().constData(), "rb");
-        if (0 == fpa)
-        {
-            qWarning("无法打开AROM文件!");
-            return {};
-        }
-        fseek(fpa, 0, 2);
-        aLengh = ftell(fpa);
-        QByteArray aromArray(bLengh, 0);
-        if (aromArray.size() == NULL)
-        {
-            qWarning("无法打开AROM文件!");
-            return {};
-        }
-        rewind(fpa);
-        fread(aromArray.data(), 1, aLengh, fpa);
-        fclose(fpa);
-
-        UINT uiAdrWantedB0 = 0;
-        UINT uiAdrWantedB8 = 0;
-        QString mm2 = "";
-        if (type == 2)//额外的索引加图
-        {
-            FILE* fp_b = fopen(game.bromPath.toLocal8Bit().constData(), "rb");
-            rewind(fp_b);
-            fseek(fp_b, 0, 0);
-            UINT8* pucB = new UINT8[0x500000];
-            fread(pucB, 1, 0x500000, fp_b);
-            fclose(fp_b);
-
-            bool bFlag = 1;
-            for (int iii = 0; iii < 0x500000; iii += 8)
+            int pLengh = 0, bLengh = 0, aLengh = 0;
+            FILE* fpp = fopen(game.promPath.toLocal8Bit().constData(), "rb");
+            if (0 == fpp)
             {
-                UINT uiNum = imageCount * 8;
-                bFlag = 1;
-                for (int jjj = 0; jjj < uiNum; jjj++)
+                qWarning("无法打开PROM文件!");
+                return {};
+            }
+            fseek(fpp, 0, 2);
+            pLengh = ftell(fpp);
+
+            QByteArray promArray(pLengh, 0);
+            if (promArray.size() == 0)
+            {
+                qWarning("无法打开PROM文件!");
+                return {};
+            }
+
+            rewind(fpp);
+            fread(promArray.data(), 1, pLengh, fpp);
+            fclose(fpp);
+
+            FILE* fpb = fopen(game.bromPath.toLocal8Bit().constData(), "rb");
+            if (0 == fpb)
+            {
+                qWarning("无法打开BROM文件!");
+                return {};
+            }
+            fseek(fpb, 0, 2);
+            bLengh = ftell(fpb);
+            QByteArray bromArray(bLengh, 0);
+            if (bromArray.size() == NULL)
+            {
+                qWarning("无法打开BROM文件!");
+                return {};
+            }
+
+            rewind(fpb);
+            fread(bromArray.data(), 1, bLengh, fpb);
+            fclose(fpb);
+
+            FILE* fpa = fopen(game.aromPath.toLocal8Bit().constData(), "rb");
+            if (0 == fpa)
+            {
+                qWarning("无法打开AROM文件!");
+                return {};
+            }
+            fseek(fpa, 0, 2);
+            aLengh = ftell(fpa);
+            QByteArray aromArray(aLengh, 0);
+            if (aromArray.size() == NULL)
+            {
+                qWarning("无法打开AROM文件!");
+                return {};
+            }
+            rewind(fpa);
+            fread(aromArray.data(), 1, aLengh, fpa);
+            fclose(fpa);
+
+            UINT uiAdrWantedB0 = 0;
+            UINT uiAdrWantedB8 = 0;
+            QString mm2 = "";
+            if (type == 3)//额外的索引加图
+            {
+                FILE* fp_b = fopen(game.extrabromPath.toLocal8Bit().constData(), "rb");
+                rewind(fp_b);
+                fseek(fp_b, 0, 0);
+                UINT8* pucB = new UINT8[0x500000];
+                fread(pucB, 1, 0x500000, fp_b);
+                fclose(fp_b);
+
+                bool bFlag = 1;
+                for (int iii = 0; iii < 0x500000; iii += 8)
                 {
-                    if (((iii + jjj) < 0x500000))
+                    UINT uiNum = imageCount * 8;
+                    bFlag = 1;
+                    for (int jjj = 0; jjj < uiNum; jjj++)
                     {
-                        if ((0 != pucB[iii + jjj]))
+                        if (((iii + jjj) < 0x500000))
                         {
-                            bFlag = 0;
-                            break;
+                            if ((0 != pucB[iii + jjj]))
+                            {
+                                bFlag = 0;
+                                break;
+                            }
                         }
                     }
+                    if (1 == bFlag) {
+                        uiAdrWantedB0 = iii;
+                        uiAdrWantedB8 = uiAdrWantedB0 / 8;
+                        break;
+                    }
                 }
-                if (1 == bFlag) {
-                    uiAdrWantedB0 = iii;
-                    uiAdrWantedB8 = uiAdrWantedB0 / 8;
-                    break;
-                }
             }
-        }
-        UCHAR ucPalette[768];
-        UINT16 usPalette[32];
-        UINT nAddB = 0, nAddA = 0;
+            UCHAR ucPalette[768];
+            UINT16 usPalette[32];
 
-        FILE* fp = fopen(imagePath.toLocal8Bit().constData(), "rb");
-        if (NULL == fp)
-        {
-            return {};
-        }
-        fseek(fp, 0, 2);
-        int nLen = ftell(fp);
-        QByteArray hg(nLen, 0);
-        UCHAR* puc = (UCHAR*)hg.data();
-        if (0 == puc)
-        {
-            Utils::showMessageBox("错误", "无法申请读取图片文件的内存0");
-            return {};
-        }
-        rewind(fp);
-        fread(puc, 1, nLen, fp);
-        fclose(fp);
-
-        UINT nnLen = 0x400; UCHAR uc[0x100][3];
-
-        int mk = 0;
-        for (mk = 0; mk < 0x100; mk++)
-        {
-            int yy = 0;
-            for (yy = 0; yy < 3; yy++)
-            {
-                uc[mk][yy] = puc[4 * mk + (2 - yy) + 0x36];
-            }
-        }
-
-        for (int i = 0; i < 0x100; i++)
-        {
-            int j = 0; for (j = 0; j < 3; j++)
-            {
-                ucPalette[3 * i + j] = uc[i][j];
-            }
-        }
-
-        for (UINT i = 0; i < 32; i++)
-        {
-            UINT16 u, u1, u2, u3;
-            UINT8 uc1, uc2, uc3;
-
-            uc1 = ucPalette[3 * i + 0];
-            uc2 = ucPalette[3 * i + 1];
-            uc3 = ucPalette[3 * i + 2];
-            u1 = (UINT16)uc1 >> 3; u1 &= 0x1f;
-            u2 = (UINT16)uc2 >> 3; u2 &= 0x1f;
-            u3 = (UINT16)uc3 >> 3; u3 &= 0x1f;
-            u = (u1 << 10) + (u2 << 5) + u3;
-            if (0 != u)
-            {
-                u |= 0x8000;
-            }
-            usPalette[i] = u;
-        }
-        UINT count = 0;
-        for (count = 0; count < imageCount; count++)
-        {
-            QString subPath = imagePath.left(imagePath.lastIndexOf('/'));
-            if (!suffix.isEmpty()) {
-                subPath = QString("%1/%2%3%4.bmp").arg(subPath).arg(count, 3, 10, QChar('0')).arg(suffix);
-            } else {
-                subPath = QString("%1/%2.bmp").arg(subPath).arg(count, 3, 10, QChar('0')); // 计数，宽度为3，填充字符为'0'
-            }
-            FILE* fp = fopen(subPath.toLocal8Bit().constData(), "rb");
+            FILE* fp = fopen(imagePath.toLocal8Bit().constData(), "rb");
             if (NULL == fp)
             {
-                QString b;
-                b = QString("文件%1不存在!\r\n是否继续?").arg(subPath);
-                QMessageBox::StandardButton nResponse = Utils::showQuestionMessageBox("警告", b);
-
-                if (nResponse == QMessageBox::Ok) {
-                    continue;
-                } else {
-                    // 用户点击了“取消”按钮或关闭了消息框
-                    return {};
-                }
+                return {};
             }
             fseek(fp, 0, 2);
             int nLen = ftell(fp);
-
-            QByteArray hg6(nLen, 0);
-            UCHAR* puc = (UCHAR*)hg6.data();
+            QByteArray hg(nLen, 0);
+            UCHAR* puc = (UCHAR*)hg.data();
             if (0 == puc)
             {
-                Utils::showMessageBox("错误", "无法申请读取当前BMP图片的内存 ");
-                continue;
+                Utils::showMessageBox("错误", "无法申请读取图片文件的内存0");
+                return {};
             }
             rewind(fp);
             fread(puc, 1, nLen, fp);
             fclose(fp);
 
-            UINT imageWidth = *(UINT*)(puc + 0x12);
-            UINT imageHeight = *(UINT*)(puc + 0x16);
+            UINT nnLen = 0x400; UCHAR uc[0x100][3];
 
-            imageWidth = *((UINT*)(&puc[0x12]));
-            imageWidth = imageWidth / 8;
-            imageHeight = *((UINT*)(&puc[0x16]));
-            QByteArray tempHandle((imageWidth << 3) * imageHeight, 0);
-            UCHAR* pucPicData = (UCHAR*)tempHandle.data();
-            memcpy(pucPicData, puc + (UINT)(*((UINT*)(&puc[10]))), (imageWidth << 3) * imageHeight);
-            if (0 == pucPicData)
+            int mk = 0;
+            for (mk = 0; mk < 0x100; mk++)
             {
-                Utils::showMessageBox("错误", "无法申请读取当前BMP图片的内存 ");
-                continue;
-            }
-
-            QString pInfo;
-            pInfo = QString("%1x%2.bmp").arg(imageHeight & 0xff).arg(imageWidth & 0xff);
-            if (imageHeight >= 0x100)
-            {
-                pInfo = QString("%1.bmp").arg(StringToUintx("0x" + pInfo) + 1);
-            }
-
-            if (game.gameType == KOV1)
-            {
-                QString finnalInfo = pInfo + "00000000";
-                int length = finnalInfo.length() / 2;
-                std::vector<UINT8> tempBuffer(length);
-                for (int nk = 0; nk < length; nk++)
+                int yy = 0;
+                for (yy = 0; yy < 3; yy++)
                 {
-                    tempBuffer[nk] = (UINT8)StringToUintx("0x" + finnalInfo.mid(2 * nk, 2));
-                }
-                memcpy(promArray.data() + StringToUintx(promAddress) + 10 * count + 4, tempBuffer.data(), finnalInfo.length() / 2);
-            }
-            else
-            {
-                QString finnalInfo = pInfo + "0000";
-                int length = finnalInfo.length() / 2;
-                std::vector<UINT8> tempBuffer(length);
-                for (int nk = 0; nk < finnalInfo.length() / 2; nk++)
-                {
-                    tempBuffer[nk] = (UINT8)StringToUintx("0x" + finnalInfo.mid(2 * nk, 2));
-                }
-                memcpy(promArray.data() + StringToUintx(promAddress) + 8 * count + 4, tempBuffer.data(), finnalInfo.length() / 2);
-            }
-
-            QByteArray colorHandle((imageWidth << 3) * imageHeight, 0);
-            UCHAR* pucColor = (UCHAR*)colorHandle.data();
-            if (0 == pucColor)
-            {
-                continue;
-            }
-
-            UINT uiNum = 0, uiSubNum = 0, uCurrentH = imageHeight, uiDecode = 0;
-            UINT uiAddr = reinterpret_cast<uintptr_t>(puc);
-            memcpy(pucPicData, puc + (UINT)(*(UINT*)(puc + 10)), (imageWidth << 3) * imageHeight);
-            UINT uiMyCount1 = 0;
-            UINT mmk = 0;
-            for (UINT i = 1; i <= imageHeight; i++)
-            {
-                for (UINT j = 0; j < (imageWidth << 3); j++)
-                {
-                    pucColor[(imageHeight - i) * (imageWidth << 3) + j] = pucPicData[mmk++];
+                    uc[mk][yy] = puc[4 * mk + (2 - yy) + 0x36];
                 }
             }
-            UINT uiAW = StringToUintx(aromAddress);
-            UINT uiBW = StringToUintx(bromAddress);
-            UINT32 afile = 0, bfile = 0;
-            ConvertSpriteToMask(pucColor, (BYTE *)bromArray.data() + uiBW + nAddB + 4, (imageWidth << 3), imageHeight, bfile);
-            ConvertSpriteToBuffer(pucColor, (unsigned short*)(aromArray.data() + uiAW + nAddA), (imageWidth << 3), imageHeight, afile);
 
-            QString aAddress;
-            UINT64 value = (uiAW + nAddA) * 2; // 确保整数类型足够大以避免溢出
-            aAddress = QString("%1").arg(value, 8, 16, QChar('0')).toUpper(); // 格式化为8位十六进制，并转换为大写
-            aAddress = aAddress.right(2) + aAddress.mid(4, 2) + aAddress.mid(2, 2) + aAddress.left(2);
-            std::vector<UINT8> tempBuffer(aAddress.length() / 2);
-            for (int nk = 0; nk < aAddress.length() / 2; nk++)
+            for (int i = 0; i < 0x100; i++)
             {
-                tempBuffer[nk] = (UINT8)StringToUintx("0x" + aAddress.mid(2 * nk, 2));
+                int j = 0; for (j = 0; j < 3; j++)
+                {
+                    ucPalette[3 * i + j] = uc[i][j];
+                }
             }
-            memcpy(bromArray.data() + uiBW + nAddB, tempBuffer.data(), aAddress.length() / 2);
-
-            nAddA += afile;
-
-            QString bAddress;
-            UINT32 uitemp = 0;
-            UINT64 bvalue = 2 * (uiAW + nAddA + 2 * uitemp - 2) + 1; // 确保整数类型足够大以避免溢出
-            bAddress = QString("%1").arg(bvalue, 8, 16, QChar('0')).toUpper(); // 格式化为8位十六进制，并转换为大写
-
-            bAddress = bAddress.mid(2, 2) + bAddress.left(2) + bAddress.right(2) + bAddress.mid(4, 2);
-            std::vector<UINT8> tempBBuffer(bAddress.length() / 2);
-            for (int nk = 0; nk < bAddress.length() / 2; nk++)
+            //色盘数据解码
+            for (UINT i = 0; i < 32; i++)
             {
-                tempBBuffer[nk] = (UINT8)StringToUintx("0x" + bAddress.mid(2 * nk, 2));
+                UINT16 u, u1, u2, u3;
+                UINT8 uc1, uc2, uc3;
+
+                uc1 = ucPalette[3 * i + 0];
+                uc2 = ucPalette[3 * i + 1];
+                uc3 = ucPalette[3 * i + 2];
+                u1 = (UINT16)uc1 >> 3; u1 &= 0x1f;
+                u2 = (UINT16)uc2 >> 3; u2 &= 0x1f;
+                u3 = (UINT16)uc3 >> 3; u3 &= 0x1f;
+                u = (u1 << 10) + (u2 << 5) + u3;
+                if (0 != u)
+                {
+                    u |= 0x8000;
+                }
+                usPalette[i] = u;
             }
-            memcpy(bromArray.data() + uiBW + nAddB + 4 + imageHeight * imageWidth, tempBBuffer.data(), bAddress.length() / 2);
 
-            QString sAddr2_PicBase = "0x" + baseAddress;
-            UINT uid0 = uiBW / 2;
-            UINT uid = uiBW + nAddB; uid /= 2;
-            if (type != 1 && type != 2)
+            UINT count = 0;
+            for (count = 0; count < imageCount; count++)
             {
-                uid -= StringToUintx("0x" + baseAddress);//lOffset
-            }
-            qDebug("%d\n", uid);
-            UINT16 us1, us2;
-            us1 = ((uid / 0x10000) & 0xff); us2 = uid % 0x10000;
-            QString mm, mmtemp, mm2temp, mm2temp2, mm2temp3;
-            mm = QString("%1%2").arg(us1, 4, 16, QChar('0')).arg(us2, 4, 16, QChar('0'));
-            qDebug("%s\n", mm.toLocal8Bit().constData());
+                QString subPath2 = imagePath.left(imagePath.lastIndexOf('\\')),subPath;
+                if (!suffix.isEmpty()) {
+                    subPath = QString("%1\\%2%3%4.bmp").arg(subPath2).arg(count, 3, 10, QChar('0')).arg(suffix);
+                } else {
+                    subPath = QString("%1\\%2.bmp").arg(subPath2).arg(count, 3, 10, QChar('0')); // 计数，宽度为3，填充字符为'0'
+                }
+                qDebug()<<subPath;
+                FILE* fp = fopen(subPath.toLocal8Bit().constData(), "rb");
+                if (NULL == fp)
+                {
+                    QString b;
+                    b = QString("文件%1不存在!\r\n是否继续?").arg(subPath);
+                    QMessageBox::StandardButton nResponse = Utils::showQuestionMessageBox("警告", b);
 
-            if (type == 2)
-            {
-                QString prioString;
-                UINT prio = StringToUintx("0x" + mm.mid(2, 2));
-                if ((prio & 0x80) != 0) {
-                    prio ^= 0x80;
-                    prioString = QString("%1").arg(prio, 2, 16, QChar('0'));
+                    if (nResponse == QMessageBox::Ok) {
+                        continue;
+                    } else {
+                        // 用户点击了“取消”按钮或关闭了消息框
+                        return {};
+                    }
+                }
+                fseek(fp, 0, 2);
+                int nLen = ftell(fp);
+
+                QByteArray hg6(nLen, 0);
+                UCHAR* puc = (UCHAR*)hg6.data();
+                if (0 == puc)
+                {
+                    Utils::showMessageBox("错误", "无法申请读取当前BMP图片的内存 ");
+                    continue;
+                }
+                rewind(fp);
+                fread(puc, 1, nLen, fp);
+                fclose(fp);
+
+                UINT imageWidth = *(UINT*)(puc + 0x12);
+                UINT imageHeight = *(UINT*)(puc + 0x16);
+
+                imageWidth = *((UINT*)(&puc[0x12]));
+                imageWidth = imageWidth / 8;
+                imageHeight = *((UINT*)(&puc[0x16]));
+                QByteArray tempHandle((imageWidth << 3) * imageHeight, 0);
+                UCHAR* pucPicData = (UCHAR*)tempHandle.data();
+                memcpy(pucPicData, puc + (UINT)(*((UINT*)(&puc[10]))), (imageWidth << 3) * imageHeight);
+                if (0 == pucPicData)
+                {
+                    Utils::showMessageBox("错误", "无法申请读取当前BMP图片的内存 ");
+                    continue;
+                }
+
+
+                UINT uiAW = StringToUintx(aromAddress);
+                UINT uiBW = StringToUintx(bromAddress);
+                UINT32 uiAddrCurrentWriteB=((UINT32)(BYTE *)bromArray.data() + uiBW + nAddB);
+                qDebug()<<uiAddrCurrentWriteB;
+
+                QString pInfo,pInfoOld;
+                pInfo = QString("%1%2").arg(imageHeight & 0xff,2,16,QChar('0')).arg(imageWidth & 0xff,2,16,QChar('0'));
+                if (imageHeight >= 0x100)
+                {
+                    pInfo = QString("%1").arg(StringToUintx("0x" + pInfo) + 1,4,16,QChar('0'));
+                }
+
+                if(type==2)
+                {
+                    if(uiAddrCurrentWriteB>=0x2000000&&uiAddrCurrentWriteB<0x4000000)
+                    {
+                        //宽高
+                        pInfo=QString("%1").arg(StringToUintx("0x" + pInfo)|0x8000 ,4,16,QChar('0'));
+                    }
+                }
+                pInfoOld=pInfo;
+                if (game.gameType == KOV1)
+                {
+                    QString finnalInfo = pInfo + "00000000";
+                    int length = finnalInfo.length() / 2;
+                    std::vector<UINT8> tempBuffer(length);
+                    for (int nk = 0; nk < length; nk++)
+                    {
+                        tempBuffer[nk] = (UINT8)StringToUintx("0x" + finnalInfo.mid(2 * nk, 2));
+                    }
+                    memcpy(promArray.data() + StringToUintx(promAddress) + 10 * count + 4, tempBuffer.data(), finnalInfo.length() / 2);
                 }
                 else
                 {
-                    prioString = mm.mid(2, 2);
-                }
-                mm = prioString + "80" + mm.right(2) + mm.mid(4, 2);
-            }
-            else if (type == 3)
-            {
-                mm2temp = QString("%1").arg(uid, 8, 16, QChar('0'));
-                mm2temp3 = mm2temp.mid(2 * 3, 2) + mm2temp.mid(2 * 2, 2) + mm2temp.mid(2 * 1, 2) + mm2temp.mid(2 * 0, 2);
-                mm2temp2 = "bfdeaeed" + mm2temp3;
-                mm2 += mm2temp2;
-                if (count == 0) //只查找第一张图片的索引
-                {
-                    FILE* fp_b = fopen(game.bromPath.toLocal8Bit().constData(), "rb");
-                    rewind(fp_b);
-                    fseek(fp_b, 0x2000000, 0);
-                    UCHAR* pucB = new UCHAR[0x500000];
-                    fread(pucB, 1, 0x500000, fp_b);
-                    fclose(fp_b);
-
-                    QString firstIndex;
-                    for (int iii = 0; iii < 0x500000; iii += 8)
+                    QString finnalInfo = pInfo + "0000";
+                    int length = finnalInfo.length() / 2;
+                    std::vector<UINT8> tempBuffer(length);
+                    for (int nk = 0; nk < finnalInfo.length() / 2; nk++)
                     {
-                        firstIndex = QString("%1%2%3%4%5%6%7%8")
-                        .arg(pucB[iii + 0], 2, 16, QChar('0'))
-                        .arg(pucB[iii + 1], 2, 16, QChar('0'))
-                        .arg(pucB[iii + 2], 2, 16, QChar('0'))
-                        .arg(pucB[iii + 3], 2, 16, QChar('0'))
-                        .arg(pucB[iii + 4], 2, 16, QChar('0'))
-                        .arg(pucB[iii + 5], 2, 16, QChar('0'))
-                        .arg(pucB[iii + 6], 2, 16, QChar('0'))
-                        .arg(pucB[iii + 7], 2, 16, QChar('0'));
-                        if (firstIndex.toUpper() == mm2.toUpper())
-                        {
-                            uiAdrWantedB0 = iii;
-                            uiAdrWantedB8 = uiAdrWantedB0 / 8;
-                            break;
-                        }
+                        tempBuffer[nk] = (UINT8)StringToUintx("0x" + finnalInfo.mid(2 * nk, 2));
+                    }
+                    memcpy(promArray.data() + StringToUintx(promAddress) + 8 * count + 4, tempBuffer.data(), finnalInfo.length() / 2);
+                }
+
+                QByteArray colorHandle((imageWidth << 3) * imageHeight, 0);
+                UCHAR* pucColor = (UCHAR*)colorHandle.data();
+                if (0 == pucColor)
+                {
+                    continue;
+                }
+
+                UINT uiNum = 0, uiSubNum = 0, uCurrentH = imageHeight, uiDecode = 0;
+                UINT uiAddr = reinterpret_cast<uintptr_t>(puc);
+                memcpy(pucPicData, puc + (UINT)(*(UINT*)(puc + 10)), (imageWidth << 3) * imageHeight);
+                UINT uiMyCount1 = 0;
+                UINT mmk = 0;
+                for (UINT i = 1; i <= imageHeight; i++)
+                {
+                    for (UINT j = 0; j < (imageWidth << 3); j++)
+                    {
+                        pucColor[(imageHeight - i) * (imageWidth << 3) + j] = pucPicData[mmk++];
                     }
                 }
-                mmtemp = QString("%1").arg(uiAdrWantedB8++, 4, 16, QChar('0'));
-                mm = "007f" + mmtemp;
-                QString ssold = mm;
-                mm = QString("%1").arg((StringToUintx("0x" + ssold) - StringToUintx(baseAddress)), 8, 16, QChar('0'));
-                mm = mm.mid(2 * 1, 2) + "00" + mm.mid(2 * 3, 2) + mm.mid(2 * 2, 2);
+                UINT32 afile = 0, bfile = 0;
+                ConvertSpriteToMask(pucColor, (BYTE *)bromArray.data() + uiBW + nAddB + 4, (imageWidth << 3), imageHeight, bfile);
+                ConvertSpriteToBuffer(pucColor, (unsigned short*)(aromArray.data() + uiAW + nAddA), (imageWidth << 3), imageHeight, afile);
+
+                QString aAddress;
+                UINT32 value = (uiAW + nAddA) * 2; // 确保整数类型足够大以避免溢出
+                aAddress = QString("%1").arg(value, 8, 16, QChar('0')).toUpper(); // 格式化为8位十六进制，并转换为大写
+                aAddress = aAddress.right(2) + aAddress.mid(4, 2) + aAddress.mid(2, 2) + aAddress.left(2);
+                std::vector<UINT8> tempBuffer(aAddress.length() / 2);
+                for (int nk = 0; nk < aAddress.length() / 2; nk++)
+                {
+                    tempBuffer[nk] = (UINT8)StringToUintx("0x" + aAddress.mid(2 * nk, 2));
+                }
+                memcpy(bromArray.data() + uiBW + nAddB, tempBuffer.data(), aAddress.length() / 2);
+
+                nAddA += afile;
+
+                QString bAddress;
+                UINT32 uitemp = 0;
+                UINT32 bvalue = 2 * (uiAW + nAddA + 2 * uitemp - 2) + 1; // 确保整数类型足够大以避免溢出
+                bAddress = QString("%1").arg(bvalue, 8, 16, QChar('0')).toUpper(); // 格式化为8位十六进制，并转换为大写
+
+                bAddress = bAddress.mid(2, 2) + bAddress.left(2) + bAddress.right(2) + bAddress.mid(4, 2);
+                std::vector<UINT8> tempBBuffer(bAddress.length() / 2);
+                for (int nk = 0; nk < bAddress.length() / 2; nk++)
+                {
+                    tempBBuffer[nk] = (UINT8)StringToUintx("0x" + bAddress.mid(2 * nk, 2));
+                }
+                //末尾
+                memcpy(bromArray.data() + uiBW + nAddB + 4 + imageHeight * imageWidth, tempBBuffer.data(), bAddress.length() / 2);
+
+                QString sAddr2_PicBase = "0x" + baseAddress;
+                UINT uid0 = uiBW / 2;
+                UINT uid = uiBW + nAddB; uid /= 2;
+                if (type != 1 && type != 2)
+                {
+                    uid -= StringToUintx("0x" + baseAddress);//lOffset
+                }
+                qDebug("%d\n", uid);
+                UINT16 us1, us2;
+                us1 = ((uid / 0x10000) & 0xff); us2 = uid % 0x10000;
+                //us1=((us1&0xff)<<8)|((us1/0x100)&0xff);
+                //us2=((us2&0xff)<<8)|((us2/0x100)&0xff);
+                QString mm, mmtemp, mm2temp, mm2temp2, mm2temp3;
+                mm = QString("%1%2").arg(us1, 4, 16, QChar('0')).arg(us2, 4, 16, QChar('0'));
+                qDebug("%s\n", mm.toLocal8Bit().constData());
+
+
+                if (type == 2)
+                {
+                    QString prioString;
+                    UINT prio = StringToUintx("0x" + mm.mid(2, 2));
+                    if ((prio & 0x80) != 0) {
+                        prio ^= 0x80;
+                        prioString = QString("%1").arg(prio, 2, 16, QChar('0'));
+                    }
+                    else
+                    {
+                        prioString = mm.mid(2, 2);
+                    }
+
+
+                    if( uiAddrCurrentWriteB<0x1000000 )
+                    {
+                        mm = prioString + "00" + mm.right(2) + mm.mid(4, 2)+pInfoOld;
+                    }
+                    else if( uiAddrCurrentWriteB>=0x1000000&&uiAddrCurrentWriteB<0x2000000 )
+                    {
+                        mm = prioString + "80" + mm.right(2) + mm.mid(4, 2)+pInfoOld;
+                    }
+                    else if( uiAddrCurrentWriteB>=0x2000000&&uiAddrCurrentWriteB<0x3000000 )
+                    {
+                        mm = prioString + "00" + mm.right(2) + mm.mid(4, 2)+pInfoOld;
+                    }
+                    else if( uiAddrCurrentWriteB>=0x3000000&&uiAddrCurrentWriteB<0x4000000 )
+                    {
+                        mm = prioString + "80" + mm.right(2) + mm.mid(4, 2)+pInfoOld;
+                    }
+                    mm=mm.mid(2,2)+mm.mid(0,2)+mm.mid(6,2)+mm.mid(4,2);
+                    qDebug("mm==%s\n", mm.toLocal8Bit().constData());
+                }
+                else if (type == 3)
+                {
+
+                    mm2temp = QString("%1").arg(uid, 8, 16, QChar('0'));
+                    mm2temp3 = mm2temp.mid(2 * 3, 2) + mm2temp.mid(2 * 2, 2) + mm2temp.mid(2 * 1, 2) + mm2temp.mid(2 * 0, 2);
+                    mm2temp2 = "bfdeaeed" + mm2temp3;
+                    mm2 += mm2temp2;
+                    if (count == 0) //只查找第一张图片的索引
+                    {
+                        FILE* fp_b = fopen(game.bromPath.toLocal8Bit().constData(), "rb");
+                        rewind(fp_b);
+                        fseek(fp_b, 0x2000000, 0);
+                        UCHAR* pucB = new UCHAR[0x500000];
+                        fread(pucB, 1, 0x500000, fp_b);
+                        fclose(fp_b);
+
+                        QString firstIndex;
+                        for (int iii = 0; iii < 0x500000; iii += 8)
+                        {
+                            firstIndex = QString("%1%2%3%4%5%6%7%8")
+                            .arg(pucB[iii + 0], 2, 16, QChar('0'))
+                            .arg(pucB[iii + 1], 2, 16, QChar('0'))
+                            .arg(pucB[iii + 2], 2, 16, QChar('0'))
+                            .arg(pucB[iii + 3], 2, 16, QChar('0'))
+                            .arg(pucB[iii + 4], 2, 16, QChar('0'))
+                            .arg(pucB[iii + 5], 2, 16, QChar('0'))
+                            .arg(pucB[iii + 6], 2, 16, QChar('0'))
+                            .arg(pucB[iii + 7], 2, 16, QChar('0'));
+                            if (firstIndex.toUpper() == mm2.toUpper())
+                            {
+                                uiAdrWantedB0 = iii;
+                                uiAdrWantedB8 = uiAdrWantedB0 / 8;
+                                break;
+                            }
+                        }
+                    }
+                    mmtemp = QString("%1").arg(uiAdrWantedB8++, 4, 16, QChar('0'));
+                    mm = "007f" + mmtemp;
+                    QString ssold = mm;
+                    mm = QString("%1").arg((StringToUintx("0x" + ssold) - StringToUintx(baseAddress)), 8, 16, QChar('0'));
+                    mm = mm.mid(2 * 1, 2) + "00" + mm.mid(2 * 3, 2) + mm.mid(2 * 2, 2);
+
+                }
+                else
+                {
+                    mm = mm.mid(2, 2) + "00" + mm.right(2) + mm.mid(4, 2);
+                }
+                pInfo = mm;
+                INT32 size = (game.gameType == KOV1) ? 10 : 8;
+                int length = pInfo.length() / 2;
+                std::vector<UINT8> tempPBuffer(length);
+                for (int nk = 0; nk < pInfo.length() / 2; nk++)
+                {
+                    tempPBuffer[nk] = (UINT8)StringToUintx("0x" + pInfo.mid(2 * nk, 2));
+                }
+                memcpy(promArray.data() + StringToUintx(promAddress) + size * count, tempPBuffer.data(), pInfo.length() / 2);
+
+                nAddB += imageHeight * imageWidth  + 8;
+                progress = static_cast<int>((count + 1) * 100.0 / imageCount);
+                if (k_processbar) {
+                    k_processbar->setValue(progress);
+                }
+            }
+            if (type == 3)
+            {
+                UINT32 writeAddress = uiAdrWantedB0;
+                QString countInfo = mm2;
+                int length = countInfo.length() / 2;
+                std::vector<UINT8> tempBuffer(length);
+
+                for (int nk = 0; nk < length; nk++)
+                {
+                    tempBuffer[nk] = (UINT8)StringToUintx("0x" + countInfo.mid(2 * nk, 2));
+                }
+
+
+                // 确保目标数组有足够空间
+                if (0x2000000 + writeAddress + length <= (UINT32)bLengh)
+                {
+                    memcpy(bromArray.data() + 0x2000000 + writeAddress, tempBuffer.data(), length);
+                }
+                else
+                {
+                    Utils::showMessageBox("错误", "目标数组空间不足，无法完成复制操作！ ");
+                    return {};
+                }
 
             }
-            else
-            {
-                mm = mm.mid(2, 2) + "00" + mm.right(2) + mm.mid(4, 2);
-            }
-            pInfo = mm;
+
+            QString sPicNumHex;
+            sPicNumHex = QString("%1").arg(imageCount, 4, 16, QChar('0'));
+            sPicNumHex = sPicNumHex.right(2) + sPicNumHex.left(2);
+
             INT32 size = (game.gameType == KOV1) ? 10 : 8;
-            int length = pInfo.length() / 2;
-            std::vector<UINT8> tempPBuffer(length);
-            for (int nk = 0; nk < pInfo.length() / 2; nk++)
+            QString Stemp = sPicNumHex;
+            std::vector<UINT8> tempBuffer1(Stemp.length() / 2);
+            for (int nk = 0; nk < Stemp.length() / 2; nk++)
             {
-                tempPBuffer[nk] = (UINT8)StringToUintx("0x" + pInfo.mid(2 * nk, 2));
+                tempBuffer1[nk] = (UINT8)StringToUintx("0x" + Stemp.mid(2 * nk, 2));
             }
-            memcpy(promArray.data() + StringToUintx(promAddress) + size * count, tempPBuffer.data(), pInfo.length() / 2);
+            memcpy(promArray.data() + StringToUintx(promAddress) + size * imageCount + 8, tempBuffer1.data(), Stemp.length() / 2);
 
-            nAddB += imageHeight * imageWidth + 8;
-            progress = static_cast<int>((count + 1) * 100.0 / imageCount);
-            if (k_processbar) {
-                k_processbar->setValue(progress);
+            //8888888888888888888888
+            QString s104;
+            s104 = QString("%1").arg(StringToUintx(promAddress), 6, 16, QChar('0')).toUpper();
+            s104 = ConvertQString_DzToZz2(s104);
+            Stemp = s104;
+            std::vector<UINT8> tempBuffer2(Stemp.length() / 2);
+            for (int nk = 0; nk < Stemp.length() / 2; nk++)
+            {
+                tempBuffer2[nk] = (UINT8)StringToUintx("0x" + Stemp.mid(2 * nk, 2));
             }
-        }
-        if (type == 2)
-        {
-            UINT32 writeAddress = uiAdrWantedB0;
-            QString countInfo = mm2;
-            int length = countInfo.length() / 2;
-            std::vector<UINT8> tempBuffer(length);
+            memcpy(promArray.data() + StringToUintx(promAddress) + size * imageCount + 4, tempBuffer2.data(), Stemp.length() / 2);
 
-            for (int nk = 0; nk < length; nk++)
-            {
-                tempBuffer[nk] = (UINT8)StringToUintx("0x" + countInfo.mid(2 * nk, 2));
-            }
+            UINT uiAddrWrited;
+            uiAddrWrited = StringToUintx(promAddress) + imageCount * size + 10;
 
-            // 确保目标数组有足够空间
-            if (0x2000000 + writeAddress + length <= (UINT32)bLengh)
+            QString  s105, s106;
+            s105 = QString("%1").arg(uiAddrWrited, 6, 16, QChar('0')).toUpper();
+            s106 = ConvertQString_DzToZz2(s105);
+            memcpy(promArray.data() + uiAddrWrited, (UINT16*)usPalette, 2 * 32);
+
+            Stemp = s106;
+
+            std::vector<UINT8> tempBuffer3(Stemp.length() / 2);
+            for (int nk = 0; nk < Stemp.length() / 2; nk++)
             {
-                memcpy(bromArray.data() + 0x2000000 + writeAddress, tempBuffer.data(), length);
+                tempBuffer3[nk] = (UINT8)StringToUintx("0x" + Stemp.mid(2 * nk, 2));
             }
-            else
+            memcpy(promArray.data() + StringToUintx(promAddress) + size * imageCount, tempBuffer3.data(), Stemp.length() / 2);
+
+            //8888888888888888888888888
+
+            sPicInfo =QString("0x%1").arg(StringToUintx(promAddress) + imageCount * size, 6, 16, QChar('0')).toUpper();
+            //Utils::showMessageBox("成功", "图片信息地址为: "+sPicInfo);
+
+
+            FILE* writeP = fopen(game.promPath.toLocal8Bit().constData(), "wb");
+            if (NULL == writeP)
             {
-                Utils::showMessageBox("错误", "目标数组空间不足，无法完成复制操作！ ");
+                Utils::showMessageBox("错误", "无法写入PROM文件! ");
                 return {};
             }
+            rewind(writeP);
+            fwrite(promArray, 1, pLengh, writeP);
+            fclose(writeP);
+
+            FILE* writeB = fopen(game.bromPath.toLocal8Bit().constData(), "wb");
+            if (NULL == writeB)
+            {
+                Utils::showMessageBox("错误", "无法写入BROM文件!");
+                return {};
+            }
+            rewind(writeB);
+            fwrite(bromArray, 1, bLengh, writeB);
+            fclose(writeB);
+
+            FILE* writeA = fopen(game.aromPath.toLocal8Bit().constData(), "wb");
+            if (NULL == writeA)
+            {
+                Utils::showMessageBox("错误", "无法写入AROM文件!");
+                return {};
+            }
+            rewind(writeA);
+            fwrite(aromArray, 1, aLengh, writeA);
+            fclose(writeA);
+            return { nAddA ,nAddB, sPicInfo };
         }
-
-        QString sPicNumHex;
-        sPicNumHex = QString("%1").arg(imageCount, 4, 16, QChar('0'));
-        sPicNumHex = sPicNumHex.right(2) + sPicNumHex.left(2);
-
-        INT32 size = (game.gameType == KOV1) ? 10 : 8;
-        QString Stemp = sPicNumHex;
-        std::vector<UINT8> tempBuffer1(Stemp.length() / 2);
-        for (int nk = 0; nk < Stemp.length() / 2; nk++)
-        {
-            tempBuffer1[nk] = (UINT8)StringToUintx("0x" + Stemp.mid(2 * nk, 2));
-        }
-        memcpy(promArray.data() + StringToUintx(promAddress) + size * imageCount + 8, tempBuffer1.data(), Stemp.length() / 2);
-
-        QString s104;
-        s104 = QString("%1").arg(StringToUintx(promAddress), 6, 16, QChar('0')).toUpper();
-        s104 = ConvertQString_DzToZz2(s104);
-        Stemp = s104;
-        std::vector<UINT8> tempBuffer2(Stemp.length() / 2);
-        for (int nk = 0; nk < Stemp.length() / 2; nk++)
-        {
-            tempBuffer2[nk] = (UINT8)StringToUintx("0x" + Stemp.mid(2 * nk, 2));
-        }
-        memcpy(promArray.data() + StringToUintx(promAddress) + size * imageCount + 4, tempBuffer2.data(), Stemp.length() / 2);
-
-        UINT uiAddrWrited;
-        uiAddrWrited = StringToUintx(promAddress) + imageCount * size + 10;
-
-        QString  s105, s106;
-        s105 = QString("%1").arg(uiAddrWrited, 6, 16, QChar('0')).toUpper();
-        s106 = ConvertQString_DzToZz2(s105);
-        memcpy(promArray.data() + uiAddrWrited, (UINT16*)usPalette, 2 * 32);
-
-        Stemp = s106;
-
-        std::vector<UINT8> tempBuffer3(Stemp.length() / 2);
-        for (int nk = 0; nk < Stemp.length() / 2; nk++)
-        {
-            tempBuffer3[nk] = (UINT8)StringToUintx("0x" + Stemp.mid(2 * nk, 2));
-        }
-        memcpy(promArray.data() + StringToUintx(promAddress) + size * imageCount, tempBuffer3.data(), Stemp.length() / 2);
-
-        QString sPicInfo;
-        sPicInfo =QString("0x%1").arg(StringToUintx(promAddress) + imageCount * size, 6, 16, QChar('0')).toUpper();
-
-        FILE* writeP = fopen(game.promPath.toLocal8Bit().constData(), "wb");
-        if (NULL == writeP)
-        {
-            Utils::showMessageBox("错误", "无法写入PROM文件! ");
-            return {};
-        }
-        rewind(writeP);
-        fwrite(promArray, 1, pLengh, writeP);
-        fclose(writeP);
-
-        FILE* writeB = fopen(game.bromPath.toLocal8Bit().constData(), "wb");
-        if (NULL == writeB)
-        {
-            Utils::showMessageBox("错误", "无法写入BROM文件!");
-            return {};
-        }
-        rewind(writeB);
-        fwrite(bromArray, 1, bLengh, writeB);
-        fclose(writeB);
-
-        FILE* writeA = fopen(game.aromPath.toLocal8Bit().constData(), "wb");
-        if (NULL == writeA)
-        {
-            Utils::showMessageBox("错误", "无法写入AROM文件!");
-            return {};
-        }
-        rewind(writeA);
-        fwrite(aromArray, 1, aLengh, writeA);
-        fclose(writeA);
-        return { nAddA ,nAddB, sPicInfo };
-    }
 
     struct JoinRom_Structure joinImageToPGM2Roms(GameDisplay game, QString& suffix, QString& m_sSpaceProm, QString& m_sSpaceBrom, QString& m_sSpaceArom, QString& m_sBaseBrom, QString& m_sBaseArom, INT32 imageCount, QString& imagePath, INT progress, QProgressBar* k_processbar = nullptr) {
         UINT nAddB = 0, nAddA = 0;
