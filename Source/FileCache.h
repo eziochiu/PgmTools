@@ -544,7 +544,7 @@ public:
 
                 UINT uiAW = StringToUintx(aromAddress);
                 UINT uiBW = StringToUintx(bromAddress);
-                UINT32 uiAddrCurrentWriteB=((UINT32)(BYTE *)bromArray.data() + uiBW + nAddB);
+                UINT32 uiAddrCurrentWriteB=((UINT32)uiBW + nAddB);
                 qDebug()<<uiAddrCurrentWriteB;
 
                 QString pInfo,pInfoOld;
@@ -559,7 +559,7 @@ public:
                     if(uiAddrCurrentWriteB>=0x2000000&&uiAddrCurrentWriteB<0x4000000)
                     {
                         //宽高
-                        pInfo=QString("%1").arg(StringToUintx("0x" + pInfo)|0x8000 ,4,16,QChar('0'));
+                        pInfo=QString("%1").arg(StringToUintx("0x" + pInfo)|0x0080 ,4,16,QChar('0'));
                     }
                 }
                 pInfoOld=pInfo;
@@ -667,24 +667,30 @@ public:
                     }
 
 
+
+                    qDebug("mm0==%s\n", mm.toLocal8Bit().constData());
                     if( uiAddrCurrentWriteB<0x1000000 )
                     {
                         mm = prioString + "00" + mm.right(2) + mm.mid(4, 2)+pInfoOld;
+                        qDebug("mm1==%s\n", mm.toLocal8Bit().constData());
                     }
                     else if( uiAddrCurrentWriteB>=0x1000000&&uiAddrCurrentWriteB<0x2000000 )
                     {
                         mm = prioString + "80" + mm.right(2) + mm.mid(4, 2)+pInfoOld;
+                        qDebug("mm2==%s\n", mm.toLocal8Bit().constData());
                     }
                     else if( uiAddrCurrentWriteB>=0x2000000&&uiAddrCurrentWriteB<0x3000000 )
                     {
                         mm = prioString + "00" + mm.right(2) + mm.mid(4, 2)+pInfoOld;
+                        qDebug("mm3==%s\n", mm.toLocal8Bit().constData());
                     }
                     else if( uiAddrCurrentWriteB>=0x3000000&&uiAddrCurrentWriteB<0x4000000 )
                     {
                         mm = prioString + "80" + mm.right(2) + mm.mid(4, 2)+pInfoOld;
+                        qDebug("mm4==%s\n", mm.toLocal8Bit().constData());
                     }
-                    mm=mm.mid(2,2)+mm.mid(0,2)+mm.mid(6,2)+mm.mid(4,2);
-                    qDebug("mm==%s\n", mm.toLocal8Bit().constData());
+                    //mm=mm.mid(2,2)+mm.mid(0,2)+mm.mid(6,2)+mm.mid(4,2)+mm.mid(8);
+                    qDebug("mm5==%s\n", mm.toLocal8Bit().constData());
                 }
                 else if (type == 3)
                 {

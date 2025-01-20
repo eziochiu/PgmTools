@@ -552,7 +552,7 @@ void encrypted_decrypted_ROM::on_test_JoinPic_clicked()
     gd.promPath="D:\\64G_upan\\16\\mame0257_3\\roms\\kovshp100_jxcf\\p.rom";
     gd.bromPath="D:\\64G_upan\\16\\mame0257_3\\roms\\kovshp100_jxcf\\b.rom";
     gd.aromPath="D:\\64G_upan\\16\\mame0257_3\\roms\\kovshp100_jxcf\\a.rom";
-    QString suffix="",pad="0x3e0000",bad="0x0",aad="0x0",basead="0x0",imgpath="D:\\64G_upan\\16\\112233\\000.bmp";
+    QString suffix="",pad="0x3e0000",bad="0x2ff0000",aad="0x0",basead="0x0",imgpath="D:\\64G_upan\\16\\112233\\000.bmp";
     INT nCount=372;
     struct JoinRom_Structure sjs=Cache::FileCache::GetInstance().joinImageToRoms(gd,2,suffix,pad,bad,aad,basead,nCount,imgpath,0);
     //struct JoinRom_Structure joinImageToRoms(GameDisplay game, INT32 type, QString& suffix, QString& promAddress, QString& bromAddress, QString& aromAddress, QString& baseAddress, INT32 imageCount, QString& imagePath, INT progress, QProgressBar* k_processbar = nullptr) {
