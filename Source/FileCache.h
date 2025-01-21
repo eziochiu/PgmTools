@@ -125,6 +125,8 @@ public:
         uint32_t uiw = 0, uih = 0;
         uint32_t uiwh = 0;
         uint32_t uiAdrPicReal = 0;
+        bool b1=0,b2=0;
+
 
         std::vector<uint8_t> brom = FileCache::GetInstance().GetBromHandle();
         std::vector<uint8_t> arom = FileCache::GetInstance().GetAromHandle();
@@ -136,14 +138,33 @@ public:
              (KOVSWAPNOADDR(bromPtr) >> 16) & 0x80) &&
             uiAdrPicReal < 0x0800000)
         {
-            uiAdrPicReal += 0x0800000;
+            //uiAdrPicReal += 0x0800000;
+            b1=1;
         }
 
         uiwh = width << 8 | height << 0;
+        if(uiwh&0x8000)
+        {
+            b2=1;
+        }
         uiw = (uiwh & 0x7e00) >> 9;
         uiw *= 16;
         uih = uiwh & 0x1ff;
 
+        uiAdrPicReal&=0x007fffff;
+
+        if(1==b1&&0==b2)
+        {
+            uiAdrPicReal+=0x800000*1;
+        }
+        else if(0==b1&&1==b2)
+        {
+            uiAdrPicReal+=0x800000*2;
+        }
+        else if(1==b1&&1==b2)
+        {
+            uiAdrPicReal+=0x800000*3;
+        }
         // 地址修正
         if (((uiAdrPicReal >> 16) & 0xff) == 0x7F) {
             if ((brom[((uiAdrPicReal & 0xffff) << 3) + 0x1000000] == 0xEF) && (brom[((uiAdrPicReal & 0xffff) << 3) + 0x1000001] == 0xBE) && (brom[((uiAdrPicReal & 0xffff) << 3) + 0x1000002] == 0xAD) && (brom[((uiAdrPicReal & 0xffff) << 3) + 0x1000003] == 0xDE))
