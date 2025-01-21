@@ -60,7 +60,7 @@ void PGMTool::GetDefaultBackgroundColor()
 
     connect(ui->colorPicker, &ColorPickerCtrl::colorSelected, this, &PGMTool::normalColorSelected);
 
-    connect(ui->palButtonGroup, QOverload<int>::of(&QButtonGroup::idClicked), this, &PGMTool::OnRadioButtons);
+    connect(ui->palButtonGroup, QOverload<int>::of(&QButtonGroup::buttonClicked), this, &PGMTool::OnRadioButtons);
     ui->palButtonGroup->addButton(ui->kPAL, 0);
     ui->palButtonGroup->addButton(ui->kACT, 1);
     ui->palButtonGroup->addButton(ui->kBIN, 2);
@@ -261,10 +261,31 @@ void PGMTool::InsertDataIntoListCtrl()
 
         if (game.gameType == KOV1 || game.gameType == KOV2)
         {
+            bool b1=0,b2=0;
             if (((KOVSWAPNOADDR(orginBromPtr) >> 24) & 0x80 || (KOVSWAPNOADDR(orginBromPtr) >> 16) & 0x80) && bromAddr < 0x0800000)
             {
-                bromAddr += 0x0800000;
+                //bromAddr += 0x0800000;
+                b1=1;
             }
+            if(StringToUintab("0x"+fixString.mid(5*2,2))&0x80)
+            {
+                b2=1;
+            }
+
+            bromAddr&=0x7fffff;
+            if(1==b1&&0==b2)
+            {
+                bromAddr+=0x800000*1;
+            }
+            else if(0==b1&&1==b2)
+            {
+                bromAddr+=0x800000*2;
+            }
+            else if(1==b1&&1==b2)
+            {
+                bromAddr+=0x800000*3;
+            }
+
 
             if (((KOVSWAPNOADDR(orginBromPtr) >> 16) & 0xFF) == 0x7F) {
                 if ((bIsMoreThan16_32MB)) {
