@@ -68,9 +68,10 @@ enum GameType
 {
     KOV1 = 0,//kov1,orleg1
     KOV2 = 1,//kov2
-    PGM2 = 2,//orleg2
-    PGM2_TYPE1 = 3,//kov3
-    PGM2_TYPE2 = 4,//kov2nl
+    PGM1_OTHER_GAME = 2,//神剑伏魔录之类的
+    PGM2 = 3,//orleg2
+    PGM2_TYPE1 = 4,//kov3
+    PGM2_TYPE2 = 5,//kov2nl
 };
 
 struct GameDisplay {

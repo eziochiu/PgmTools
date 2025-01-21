@@ -152,18 +152,20 @@ public:
         uih = uiwh & 0x1ff;
 
         uiAdrPicReal&=0x007fffff;
-
-        if(1==b1&&0==b2)
+        if(KOV1==gameType||KOV2==gameType)
         {
-            uiAdrPicReal+=0x800000*1;
-        }
-        else if(0==b1&&1==b2)
-        {
-            uiAdrPicReal+=0x800000*2;
-        }
-        else if(1==b1&&1==b2)
-        {
-            uiAdrPicReal+=0x800000*3;
+            if(1==b1&&0==b2)
+            {
+                uiAdrPicReal+=0x800000*1;
+            }
+            else if(0==b1&&1==b2)
+            {
+                uiAdrPicReal+=0x800000*2;
+            }
+            else if(1==b1&&1==b2)
+            {
+                uiAdrPicReal+=0x800000*3;
+            }
         }
         // 地址修正
         if (((uiAdrPicReal >> 16) & 0xff) == 0x7F) {
