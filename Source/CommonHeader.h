@@ -1633,7 +1633,7 @@ inline void ConvertSpriteToBuffer(BYTE* Tile, WORD* Buffer, DWORD width, DWORD h
     }
 
 }
-
+#include <QDebug>
 inline QString ConvertQString_DzToZz2(QString s_Dz)
 {
     QString s_Zz;
@@ -1648,13 +1648,14 @@ inline QString ConvertQString_DzToZz2(QString s_Dz)
         }
 
         // 格式化字符串，按要求转换并组合
-        s_Zz = QString("%1%200%3%4")
-                   .arg(s_Dz.left(1).toInt() + 1, 0, 16)   // 第一个字符转换为整数后加 1
-                   .arg(s_Dz.mid(1, 1))                    // 获取中间的字符
-                   .arg(s_Dz.right(2))                     // 获取最右边的两位
-                   .arg(s_Dz.mid(2, 2));                   // 获取从索引 2 开始的两位
-
+        s_Zz = QString("%1")
+                   .arg(s_Dz.left(1).toInt() + 1, 1, 16)   // 第一个字符转换为整数后加 1
+            ;
+        s_Zz+=s_Dz.mid(1,1)+"00"+s_Dz.mid(4,2)+s_Dz.mid(2,2);// 获取从索引 2 开始的两位
+        qDebug("old=%s,new=%s\r\n",s_Dz.toLocal8Bit().constData(),s_Zz.toLocal8Bit().constData());
         return s_Zz;
+
+
     }
 }
 
