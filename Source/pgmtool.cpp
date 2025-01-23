@@ -60,7 +60,7 @@ void PGMTool::GetDefaultBackgroundColor()
 
     connect(ui->colorPicker, &ColorPickerCtrl::colorSelected, this, &PGMTool::normalColorSelected);
 
-    connect(ui->palButtonGroup, QOverload<int>::of(&QButtonGroup::buttonClicked), this, &PGMTool::OnRadioButtons);
+    connect(ui->palButtonGroup, QOverload<int>::of(&QButtonGroup::idClicked), this, &PGMTool::OnRadioButtons);
     ui->palButtonGroup->addButton(ui->kPAL, 0);
     ui->palButtonGroup->addButton(ui->kACT, 1);
     ui->palButtonGroup->addButton(ui->kBIN, 2);
