@@ -36,14 +36,15 @@ void PGMTool::setColumnWidth(GameDisplay &game)
 {
     // 设置列宽
     ui->kPicListControl->setColumnWidth(0, 30);  // ID
-    ui->kPicListControl->setColumnWidth(1, 80); // 索引地址
-    ui->kPicListControl->setColumnWidth(2, 80); // PROM地址
-    ui->kPicListControl->setColumnWidth(3, 80); // BROM地址
-    ui->kPicListControl->setColumnWidth(4, 80); // AROM地址
-    ui->kPicListControl->setColumnWidth(5, 240); // 图片组数据
+    ui->kPicListControl->setColumnWidth(1, 45);  // ID HEX
+    ui->kPicListControl->setColumnWidth(2, 80); // 索引地址
+    ui->kPicListControl->setColumnWidth(3, 80); // PROM地址
+    ui->kPicListControl->setColumnWidth(4, 80); // BROM地址
+    ui->kPicListControl->setColumnWidth(5, 80); // AROM地址
+    ui->kPicListControl->setColumnWidth(6, 240); // 图片组数据
     if (game.gameType == PGM2 || game.gameType == PGM2_TYPE1 || game.gameType == PGM2_TYPE2)
     {
-        ui->kPicListControl->setColumnWidth(5, 420); // 图片组数据
+        ui->kPicListControl->setColumnWidth(6, 420); // 图片组数据
     }
 }
 
@@ -296,25 +297,29 @@ void PGMTool::InsertDataIntoListCtrl()
         item->setTextAlignment(Qt::AlignLeft | Qt::AlignVCenter);//文本居左
         ui->kPicListControl->setItem(row, 0, item);
 
-        item = new QTableWidgetItem(QString::number(orginBromPtr & 0xFFFFFF, 16).toUpper());
-        item->setTextAlignment(Qt::AlignCenter);//文本居左
+        item = new QTableWidgetItem("0x" + QString::number(i, 16).toUpper());
+        item->setTextAlignment(Qt::AlignLeft | Qt::AlignVCenter);//文本居左
         ui->kPicListControl->setItem(row, 1, item);
 
-        item = new QTableWidgetItem(QString::number(promAddress, 16).toUpper());
+        item = new QTableWidgetItem(QString::number(orginBromPtr & 0xFFFFFF, 16).toUpper());
         item->setTextAlignment(Qt::AlignCenter);//文本居左
         ui->kPicListControl->setItem(row, 2, item);
 
-        item = new QTableWidgetItem(QString::number(bromAddr, 16).toUpper());
+        item = new QTableWidgetItem(QString::number(promAddress, 16).toUpper());
         item->setTextAlignment(Qt::AlignCenter);//文本居左
         ui->kPicListControl->setItem(row, 3, item);
 
-        item = new QTableWidgetItem(QString::number(aromAddress/2, 16).toUpper());
+        item = new QTableWidgetItem(QString::number(bromAddr, 16).toUpper());
         item->setTextAlignment(Qt::AlignCenter);//文本居左
         ui->kPicListControl->setItem(row, 4, item);
 
+        item = new QTableWidgetItem(QString::number(aromAddress/2, 16).toUpper());
+        item->setTextAlignment(Qt::AlignCenter);//文本居左
+        ui->kPicListControl->setItem(row, 5, item);
+
         item = new QTableWidgetItem(convertStringWithSpace(fixString));
         item->setTextAlignment(Qt::AlignLeft | Qt::AlignVCenter);//文本居左
-        ui->kPicListControl->setItem(row, 5, item);
+        ui->kPicListControl->setItem(row, 6, item);
     }
     setColumnWidth(game);
     if (ui->kPicListControl->rowCount() > 0) {
