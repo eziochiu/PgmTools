@@ -15,6 +15,32 @@
 
 #include "FileCache.h"
 
+// Windows 平台需要的头文件
+#ifdef Q_OS_WIN
+#include <windows.h>
+#endif
+
+// Linux 平台需要的头文件
+#ifdef Q_OS_LINUX
+#include <sys/ptrace.h>
+#include <sys/types.h>
+#include <sys/wait.h>
+#include <sys/uio.h>
+#include <errno.h>
+#include <unistd.h>
+#include <fcntl.h>
+#endif
+
+// macOS 平台需要的头文件
+#ifdef Q_OS_MAC
+#include <mach/mach.h>
+#include <mach/mach_vm.h>
+#include <mach/mach_init.h>
+#include <mach/mach_traps.h>
+#include <mach/mach_types.h>
+#include <mach/vm_map.h>
+#include <mach/vm_region.h>
+#endif
 
 encrypted_decrypted_ROM::encrypted_decrypted_ROM(QWidget *parent)
     : QDialog(parent)
@@ -571,125 +597,183 @@ void encrypted_decrypted_ROM::on_test_JoinPic_clicked()
     struct JoinRom_Structure sjs_pgm2=Cache::FileCache::GetInstance().joinImageToPGM2Roms(gd,suffix,pad,bad,aad,basebad,baseaad,nCount,imgpath,0);
     QMessageBox::information(this,tr("恭喜"),tr("加图成功!"));
     */
+    // 特征数据保持不变，使用Qt的QByteArray
+    const QByteArray ucSpecialData = QByteArray::fromHex(
+        "474920534750204D4C5054414F464D52432050"
+        "4F525947495448632820293931"
+        );
 
-    //测试内存搜索
-    /*
-    const UCHAR ucSpecialData[32]={0x47,0x49,0x20,0x53,0x47,0x50,0x20,0x4D,0x4C,0x50,0x54,0x41,0x4F,0x46,0x4D,0x52,0x43,0x20,0x50,0x4F,0x52,0x59,0x47,0x49,0x54,0x48,0x63,0x28,0x20,0x29,0x39,0x31};
-    HANDLE ha=0;
-    haGame=ha;
+    quint64 foundAddr = 0;
+    bool success = false;
+    quint32 countFound = 0;
 
-    DWORD ret;
-
-    HGLOBAL hg;
-
-    UCHAR *puc;
-    UINT *puiWanted;
-
-    UINT uiCount=0,nLostRead=0;
-
-
-    UINT dwSeachPos=0x400000;
-    UINT uiCount_my=0;
-    UINT uikkkk=0;
-    bool bSuccess=0;
-
-    DWORD dw;
-
-    if(ha)
-    {
-        CloseHandle(ha);
-        ha=0;
-    }
-    ha=OpenProcess(PROCESS_ALL_ACCESS,0,4660);
-
-    UINT uiAdr=0;
-    DWORD dw2;
-    ::GetExitCodeProcess(ha,&dw2);
-    if (STILL_ACTIVE!=dw2)
-    {
-        QMessageBox::warning(this,tr(""),tr("请刷新进程!"));
+#ifdef Q_OS_WIN
+    // Windows 实现
+    HANDLE processHandle = OpenProcess(PROCESS_ALL_ACCESS, FALSE, 4660);
+    if (!processHandle) {
+        Utils::showMessageBox(tr(""),tr("无法访问进程!"),QMessageBox::Warning);
         return;
     }
-    MEMORY_BASIC_INFORMATION MBI;
-    {
-        dwSeachPos=0x400000;
-        uiCount_my=0;
-        uikkkk=0;
-        bSuccess=0;
-        do
-        {
 
-            ::VirtualQueryEx(ha,(void*)((DWORD)dwSeachPos),&MBI,sizeof(MBI));
-
-
-            hg=GlobalAlloc(GPTR,MBI.RegionSize);
-            puc=(UCHAR*)hg;
-            puiWanted=(UINT*)hg;
-            bSuccess=ReadProcessMemory
-                (
-                ha,
-                (LPVOID)((DWORD)MBI.BaseAddress),
-                (void*)puc,
-                MBI.RegionSize,&ret
-                );
-            if (0==bSuccess||0>=ret)
-            {
-
-                if(hg)
-                {
-                    GlobalFree(hg);
-                    hg=0;
-                }
-            }
-            else
-            {
-
-                UINT m=(UINT)puc;
-                for ( m=(UINT)puc;m<((UINT)puc+(UINT)MBI.RegionSize);m+=4)
-                {
-                    UCHAR *n=(UCHAR*)m;
-                    bool bSame=1;
-                    for (int xx=0;xx<32;xx++)
-                    {
-                        if (*(UCHAR*)(n+xx)!=ucSpecialData[xx])
-                        {
-                            bSame=false;
-                            break;
-                        }
-                    }
-                    if(bSame)
-                    {
-                        uiAdr=dwSeachPos+m-(UINT)puc-0x200;
-
-
-
-                        uiCount_my++;
-                        uikkkk++;
-                    }
-                }
-
-            }
-            if(hg)
-            {
-                GlobalFree(hg);
-                hg=0;
-            }
-            dwSeachPos+=MBI.RegionSize;
-        }
-        while(dwSeachPos<0x7fff0000);
-
-        if (0==uikkkk)
-        {
-            QMessageBox::warning(this,tr(""),tr("未发现数据!"));
-            return;
-        }
-        QString qshow=QString("%1").arg(uiAdr,8,16);
-        QMessageBox::information(this,tr(""),qshow.toLocal8Bit().constData());
-
-
-
+    DWORD exitCode;
+    if (!GetExitCodeProcess(processHandle, &exitCode) || exitCode != STILL_ACTIVE) {
+        CloseHandle(processHandle);
+        Utils::showMessageBox(tr(""),tr("请刷新进程!"),QMessageBox::Warning);
+        return;
     }
 
-    */
+    MEMORY_BASIC_INFORMATION mbi;
+    quint64 searchPos = 0x400000;
+
+    while (searchPos < 0x7fff0000) {
+        if (VirtualQueryEx(processHandle, (LPCVOID)searchPos, &mbi, sizeof(mbi))) {
+            if (mbi.State == MEM_COMMIT &&
+                (mbi.Protect == PAGE_READWRITE || mbi.Protect == PAGE_READONLY)) {
+
+                QByteArray buffer;
+                buffer.resize(mbi.RegionSize);
+                SIZE_T bytesRead;
+
+                if (ReadProcessMemory(processHandle, mbi.BaseAddress, buffer.data(), mbi.RegionSize, &bytesRead)) {
+                    int pos = 0;
+                    while ((pos = buffer.indexOf(ucSpecialData, pos)) != -1) {
+                        foundAddr = searchPos + pos - 0x200;
+                        countFound++;
+                        pos++;
+                        success = true;
+                    }
+                }
+            }
+            searchPos += mbi.RegionSize;
+        } else {
+            searchPos += 4096;
+        }
+    }
+
+    CloseHandle(processHandle);
+
+#elif defined(Q_OS_LINUX)
+    // Linux 实现
+    pid_t pid = 4660;
+
+    if (ptrace(PTRACE_ATTACH, pid, nullptr, nullptr) == -1) {
+        Utils::showMessageBox(tr(""),tr("无法附加到进程!"),QMessageBox::Warning);
+        return;
+    }
+
+    waitpid(pid, nullptr, 0);
+
+    // 读取 /proc/[pid]/maps 获取内存映射
+    QString mapsPath = QString("/proc/%1/maps").arg(pid);
+    QFile mapsFile(mapsPath);
+
+    if (!mapsFile.open(QIODevice::ReadOnly | QIODevice::Text)) {
+        ptrace(PTRACE_DETACH, pid, nullptr, nullptr);
+        Utils::showMessageBox(tr(""),tr("无法读取进程内存映射!"),QMessageBox::Warning);
+        return;
+    }
+
+    quint64 searchPos = 0x400000;
+    while (!mapsFile.atEnd() && searchPos < 0x7fff0000) {
+        QString line = mapsFile.readLine();
+        QStringList parts = line.split(" ");
+        if (parts.isEmpty()) continue;
+
+        QStringList range = parts[0].split("-");
+        if (range.size() != 2) continue;
+
+        bool ok1, ok2;
+        quint64 start = range[0].toULongLong(&ok1, 16);
+        quint64 end = range[1].toULongLong(&ok2, 16);
+
+        if (!ok1 || !ok2) continue;
+        if (start < searchPos) continue;
+
+        // 读取内存区域
+        QByteArray buffer;
+        buffer.resize(end - start);
+
+        size_t bytesRead = 0;
+        for (size_t i = 0; i < buffer.size(); i += sizeof(long)) {
+            long data = ptrace(PTRACE_PEEKDATA, pid, start + i, nullptr);
+            if (errno == 0) {
+                memcpy(buffer.data() + bytesRead, &data, sizeof(long));
+                bytesRead += sizeof(long);
+            }
+        }
+
+        if (bytesRead > 0) {
+            int pos = 0;
+            while ((pos = buffer.indexOf(ucSpecialData, pos)) != -1) {
+                foundAddr = start + pos - 0x200;
+                countFound++;
+                pos++;
+                success = true;
+            }
+        }
+
+        searchPos = end;
+    }
+
+    mapsFile.close();
+    ptrace(PTRACE_DETACH, pid, nullptr, nullptr);
+
+#elif defined(Q_OS_MAC)
+    // macOS 实现
+    mach_port_t task;
+    kern_return_t kr = task_for_pid(mach_task_self(), 4660, &task);
+    if (kr != KERN_SUCCESS) {
+        Utils::showMessageBox(tr(""),tr("无法访问进程!"),QMessageBox::Warning);
+        return;
+    }
+
+    mach_vm_address_t address = 0x400000;
+    mach_vm_size_t size = 0;
+    vm_region_basic_info_data_64_t info;
+    mach_msg_type_number_t info_count = VM_REGION_BASIC_INFO_COUNT_64;
+    mach_port_t object_name;
+
+    while (address < 0x7fff0000) {
+        kr = mach_vm_region(task, &address, &size, VM_REGION_BASIC_INFO_64, (vm_region_info_t)&info, &info_count, &object_name);
+
+        if (kr != KERN_SUCCESS) {
+            address += 4096;
+            continue;
+        }
+
+        if (info.protection & VM_PROT_READ) {
+            QByteArray buffer;
+            buffer.resize(size);
+            mach_vm_size_t bytesRead;
+
+            kr = mach_vm_read_overwrite(task, address, size, (mach_vm_address_t)buffer.data(), &bytesRead);
+
+            if (kr == KERN_SUCCESS && bytesRead > 0) {
+                int pos = 0;
+                while ((pos = buffer.indexOf(ucSpecialData, pos)) != -1) {
+                    foundAddr = address + pos - 0x200;
+                    countFound++;
+                    pos++;
+                    success = true;
+                }
+            }
+        }
+
+        address += size;
+    }
+
+    mach_port_deallocate(mach_task_self(), task);
+
+#else
+    Utils::showMessageBox(tr(""),tr("不支持当前操作系统!"));
     return;
+#endif
+
+    if (countFound == 0) {
+        Utils::showMessageBox(tr(""),tr("未发现数据!"),QMessageBox::Warning);
+        return;
+    }
+
+    QString qshow = QString("%1").arg(foundAddr, 8, 16, QChar('0'));
+    Utils::showMessageBox(tr(""),qshow);
 }
