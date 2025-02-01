@@ -3,6 +3,10 @@
 #include <QFile>
 #include <QImage>
 
+
+#ifdef Q_OS_WIN
+#include <windows.h>
+#else
 typedef unsigned int        DWORD;
 typedef int                 BOOL;
 typedef unsigned char       BYTE;
@@ -23,6 +27,7 @@ typedef unsigned long int   UINT64, *PUINT64;
 typedef char CHAR;
 typedef short SHORT;
 typedef unsigned int LONG;
+#endif
 
 //
 // The following types are guaranteed to be signed and 32 bits wide.

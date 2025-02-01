@@ -15,11 +15,6 @@
 
 #include "FileCache.h"
 
-// Windows 平台需要的头文件
-#ifdef Q_OS_WIN
-#include <windows.h>
-#endif
-
 // Linux 平台需要的头文件
 #ifdef Q_OS_LINUX
 #include <sys/ptrace.h>
