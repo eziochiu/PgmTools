@@ -1,5 +1,5 @@
 ﻿#include "ConfigReader.h"
-//#include <QStringDecoder>
+#include <QStringDecoder>
 
 ConfigReader::ConfigReader(const QString &filePath, QObject *parent)
     : QObject(parent), settings(new QSettings(filePath, QSettings::IniFormat, this))

@@ -20,7 +20,7 @@ ImageLookup::ImageLookup(QWidget *parent)
     ui->setupUi(this);
     setWindowFlags(Qt::Window | Qt::WindowMinimizeButtonHint | Qt::WindowMaximizeButtonHint | Qt::WindowCloseButtonHint);
     setupKeyboardEvents();
-    connect(ui->scaleButtonGroup, QOverload<int>::of(&QButtonGroup::buttonClicked), this, &ImageLookup::onScaleButtonClicked);
+    connect(ui->scaleButtonGroup, QOverload<int>::of(&QButtonGroup::idClicked), this, &ImageLookup::onScaleButtonClicked);
     connect(ui->kCommbonCheck, SIGNAL(clicked(bool)),this, SLOT(onCheckBoxClicked(bool)));
     connect(ui->kPreWeBtn, SIGNAL(clicked(bool)),this, SLOT(on_kPreWeBtn_clicked(bool)));
     connect(ui->kNextWeBtn, SIGNAL(clicked(bool)),this, SLOT(on_kNextWeBtn_clicked(bool)));

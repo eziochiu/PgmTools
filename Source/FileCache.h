@@ -1011,7 +1011,7 @@ public:
                         UINT8 pixelValue = bmpData[0x436 + srcPos];
                         if (pixelValue != 0x00)//非背景色
                         {
-                            pixelData ^= ((1 << bit) );
+                            pixelData |= ((1 << bit) );
                             tempBuffer[validPixelCount] = pixelValue;
                             validPixelCount++;
                         }

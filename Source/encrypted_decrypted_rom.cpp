@@ -571,6 +571,9 @@ void encrypted_decrypted_ROM::on_test_JoinPic_clicked()
     struct JoinRom_Structure sjs_pgm2=Cache::FileCache::GetInstance().joinImageToPGM2Roms(gd,suffix,pad,bad,aad,basebad,baseaad,nCount,imgpath,0);
     QMessageBox::information(this,tr("恭喜"),tr("加图成功!"));
     */
+
+    //测试内存搜索
+    /*
     const UCHAR ucSpecialData[32]={0x47,0x49,0x20,0x53,0x47,0x50,0x20,0x4D,0x4C,0x50,0x54,0x41,0x4F,0x46,0x4D,0x52,0x43,0x20,0x50,0x4F,0x52,0x59,0x47,0x49,0x54,0x48,0x63,0x28,0x20,0x29,0x39,0x31};
     HANDLE ha=0;
     haGame=ha;
@@ -687,6 +690,6 @@ void encrypted_decrypted_ROM::on_test_JoinPic_clicked()
 
     }
 
-
+    */
     return;
 }

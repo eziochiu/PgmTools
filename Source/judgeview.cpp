@@ -16,7 +16,7 @@ JudgeView::JudgeView(QWidget *parent)
     setMouseTrackingForAllChildren(this);
 
     setWindowFlags(Qt::Window | Qt::WindowMinimizeButtonHint | Qt::WindowMaximizeButtonHint | Qt::WindowCloseButtonHint);
-    connect(ui->scaleButtonGroup, QOverload<int>::of(&QButtonGroup::buttonClicked), this, &JudgeView::onScaleButtonClicked);
+    connect(ui->scaleButtonGroup, QOverload<int>::of(&QButtonGroup::idClicked), this, &JudgeView::onScaleButtonClicked);
 
     ui->scaleButtonGroup->addButton(ui->radioButton, 0);
     ui->scaleButtonGroup->addButton(ui->radioButton_2, 1);

@@ -1404,7 +1404,7 @@ void PGMTool::F015LookAction()
     isImagesLookObj = false;
 
     // 解析地址
-    std::vector<uint32_t> Addresses = ParseHexAddresses(address);
+    std::vector<DWORD> Addresses = ParseHexAddresses(address);
     if (Addresses.empty()) {
         Utils::showMessageBox(tr("警告"), tr("地址格式错误！"));
         return;
