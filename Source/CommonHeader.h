@@ -144,7 +144,7 @@ inline bool ReadDataAsStruct(const QString& filePath, UINT offset, T& outStruct)
 
     // 使用 QDataStream 读取数据
     QDataStream in(&file);
-    in.setVersion(QDataStream::Qt_5_15);  // 使用最新的 Qt 5.15 数据流版本，可以根据需要调整
+    in.setVersion(QDataStream::Qt_4_0);  // 使用最新的 Qt 5.15 数据流版本，可以根据需要调整
 
     // 读取数据到 outStruct
     in.readRawData(reinterpret_cast<char*>(&outStruct), sizeof(T));
@@ -175,7 +175,7 @@ inline bool ReadObjAsVariant(const QString& filePath, UINT offset, Kov_OBJs& out
     }
 
     QDataStream in(&file);
-    in.setVersion(QDataStream::Qt_5_15);  // 使用 Qt 5.15 数据流版本，可以根据需要调整
+    in.setVersion(QDataStream::Qt_4_0);  // 使用 Qt 5.15 数据流版本，可以根据需要调整
 
     auto readObject = [&in](auto& obj) {
         in.readRawData(reinterpret_cast<char*>(&obj), sizeof(obj));
@@ -227,7 +227,7 @@ inline bool ReadImagePackAsVariant(const QString& filePath, UINT offset, Kov_Img
     }
 
     QDataStream in(&file);
-    in.setVersion(QDataStream::Qt_5_15);
+    in.setVersion(QDataStream::Qt_4_0);
 
     bool success = false;
 
@@ -272,7 +272,7 @@ inline bool ReadRoleAsVariant(const QString& filePath, UINT offset, Kov_Role& ou
     }
 
     QDataStream in(&file);
-    in.setVersion(QDataStream::Qt_5_15);
+    in.setVersion(QDataStream::Qt_4_0);
 
     bool success = false;
 
@@ -338,7 +338,7 @@ inline bool ReadBinaryDataWithStructArray(const QString& filePath, UINT offset, 
     outData.resize(numElements);
 
     QDataStream in(&file);
-    in.setVersion(QDataStream::Qt_5_15);
+    in.setVersion(QDataStream::Qt_4_0);
     in.readRawData(reinterpret_cast<char*>(outData.data()), numElements * sizeof(T));
 
     file.close();

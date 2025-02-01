@@ -13,6 +13,7 @@
 #include <QStandardItem>
 #include "imagelookup.h"
 #include <QFileDialog>
+#include <QDebug>
 
 
 #pragma execution_character_set("utf-8")
@@ -36,7 +37,7 @@ void PGMTool::setColumnWidth(GameDisplay &game)
 {
     // 设置列宽
     ui->kPicListControl->setColumnWidth(0, 30);  // ID
-    ui->kPicListControl->setColumnWidth(1, 45);  // ID HEX
+    ui->kPicListControl->setColumnWidth(1, 45);  // ID_16进制
     ui->kPicListControl->setColumnWidth(2, 80); // 索引地址
     ui->kPicListControl->setColumnWidth(3, 80); // PROM地址
     ui->kPicListControl->setColumnWidth(4, 80); // BROM地址
@@ -262,6 +263,7 @@ void PGMTool::InsertDataIntoListCtrl()
 
         if (game.gameType == KOV1 || game.gameType == KOV2)
         {
+            bromAddr&=0x7fffff;
             bool b1=0,b2=0;
             if (((KOVSWAPNOADDR(orginBromPtr) >> 24) & 0x80 || (KOVSWAPNOADDR(orginBromPtr) >> 16) & 0x80) && bromAddr < 0x0800000)
             {
@@ -286,6 +288,7 @@ void PGMTool::InsertDataIntoListCtrl()
             {
                 bromAddr+=0x800000*3;
             }
+            //qDebug("2:b1=%u,b2=%u",b1,b2);
 
 
             if (((KOVSWAPNOADDR(orginBromPtr) >> 16) & 0xFF) == 0x7F) {
@@ -318,7 +321,8 @@ void PGMTool::InsertDataIntoListCtrl()
         item->setTextAlignment(Qt::AlignLeft | Qt::AlignVCenter);//文本居左
         ui->kPicListControl->setItem(row, 0, item);
 
-        item = new QTableWidgetItem("0x" + QString::number(i, 16).toUpper());
+
+        item = new QTableWidgetItem("0x"+QString::number(i,16).toUpper());
         item->setTextAlignment(Qt::AlignLeft | Qt::AlignVCenter);//文本居左
         ui->kPicListControl->setItem(row, 1, item);
 

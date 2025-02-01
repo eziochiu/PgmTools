@@ -3,7 +3,9 @@
 #include <QFile>
 #include <QImage>
 
-typedef unsigned int        DWORD;
+#include <windows.h>
+
+//typedef unsigned int        DWORD;
 typedef int                 BOOL;
 typedef unsigned char       BYTE;
 typedef unsigned short      WORD;
@@ -15,14 +17,14 @@ typedef unsigned int        *PUINT;
 typedef signed char         INT8, *PINT8;
 typedef signed short        INT16, *PINT16;
 typedef signed int          INT32, *PINT32;
-typedef signed long int     INT64, *PINT64;
+//typedef signed long int     INT64, *PINT64;
 typedef unsigned char       UCHAR, UINT8, *PUINT8;
 typedef unsigned short      UINT16, *PUINT16;
 typedef unsigned int        UINT32, *PUINT32;
-typedef unsigned long int   UINT64, *PUINT64;
+//typedef unsigned long int   UINT64, *PUINT64;
 typedef char CHAR;
 typedef short SHORT;
-typedef unsigned int LONG;
+//typedef unsigned int LONG;
 
 //
 // The following types are guaranteed to be signed and 32 bits wide.

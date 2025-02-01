@@ -1581,7 +1581,7 @@
             </column>
             <column>
              <property name="text">
-              <string>ID</string>
+              <string>ID_16</string>
              </property>
              <property name="font">
               <font>

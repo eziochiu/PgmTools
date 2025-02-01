@@ -61,7 +61,7 @@ protected:
         QPushButton::mouseReleaseEvent(event);
     }
 
-    void enterEvent(QEnterEvent *event) override {
+    void enterEvent(QEnterEvent *event)  {
         m_showBorder = true;
         update();
         QPushButton::enterEvent(event);

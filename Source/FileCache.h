@@ -134,6 +134,7 @@ public:
         uiAdrPicFront = KOVSWAPNOADDR(bromPtr) & 0xFFFFFF;
         uiAdrPicReal = (uiAdrPicFront + uiAdrBase);
 
+        uiAdrPicReal&=0x7fffff;
         if (((KOVSWAPNOADDR(bromPtr) >> 24) & 0x80 ||
              (KOVSWAPNOADDR(bromPtr) >> 16) & 0x80) &&
             uiAdrPicReal < 0x0800000)
@@ -150,8 +151,9 @@ public:
         uiw = (uiwh & 0x7e00) >> 9;
         uiw *= 16;
         uih = uiwh & 0x1ff;
+        //qDebug("b1=%u,b2=%u",b1,b2);
 
-        uiAdrPicReal&=0x007fffff;
+
         if(KOV1==gameType||KOV2==gameType)
         {
             if(1==b1&&0==b2)
@@ -514,11 +516,11 @@ public:
             UINT count = 0;
             for (count = 0; count < imageCount; count++)
             {
-                QString subPath2 = imagePath.left(imagePath.lastIndexOf('\\')),subPath;
+                QString subPath2 = imagePath.left(imagePath.lastIndexOf('/')),subPath;
                 if (!suffix.isEmpty()) {
-                    subPath = QString("%1\\%2%3%4.bmp").arg(subPath2).arg(count, 3, 10, QChar('0')).arg(suffix);
+                    subPath = QString("%1/%2%3%4.bmp").arg(subPath2).arg(count, 3, 10, QChar('0')).arg(suffix);
                 } else {
-                    subPath = QString("%1\\%2.bmp").arg(subPath2).arg(count, 3, 10, QChar('0')); // 计数，宽度为3，填充字符为'0'
+                    subPath = QString("%1/%2.bmp").arg(subPath2).arg(count, 3, 10, QChar('0')); // 计数，宽度为3，填充字符为'0'
                 }
                 qDebug()<<subPath;
                 FILE* fp = fopen(subPath.toLocal8Bit().constData(), "rb");
@@ -886,6 +888,7 @@ public:
 
     struct JoinRom_Structure joinImageToPGM2Roms(GameDisplay game, QString& suffix, QString& m_sSpaceProm, QString& m_sSpaceBrom, QString& m_sSpaceArom, QString& m_sBaseBrom, QString& m_sBaseArom, INT32 imageCount, QString& imagePath, INT progress, QProgressBar* k_processbar = nullptr) {
         UINT nAddB = 0, nAddA = 0;
+        qDebug()<<"p:"<<m_sSpaceProm<<"b:"<<m_sSpaceBrom<<"a:"<<m_sSpaceArom;
         // 检查空白地址是否为奇数
         if (StringToUintab(m_sSpaceProm) & 1)
         {
@@ -1001,19 +1004,21 @@ public:
             {
                 for (int x = 0; x < bmpWidth / 8; x++)
                 {
-                    UINT8 pixelData = 0;
+                    UINT8 pixelData = 0x00;
                     for (int bit = 0; bit < 8; bit++)
                     {
                         UINT32 srcPos = (bmpHeight - 1 - y) * bmpWidth + x * 8 + bit;
                         UINT8 pixelValue = bmpData[0x436 + srcPos];
-                        if (pixelValue != 0x00)
+                        if (pixelValue != 0x00)//非背景色
                         {
-                            pixelData = ((1 << bit) ^ 0xff);
+                            pixelData ^= ((1 << bit) );
                             tempBuffer[validPixelCount] = pixelValue;
                             validPixelCount++;
                         }
                     }
+
                     bromData[StringToUintab(m_sSpaceBrom) + y * bmpWidth / 8 + x + bromOffset] = pixelData;
+                    //qDebug()<<"bad:"<<StringToUintab(m_sSpaceBrom) + y * bmpWidth / 8 + x + bromOffset<<"data:"<<pixelData;
                 }
             }
 
@@ -1035,9 +1040,17 @@ public:
             }
 
             memcpy(&aromData[StringToUintab(m_sSpaceArom) + aromOffset], tempBuffer16Transformed, 2 * halfPixelCount);
+            //qDebug()<<"aad:"<<StringToUintab(m_sSpaceArom) + aromOffset;
 
             UINT32 info[5];
-            info[0] = ((bmpHeight & 0x1ff) << 9) | ((bmpWidth >> 2) & 0xfc);
+            if(PGM2_TYPE1==game.gameType)//kov3
+            {
+                info[0] = ((bmpHeight & 0x1ff) << 9) | ((bmpWidth >> 2) & 0xfc);
+            }
+            else//orleg2 kov2nl
+            {
+                info[0] = ((bmpHeight & 0x0ff) << 10) | ((bmpWidth >> 1) & 0xfe);
+            }
             info[1] = StringToUintab(m_sSpaceBrom) + bromOffset;
             info[1] /= 2;
             info[1] -= StringToUintab(m_sBaseBrom);

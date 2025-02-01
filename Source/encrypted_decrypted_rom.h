@@ -4,6 +4,9 @@
 #include <QDialog>
 #include <QFile>
 
+
+#include "Source/CommonHeader.h"
+
 namespace Ui {
 class encrypted_decrypted_ROM;
 }
@@ -42,6 +45,8 @@ private:
     void findAllFiles(const QString& path, QStringList& filenames);
     QString getPromHex(uint baseAddr, uint length, const QString& fileName);
     qint64 writeFileToMrom(QFile& mromFile, const QString& filePath, int blankAddress);
+    HANDLE haGame;
+    DWORD dwGame;
 };
 
 #endif // ENCRYPTED_DECRYPTED_ROM_H

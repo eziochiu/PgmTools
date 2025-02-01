@@ -547,15 +547,146 @@ void encrypted_decrypted_ROM::on_kOpenSndPathBtn_clicked()
 }
 void encrypted_decrypted_ROM::on_test_JoinPic_clicked()
 {
+    /*
+    //pgm1加图举例
+    GameDisplay gd1;
+    gd1.gameType=KOV1;//
+    gd1.promPath="D:/Documents/PgmToolsNewVersion_/build/release/Roms/kovshp/p.rom";
+    gd1.bromPath="D:/Documents/PgmToolsNewVersion_/build/release/Roms/kovshp/b.rom";
+    gd1.aromPath="D:/Documents/PgmToolsNewVersion_/build/release/Roms/kovshp/a.rom";
+    QString suffix1="",pad1="0x600000",bad1="0x000000",aad1="0x3000000",basebad1="0x0",imgpath1="D:/Documents/PgmToolsNewVersion/build/release/ImageOut/kov3_102/guanyu/000.bmp";
+    INT nCount1=525;
+    struct JoinRom_Structure sjs_pgm=Cache::FileCache::GetInstance().joinImageToRoms(gd1,2,suffix1,pad1,bad1,aad1,basebad1,nCount1,imgpath1,0);
+    QMessageBox::information(this,tr("恭喜"),tr("加图成功!\r\n图片信息地址为:")+sjs_pgm.sPicInfo.toLocal8Bit().constData());
+
+
+    //pgm2加图举例
     GameDisplay gd;
-    gd.gameType=KOV1;
-    gd.promPath="D:\\64G_upan\\16\\mame0257_3\\roms\\kovshp100_jxcf\\p.rom";
-    gd.bromPath="D:\\64G_upan\\16\\mame0257_3\\roms\\kovshp100_jxcf\\b.rom";
-    gd.aromPath="D:\\64G_upan\\16\\mame0257_3\\roms\\kovshp100_jxcf\\a.rom";
-    QString suffix="",pad="0x3e0000",bad="0x2ff0000",aad="0x0",basead="0x0",imgpath="D:\\64G_upan\\16\\112233\\000.bmp";
-    INT nCount=372;
-    struct JoinRom_Structure sjs=Cache::FileCache::GetInstance().joinImageToRoms(gd,2,suffix,pad,bad,aad,basead,nCount,imgpath,0);
-    //struct JoinRom_Structure joinImageToRoms(GameDisplay game, INT32 type, QString& suffix, QString& promAddress, QString& bromAddress, QString& aromAddress, QString& baseAddress, INT32 imageCount, QString& imagePath, INT progress, QProgressBar* k_processbar = nullptr) {
-    QMessageBox::information(this,tr("恭喜"),tr("加图成功!\r\n图片信息地址为:")+sjs.sPicInfo.toLocal8Bit().constData());
+    gd.gameType=PGM2;//
+    gd.promPath="D:/Documents/PgmToolsNewVersion_/build/release/Roms/orl2/orleg2.rom";
+    gd.bromPath="D:/Documents/PgmToolsNewVersion_/build/release/Roms/orl2/ig-a_bm_d.rom";
+    gd.aromPath="D:/Documents/PgmToolsNewVersion_/build/release/Roms/orl2/ig-a_cg_d.rom";
+    QString suffix="",pad="0x700000",bad="0x1800000",aad="0x3000000",basebad="0x0",baseaad="0x0",imgpath="D:/Documents/PgmToolsNewVersion/build/release/ImageOut/kov3_102/guanyu/000.bmp";
+    INT nCount=525;
+    struct JoinRom_Structure sjs_pgm2=Cache::FileCache::GetInstance().joinImageToPGM2Roms(gd,suffix,pad,bad,aad,basebad,baseaad,nCount,imgpath,0);
+    QMessageBox::information(this,tr("恭喜"),tr("加图成功!"));
+    */
+    const UCHAR ucSpecialData[32]={0x47,0x49,0x20,0x53,0x47,0x50,0x20,0x4D,0x4C,0x50,0x54,0x41,0x4F,0x46,0x4D,0x52,0x43,0x20,0x50,0x4F,0x52,0x59,0x47,0x49,0x54,0x48,0x63,0x28,0x20,0x29,0x39,0x31};
+    HANDLE ha=0;
+    haGame=ha;
+
+    DWORD ret;
+
+    HGLOBAL hg;
+
+    UCHAR *puc;
+    UINT *puiWanted;
+
+    UINT uiCount=0,nLostRead=0;
+
+
+    UINT dwSeachPos=0x400000;
+    UINT uiCount_my=0;
+    UINT uikkkk=0;
+    bool bSuccess=0;
+
+    DWORD dw;
+
+    if(ha)
+    {
+        CloseHandle(ha);
+        ha=0;
+    }
+    ha=OpenProcess(PROCESS_ALL_ACCESS,0,4660);
+
+    UINT uiAdr=0;
+    DWORD dw2;
+    ::GetExitCodeProcess(ha,&dw2);
+    if (STILL_ACTIVE!=dw2)
+    {
+        QMessageBox::warning(this,tr(""),tr("请刷新进程!"));
+        return;
+    }
+    MEMORY_BASIC_INFORMATION MBI;
+    {
+        dwSeachPos=0x400000;
+        uiCount_my=0;
+        uikkkk=0;
+        bSuccess=0;
+        do
+        {
+
+            ::VirtualQueryEx(ha,(void*)((DWORD)dwSeachPos),&MBI,sizeof(MBI));
+
+
+            hg=GlobalAlloc(GPTR,MBI.RegionSize);
+            puc=(UCHAR*)hg;
+            puiWanted=(UINT*)hg;
+            bSuccess=ReadProcessMemory
+                (
+                ha,
+                (LPVOID)((DWORD)MBI.BaseAddress),
+                (void*)puc,
+                MBI.RegionSize,&ret
+                );
+            if (0==bSuccess||0>=ret)
+            {
+
+                if(hg)
+                {
+                    GlobalFree(hg);
+                    hg=0;
+                }
+            }
+            else
+            {
+
+                UINT m=(UINT)puc;
+                for ( m=(UINT)puc;m<((UINT)puc+(UINT)MBI.RegionSize);m+=4)
+                {
+                    UCHAR *n=(UCHAR*)m;
+                    bool bSame=1;
+                    for (int xx=0;xx<32;xx++)
+                    {
+                        if (*(UCHAR*)(n+xx)!=ucSpecialData[xx])
+                        {
+                            bSame=false;
+                            break;
+                        }
+                    }
+                    if(bSame)
+                    {
+                        uiAdr=dwSeachPos+m-(UINT)puc-0x200;
+
+
+
+                        uiCount_my++;
+                        uikkkk++;
+                    }
+                }
+
+            }
+            if(hg)
+            {
+                GlobalFree(hg);
+                hg=0;
+            }
+            dwSeachPos+=MBI.RegionSize;
+        }
+        while(dwSeachPos<0x7fff0000);
+
+        if (0==uikkkk)
+        {
+            QMessageBox::warning(this,tr(""),tr("未发现数据!"));
+            return;
+        }
+        QString qshow=QString("%1").arg(uiAdr,8,16);
+        QMessageBox::information(this,tr(""),qshow.toLocal8Bit().constData());
+
+
+
+    }
+
+
     return;
 }
