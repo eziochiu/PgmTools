@@ -1876,6 +1876,9 @@
                <pointsize>8</pointsize>
               </font>
              </property>
+             <property name="textAlignment">
+              <set>AlignLeading|AlignVCenter</set>
+             </property>
             </column>
             <column>
              <property name="text">

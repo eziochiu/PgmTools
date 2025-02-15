@@ -345,7 +345,7 @@ void PGMTool::InsertDataIntoListCtrl()
         ui->kPicListControl->setItem(row, 0, item);
 
 
-        item = new QTableWidgetItem("0x"+QString::number(i,16).toUpper());
+        item = new QTableWidgetItem(QString::number(i,16).toUpper());
         item->setTextAlignment(Qt::AlignLeft | Qt::AlignVCenter);//文本居左
         ui->kPicListControl->setItem(row, 1, item);
 
