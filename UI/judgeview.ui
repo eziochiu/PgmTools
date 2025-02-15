@@ -16,12 +16,22 @@
     <height>500</height>
    </size>
   </property>
+  <property name="font">
+   <font>
+    <family>宋体</family>
+   </font>
+  </property>
   <property name="windowTitle">
    <string>Dialog</string>
   </property>
   <layout class="QVBoxLayout" name="verticalLayout">
    <item>
     <widget class="QWidget" name="widget_2" native="true">
+     <property name="font">
+      <font>
+       <family>宋体</family>
+      </font>
+     </property>
      <layout class="QHBoxLayout" name="horizontalLayout_11">
       <property name="leftMargin">
        <number>0</number>
@@ -43,6 +53,11 @@
           <verstretch>0</verstretch>
          </sizepolicy>
         </property>
+        <property name="font">
+         <font>
+          <family>宋体</family>
+         </font>
+        </property>
         <layout class="QGridLayout" name="gridLayout_7">
          <property name="leftMargin">
           <number>1</number>
@@ -57,7 +72,13 @@
           <number>1</number>
          </property>
          <item row="0" column="0">
-          <widget class="CJudgePicture" name="kImageWidget" native="true"/>
+          <widget class="CJudgePicture" name="kImageWidget" native="true">
+           <property name="font">
+            <font>
+             <family>宋体</family>
+            </font>
+           </property>
+          </widget>
          </item>
         </layout>
        </widget>
@@ -82,6 +103,11 @@
           <height>16777215</height>
          </size>
         </property>
+        <property name="font">
+         <font>
+          <family>宋体</family>
+         </font>
+        </property>
         <layout class="QVBoxLayout" name="verticalLayout_5">
          <property name="leftMargin">
           <number>0</number>
@@ -102,6 +128,11 @@
              <horstretch>0</horstretch>
              <verstretch>0</verstretch>
             </sizepolicy>
+           </property>
+           <property name="font">
+            <font>
+             <family>宋体</family>
+            </font>
            </property>
            <layout class="QGridLayout" name="gridLayout">
             <property name="leftMargin">
@@ -136,6 +167,11 @@
                 <height>60</height>
                </size>
               </property>
+              <property name="font">
+               <font>
+                <family>宋体</family>
+               </font>
+              </property>
               <property name="title">
                <string/>
               </property>
@@ -163,6 +199,11 @@
                    <verstretch>0</verstretch>
                   </sizepolicy>
                  </property>
+                 <property name="font">
+                  <font>
+                   <family>宋体</family>
+                  </font>
+                 </property>
                  <layout class="QVBoxLayout" name="verticalLayout_3">
                   <property name="leftMargin">
                    <number>0</number>
@@ -178,6 +219,11 @@
                   </property>
                   <item>
                    <widget class="QWidget" name="widget_19" native="true">
+                    <property name="font">
+                     <font>
+                      <family>宋体</family>
+                     </font>
+                    </property>
                     <layout class="QHBoxLayout" name="horizontalLayout_6">
                      <property name="leftMargin">
                       <number>0</number>
@@ -211,6 +257,11 @@
                          <height>16777215</height>
                         </size>
                        </property>
+                       <property name="font">
+                        <font>
+                         <family>宋体</family>
+                        </font>
+                       </property>
                        <property name="text">
                         <string>图片编号:</string>
                        </property>
@@ -218,6 +269,11 @@
                      </item>
                      <item>
                       <widget class="CHexEdit" name="k_ImageIdEdit">
+                       <property name="font">
+                        <font>
+                         <family>宋体</family>
+                        </font>
+                       </property>
                        <property name="styleSheet">
                         <string notr="true">text-transform: uppercase;</string>
                        </property>
@@ -234,6 +290,11 @@
                   </item>
                   <item>
                    <widget class="QWidget" name="widget_20" native="true">
+                    <property name="font">
+                     <font>
+                      <family>宋体</family>
+                     </font>
+                    </property>
                     <layout class="QHBoxLayout" name="horizontalLayout_7">
                      <property name="leftMargin">
                       <number>0</number>
@@ -267,6 +328,11 @@
                          <height>16777215</height>
                         </size>
                        </property>
+                       <property name="font">
+                        <font>
+                         <family>宋体</family>
+                        </font>
+                       </property>
                        <property name="text">
                         <string>索引数据:</string>
                        </property>
@@ -274,6 +340,11 @@
                      </item>
                      <item>
                       <widget class="QLineEdit" name="k_IndexDataEdit">
+                       <property name="font">
+                        <font>
+                         <family>宋体</family>
+                        </font>
+                       </property>
                        <property name="styleSheet">
                         <string notr="true">text-transform: uppercase;</string>
                        </property>
@@ -293,6 +364,11 @@
                </item>
                <item>
                 <widget class="QWidget" name="widget_18" native="true">
+                 <property name="font">
+                  <font>
+                   <family>宋体</family>
+                  </font>
+                 </property>
                  <layout class="QVBoxLayout" name="verticalLayout_4">
                   <property name="leftMargin">
                    <number>0</number>
@@ -308,6 +384,11 @@
                   </property>
                   <item>
                    <widget class="QWidget" name="widget_21" native="true">
+                    <property name="font">
+                     <font>
+                      <family>宋体</family>
+                     </font>
+                    </property>
                     <layout class="QHBoxLayout" name="horizontalLayout_8">
                      <property name="leftMargin">
                       <number>0</number>
@@ -341,6 +422,11 @@
                          <height>16777215</height>
                         </size>
                        </property>
+                       <property name="font">
+                        <font>
+                         <family>宋体</family>
+                        </font>
+                       </property>
                        <property name="text">
                         <string>索引地址:</string>
                        </property>
@@ -348,6 +434,11 @@
                      </item>
                      <item>
                       <widget class="QLineEdit" name="k_IndexAddrEdit">
+                       <property name="font">
+                        <font>
+                         <family>宋体</family>
+                        </font>
+                       </property>
                        <property name="styleSheet">
                         <string notr="true">text-transform: uppercase;</string>
                        </property>
@@ -364,6 +455,11 @@
                   </item>
                   <item>
                    <widget class="QWidget" name="widget_22" native="true">
+                    <property name="font">
+                     <font>
+                      <family>宋体</family>
+                     </font>
+                    </property>
                     <layout class="QHBoxLayout" name="horizontalLayout_9">
                      <property name="leftMargin">
                       <number>0</number>
@@ -397,6 +493,11 @@
                          <height>16777215</height>
                         </size>
                        </property>
+                       <property name="font">
+                        <font>
+                         <family>宋体</family>
+                        </font>
+                       </property>
                        <property name="text">
                         <string>数据地址:</string>
                        </property>
@@ -404,6 +505,11 @@
                      </item>
                      <item>
                       <widget class="QLineEdit" name="k_DataAddrEdit">
+                       <property name="font">
+                        <font>
+                         <family>宋体</family>
+                        </font>
+                       </property>
                        <property name="styleSheet">
                         <string notr="true">text-transform: uppercase;</string>
                        </property>
@@ -429,6 +535,11 @@
          </item>
          <item>
           <widget class="QWidget" name="widget_16" native="true">
+           <property name="font">
+            <font>
+             <family>宋体</family>
+            </font>
+           </property>
            <layout class="QGridLayout" name="gridLayout_2">
             <property name="leftMargin">
              <number>0</number>
@@ -444,6 +555,11 @@
             </property>
             <item row="0" column="0">
              <widget class="QGroupBox" name="groupBox_2">
+              <property name="font">
+               <font>
+                <family>宋体</family>
+               </font>
+              </property>
               <property name="title">
                <string>判定数据</string>
               </property>
@@ -465,6 +581,11 @@
                </property>
                <item row="0" column="0">
                 <widget class="QWidget" name="widget_23" native="true">
+                 <property name="font">
+                  <font>
+                   <family>宋体</family>
+                  </font>
+                 </property>
                  <layout class="QVBoxLayout" name="verticalLayout_8">
                   <property name="leftMargin">
                    <number>4</number>
@@ -480,6 +601,11 @@
                   </property>
                   <item>
                    <widget class="QWidget" name="widget_25" native="true">
+                    <property name="font">
+                     <font>
+                      <family>宋体</family>
+                     </font>
+                    </property>
                     <layout class="QHBoxLayout" name="horizontalLayout_12">
                      <property name="leftMargin">
                       <number>0</number>
@@ -495,6 +621,11 @@
                      </property>
                      <item>
                       <widget class="QLabel" name="label_7">
+                       <property name="font">
+                        <font>
+                         <family>宋体</family>
+                        </font>
+                       </property>
                        <property name="text">
                         <string>攻击判定数据:</string>
                        </property>
@@ -507,6 +638,11 @@
                          <horstretch>0</horstretch>
                          <verstretch>0</verstretch>
                         </sizepolicy>
+                       </property>
+                       <property name="font">
+                        <font>
+                         <family>宋体</family>
+                        </font>
                        </property>
                        <property name="text">
                         <string>清除本图</string>
@@ -524,6 +660,11 @@
                          <verstretch>0</verstretch>
                         </sizepolicy>
                        </property>
+                       <property name="font">
+                        <font>
+                         <family>宋体</family>
+                        </font>
+                       </property>
                        <property name="text">
                         <string>清除所有</string>
                        </property>
@@ -537,6 +678,11 @@
                   </item>
                   <item>
                    <widget class="QWidget" name="widget_26" native="true">
+                    <property name="font">
+                     <font>
+                      <family>宋体</family>
+                     </font>
+                    </property>
                     <layout class="QGridLayout" name="gridLayout_3">
                      <property name="leftMargin">
                       <number>0</number>
@@ -552,6 +698,11 @@
                      </property>
                      <item row="0" column="0">
                       <widget class="QTextEdit" name="k_ActTextEdit">
+                       <property name="font">
+                        <font>
+                         <family>宋体</family>
+                        </font>
+                       </property>
                        <property name="styleSheet">
                         <string notr="true">background-color: transparent;
 text-transform: uppercase;</string>
@@ -575,6 +726,11 @@ text-transform: uppercase;</string>
                </item>
                <item row="1" column="0">
                 <widget class="QWidget" name="widget_24" native="true">
+                 <property name="font">
+                  <font>
+                   <family>宋体</family>
+                  </font>
+                 </property>
                  <layout class="QVBoxLayout" name="verticalLayout_6">
                   <property name="leftMargin">
                    <number>4</number>
@@ -590,6 +746,11 @@ text-transform: uppercase;</string>
                   </property>
                   <item>
                    <widget class="QWidget" name="widget_27" native="true">
+                    <property name="font">
+                     <font>
+                      <family>宋体</family>
+                     </font>
+                    </property>
                     <layout class="QGridLayout" name="gridLayout_4">
                      <property name="leftMargin">
                       <number>0</number>
@@ -605,6 +766,11 @@ text-transform: uppercase;</string>
                      </property>
                      <item row="0" column="0">
                       <widget class="QLabel" name="label_8">
+                       <property name="font">
+                        <font>
+                         <family>宋体</family>
+                        </font>
+                       </property>
                        <property name="text">
                         <string>受击判定数据:</string>
                        </property>
@@ -615,6 +781,11 @@ text-transform: uppercase;</string>
                   </item>
                   <item>
                    <widget class="QWidget" name="widget_28" native="true">
+                    <property name="font">
+                     <font>
+                      <family>宋体</family>
+                     </font>
+                    </property>
                     <layout class="QGridLayout" name="gridLayout_5">
                      <property name="leftMargin">
                       <number>0</number>
@@ -630,6 +801,11 @@ text-transform: uppercase;</string>
                      </property>
                      <item row="0" column="0">
                       <widget class="QTextEdit" name="k_DefTextEdit">
+                       <property name="font">
+                        <font>
+                         <family>宋体</family>
+                        </font>
+                       </property>
                        <property name="styleSheet">
                         <string notr="true">background-color: transparent;
 text-transform: uppercase;</string>
@@ -671,6 +847,11 @@ text-transform: uppercase;</string>
        <verstretch>0</verstretch>
       </sizepolicy>
      </property>
+     <property name="font">
+      <font>
+       <family>宋体</family>
+      </font>
+     </property>
      <layout class="QHBoxLayout" name="horizontalLayout_5">
       <property name="spacing">
        <number>0</number>
@@ -694,6 +875,11 @@ text-transform: uppercase;</string>
           <horstretch>0</horstretch>
           <verstretch>0</verstretch>
          </sizepolicy>
+        </property>
+        <property name="font">
+         <font>
+          <family>宋体</family>
+         </font>
         </property>
         <layout class="QHBoxLayout" name="horizontalLayout">
          <property name="spacing">
@@ -719,6 +905,11 @@ text-transform: uppercase;</string>
              <verstretch>0</verstretch>
             </sizepolicy>
            </property>
+           <property name="font">
+            <font>
+             <family>宋体</family>
+            </font>
+           </property>
            <property name="text">
             <string>1倍</string>
            </property>
@@ -738,6 +929,11 @@ text-transform: uppercase;</string>
              <verstretch>0</verstretch>
             </sizepolicy>
            </property>
+           <property name="font">
+            <font>
+             <family>宋体</family>
+            </font>
+           </property>
            <property name="text">
             <string>2倍</string>
            </property>
@@ -753,6 +949,11 @@ text-transform: uppercase;</string>
              <horstretch>0</horstretch>
              <verstretch>0</verstretch>
             </sizepolicy>
+           </property>
+           <property name="font">
+            <font>
+             <family>宋体</family>
+            </font>
            </property>
            <property name="text">
             <string>3倍</string>
@@ -770,6 +971,11 @@ text-transform: uppercase;</string>
              <verstretch>0</verstretch>
             </sizepolicy>
            </property>
+           <property name="font">
+            <font>
+             <family>宋体</family>
+            </font>
+           </property>
            <property name="text">
             <string>4倍</string>
            </property>
@@ -783,6 +989,11 @@ text-transform: uppercase;</string>
       </item>
       <item>
        <widget class="QWidget" name="widget_4" native="true">
+        <property name="font">
+         <font>
+          <family>宋体</family>
+         </font>
+        </property>
         <layout class="QVBoxLayout" name="verticalLayout_2">
          <property name="spacing">
           <number>2</number>
@@ -801,6 +1012,11 @@ text-transform: uppercase;</string>
          </property>
          <item>
           <widget class="QWidget" name="widget_6" native="true">
+           <property name="font">
+            <font>
+             <family>宋体</family>
+            </font>
+           </property>
            <layout class="QHBoxLayout" name="horizontalLayout_3">
             <property name="spacing">
              <number>4</number>
@@ -825,6 +1041,11 @@ text-transform: uppercase;</string>
                 <verstretch>0</verstretch>
                </sizepolicy>
               </property>
+              <property name="font">
+               <font>
+                <family>宋体</family>
+               </font>
+              </property>
               <property name="text">
                <string>增加攻击框</string>
               </property>
@@ -840,6 +1061,11 @@ text-transform: uppercase;</string>
                 <horstretch>0</horstretch>
                 <verstretch>0</verstretch>
                </sizepolicy>
+              </property>
+              <property name="font">
+               <font>
+                <family>宋体</family>
+               </font>
               </property>
               <property name="text">
                <string>攻击框颜色:</string>
@@ -866,16 +1092,32 @@ text-transform: uppercase;</string>
                 <height>24</height>
                </size>
               </property>
+              <property name="font">
+               <font>
+                <family>宋体</family>
+               </font>
+              </property>
              </widget>
             </item>
             <item>
-             <widget class="QWidget" name="widget_10" native="true"/>
+             <widget class="QWidget" name="widget_10" native="true">
+              <property name="font">
+               <font>
+                <family>宋体</family>
+               </font>
+              </property>
+             </widget>
             </item>
            </layout>
           </widget>
          </item>
          <item>
           <widget class="QWidget" name="widget_7" native="true">
+           <property name="font">
+            <font>
+             <family>宋体</family>
+            </font>
+           </property>
            <layout class="QHBoxLayout" name="horizontalLayout_4">
             <property name="spacing">
              <number>4</number>
@@ -900,6 +1142,11 @@ text-transform: uppercase;</string>
                 <verstretch>0</verstretch>
                </sizepolicy>
               </property>
+              <property name="font">
+               <font>
+                <family>宋体</family>
+               </font>
+              </property>
               <property name="text">
                <string>增加受击框</string>
               </property>
@@ -915,6 +1162,11 @@ text-transform: uppercase;</string>
                 <horstretch>0</horstretch>
                 <verstretch>0</verstretch>
                </sizepolicy>
+              </property>
+              <property name="font">
+               <font>
+                <family>宋体</family>
+               </font>
               </property>
               <property name="text">
                <string>受击框颜色:</string>
@@ -941,10 +1193,21 @@ text-transform: uppercase;</string>
                 <height>24</height>
                </size>
               </property>
+              <property name="font">
+               <font>
+                <family>宋体</family>
+               </font>
+              </property>
              </widget>
             </item>
             <item>
-             <widget class="QWidget" name="widget_12" native="true"/>
+             <widget class="QWidget" name="widget_12" native="true">
+              <property name="font">
+               <font>
+                <family>宋体</family>
+               </font>
+              </property>
+             </widget>
             </item>
            </layout>
           </widget>
@@ -953,7 +1216,13 @@ text-transform: uppercase;</string>
        </widget>
       </item>
       <item>
-       <widget class="QWidget" name="widget_8" native="true"/>
+       <widget class="QWidget" name="widget_8" native="true">
+        <property name="font">
+         <font>
+          <family>宋体</family>
+         </font>
+        </property>
+       </widget>
       </item>
       <item>
        <widget class="QWidget" name="widget_5" native="true">
@@ -962,6 +1231,11 @@ text-transform: uppercase;</string>
           <horstretch>0</horstretch>
           <verstretch>0</verstretch>
          </sizepolicy>
+        </property>
+        <property name="font">
+         <font>
+          <family>宋体</family>
+         </font>
         </property>
         <layout class="QVBoxLayout" name="verticalLayout_7">
          <property name="leftMargin">
@@ -984,6 +1258,11 @@ text-transform: uppercase;</string>
              <verstretch>0</verstretch>
             </sizepolicy>
            </property>
+           <property name="font">
+            <font>
+             <family>宋体</family>
+            </font>
+           </property>
            <property name="text">
             <string>导出</string>
            </property>
@@ -999,6 +1278,11 @@ text-transform: uppercase;</string>
              <horstretch>0</horstretch>
              <verstretch>0</verstretch>
             </sizepolicy>
+           </property>
+           <property name="font">
+            <font>
+             <family>宋体</family>
+            </font>
            </property>
            <property name="text">
             <string>恢复</string>
@@ -1018,10 +1302,9 @@ text-transform: uppercase;</string>
  </widget>
  <customwidgets>
   <customwidget>
-   <class>ImageWidget</class>
-   <extends>QWidget</extends>
-   <header location="global">Source/imagewidget.h</header>
-   <container>1</container>
+   <class>CHexEdit</class>
+   <extends>QLineEdit</extends>
+   <header location="global">Source/chexedit.h</header>
   </customwidget>
   <customwidget>
    <class>ColorPickerCtrl</class>
@@ -1030,9 +1313,10 @@ text-transform: uppercase;</string>
    <container>1</container>
   </customwidget>
   <customwidget>
-   <class>CHexEdit</class>
-   <extends>QLineEdit</extends>
-   <header location="global">Source/chexedit.h</header>
+   <class>ImageWidget</class>
+   <extends>QWidget</extends>
+   <header location="global">Source/imagewidget.h</header>
+   <container>1</container>
   </customwidget>
   <customwidget>
    <class>CJudgePicture</class>

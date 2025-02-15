@@ -18,6 +18,7 @@
   </property>
   <property name="font">
    <font>
+    <family>宋体</family>
     <pointsize>10</pointsize>
    </font>
   </property>
@@ -88,6 +89,12 @@
               <verstretch>0</verstretch>
              </sizepolicy>
             </property>
+            <property name="font">
+             <font>
+              <family>宋体</family>
+              <pointsize>10</pointsize>
+             </font>
+            </property>
             <property name="text">
              <string>游戏选择:</string>
             </property>
@@ -103,6 +110,12 @@
               <horstretch>0</horstretch>
               <verstretch>0</verstretch>
              </sizepolicy>
+            </property>
+            <property name="font">
+             <font>
+              <family>宋体</family>
+              <pointsize>10</pointsize>
+             </font>
             </property>
             <property name="text">
              <string>人物选择：</string>
@@ -159,6 +172,12 @@
                  <verstretch>0</verstretch>
                 </sizepolicy>
                </property>
+               <property name="font">
+                <font>
+                 <family>宋体</family>
+                 <pointsize>10</pointsize>
+                </font>
+               </property>
                <property name="text">
                 <string>人物地址：</string>
                </property>
@@ -168,6 +187,7 @@
               <widget class="QLineEdit" name="k_picAddrEdit">
                <property name="font">
                 <font>
+                 <family>宋体</family>
                  <pointsize>8</pointsize>
                 </font>
                </property>
@@ -205,6 +225,12 @@
                  <verstretch>0</verstretch>
                 </sizepolicy>
                </property>
+               <property name="font">
+                <font>
+                 <family>宋体</family>
+                 <pointsize>10</pointsize>
+                </font>
+               </property>
                <property name="text">
                 <string>色盘地址：</string>
                </property>
@@ -214,6 +240,7 @@
               <widget class="QLineEdit" name="k_palAddrEdit">
                <property name="font">
                 <font>
+                 <family>宋体</family>
                  <pointsize>8</pointsize>
                 </font>
                </property>
@@ -281,6 +308,12 @@
                  <verstretch>0</verstretch>
                 </sizepolicy>
                </property>
+               <property name="font">
+                <font>
+                 <family>宋体</family>
+                 <pointsize>10</pointsize>
+                </font>
+               </property>
                <property name="text">
                 <string>人物信息</string>
                </property>
@@ -306,6 +339,12 @@
              </property>
              <item row="0" column="0">
               <widget class="QPushButton" name="pushButton_16">
+               <property name="font">
+                <font>
+                 <family>宋体</family>
+                 <pointsize>10</pointsize>
+                </font>
+               </property>
                <property name="text">
                 <string>动作信息</string>
                </property>
@@ -376,6 +415,12 @@
                 </property>
                 <item row="0" column="0">
                  <widget class="QLabel" name="label_13">
+                  <property name="font">
+                   <font>
+                    <family>宋体</family>
+                    <pointsize>10</pointsize>
+                   </font>
+                  </property>
                   <property name="text">
                    <string>根据地址导出色盘：</string>
                   </property>
@@ -409,6 +454,7 @@
                  <widget class="CHexEdit" name="m_dumpPalEdit">
                   <property name="font">
                    <font>
+                    <family>宋体</family>
                     <pointsize>8</pointsize>
                    </font>
                   </property>
@@ -436,6 +482,12 @@
                     <width>40</width>
                     <height>16777215</height>
                    </size>
+                  </property>
+                  <property name="font">
+                   <font>
+                    <family>宋体</family>
+                    <pointsize>10</pointsize>
+                   </font>
                   </property>
                   <property name="text">
                    <string>→</string>
@@ -477,6 +529,12 @@
                  <verstretch>0</verstretch>
                 </sizepolicy>
                </property>
+               <property name="font">
+                <font>
+                 <family>宋体</family>
+                 <pointsize>10</pointsize>
+                </font>
+               </property>
                <property name="text">
                 <string>F015地址查看：</string>
                </property>
@@ -507,6 +565,7 @@
                  <widget class="CHexEdit" name="kF015LookBtn">
                   <property name="font">
                    <font>
+                    <family>宋体</family>
                     <pointsize>8</pointsize>
                    </font>
                   </property>
@@ -534,6 +593,12 @@
                     <width>40</width>
                     <height>16777215</height>
                    </size>
+                  </property>
+                  <property name="font">
+                   <font>
+                    <family>宋体</family>
+                    <pointsize>10</pointsize>
+                   </font>
                   </property>
                   <property name="text">
                    <string>→</string>
@@ -575,6 +640,12 @@
                  <verstretch>0</verstretch>
                 </sizepolicy>
                </property>
+               <property name="font">
+                <font>
+                 <family>宋体</family>
+                 <pointsize>10</pointsize>
+                </font>
+               </property>
                <property name="text">
                 <string>图片组查看：</string>
                </property>
@@ -599,6 +670,7 @@
                  <widget class="CHexEdit" name="kImageLookEdit">
                   <property name="font">
                    <font>
+                    <family>宋体</family>
                     <pointsize>8</pointsize>
                    </font>
                   </property>
@@ -626,6 +698,12 @@
                     <width>40</width>
                     <height>16777215</height>
                    </size>
+                  </property>
+                  <property name="font">
+                   <font>
+                    <family>宋体</family>
+                    <pointsize>10</pointsize>
+                   </font>
                   </property>
                   <property name="text">
                    <string>→</string>
@@ -669,6 +747,7 @@
                </property>
                <property name="font">
                 <font>
+                 <family>宋体</family>
                  <pointsize>10</pointsize>
                 </font>
                </property>
@@ -696,6 +775,7 @@
                  <widget class="QLineEdit" name="RoroLinEdit">
                   <property name="font">
                    <font>
+                    <family>宋体</family>
                     <pointsize>8</pointsize>
                    </font>
                   </property>
@@ -720,6 +800,7 @@
                   </property>
                   <property name="font">
                    <font>
+                    <family>宋体</family>
                     <pointsize>10</pointsize>
                    </font>
                   </property>
@@ -757,6 +838,12 @@
              </property>
              <item row="0" column="0">
               <widget class="QPushButton" name="kAddImageBtuuon">
+               <property name="font">
+                <font>
+                 <family>宋体</family>
+                 <pointsize>10</pointsize>
+                </font>
+               </property>
                <property name="text">
                 <string>为此游戏加图</string>
                </property>
@@ -826,6 +913,12 @@
            <width>16777215</width>
            <height>30</height>
           </size>
+         </property>
+         <property name="font">
+          <font>
+           <family>宋体</family>
+           <pointsize>10</pointsize>
+          </font>
          </property>
          <property name="text">
           <string>色盘数据:</string>
@@ -932,6 +1025,7 @@
            <widget class="QRadioButton" name="kPAL">
             <property name="font">
              <font>
+              <family>宋体</family>
               <pointsize>9</pointsize>
              </font>
             </property>
@@ -950,6 +1044,7 @@
            <widget class="QRadioButton" name="kACT">
             <property name="font">
              <font>
+              <family>宋体</family>
               <pointsize>9</pointsize>
              </font>
             </property>
@@ -965,6 +1060,7 @@
            <widget class="QRadioButton" name="kBIN">
             <property name="font">
              <font>
+              <family>宋体</family>
               <pointsize>9</pointsize>
              </font>
             </property>
@@ -998,6 +1094,7 @@
             </property>
             <property name="font">
              <font>
+              <family>宋体</family>
               <pointsize>9</pointsize>
              </font>
             </property>
@@ -1031,6 +1128,7 @@
             </property>
             <property name="font">
              <font>
+              <family>宋体</family>
               <pointsize>9</pointsize>
              </font>
             </property>
@@ -1068,6 +1166,12 @@
              </property>
              <item>
               <widget class="QLabel" name="label_6">
+               <property name="font">
+                <font>
+                 <family>宋体</family>
+                 <pointsize>10</pointsize>
+                </font>
+               </property>
                <property name="text">
                 <string>背景色:</string>
                </property>
@@ -1150,6 +1254,7 @@
            <widget class="QPushButton" name="pushButton_7">
             <property name="font">
              <font>
+              <family>宋体</family>
               <pointsize>9</pointsize>
              </font>
             </property>
@@ -1174,6 +1279,7 @@
             </property>
             <property name="font">
              <font>
+              <family>宋体</family>
               <pointsize>9</pointsize>
              </font>
             </property>
@@ -1186,6 +1292,7 @@
            <widget class="QPushButton" name="pushButton_6">
             <property name="font">
              <font>
+              <family>宋体</family>
               <pointsize>9</pointsize>
              </font>
             </property>
@@ -1216,6 +1323,7 @@
             </property>
             <property name="font">
              <font>
+              <family>宋体</family>
               <pointsize>9</pointsize>
              </font>
             </property>
@@ -1226,6 +1334,12 @@
           </item>
           <item>
            <widget class="QPushButton" name="pushButton_4">
+            <property name="font">
+             <font>
+              <family>宋体</family>
+              <pointsize>10</pointsize>
+             </font>
+            </property>
             <property name="text">
              <string>刷新色盘</string>
             </property>
@@ -1278,6 +1392,12 @@
               <horstretch>0</horstretch>
               <verstretch>0</verstretch>
              </sizepolicy>
+            </property>
+            <property name="font">
+             <font>
+              <family>宋体</family>
+              <pointsize>10</pointsize>
+             </font>
             </property>
             <property name="text">
              <string>HEX数据:</string>
@@ -1379,6 +1499,12 @@
                           <height>0</height>
                          </size>
                         </property>
+                        <property name="font">
+                         <font>
+                          <family>宋体</family>
+                          <pointsize>10</pointsize>
+                         </font>
+                        </property>
                         <property name="text">
                          <string>地址:</string>
                         </property>
@@ -1391,6 +1517,12 @@
                           <horstretch>0</horstretch>
                           <verstretch>0</verstretch>
                          </sizepolicy>
+                        </property>
+                        <property name="font">
+                         <font>
+                          <family>宋体</family>
+                          <pointsize>9</pointsize>
+                         </font>
                         </property>
                         <property name="styleSheet">
                          <string notr="true">text-transform: uppercase;</string>
@@ -1429,6 +1561,12 @@
                           <verstretch>0</verstretch>
                          </sizepolicy>
                         </property>
+                        <property name="font">
+                         <font>
+                          <family>宋体</family>
+                          <pointsize>10</pointsize>
+                         </font>
+                        </property>
                         <property name="text">
                          <string>长度:</string>
                         </property>
@@ -1442,8 +1580,17 @@
                           <verstretch>0</verstretch>
                          </sizepolicy>
                         </property>
+                        <property name="font">
+                         <font>
+                          <family>宋体</family>
+                          <pointsize>9</pointsize>
+                         </font>
+                        </property>
                         <property name="styleSheet">
                          <string notr="true">text-transform: uppercase;</string>
+                        </property>
+                        <property name="text">
+                         <string>400</string>
                         </property>
                        </widget>
                       </item>
@@ -1467,6 +1614,12 @@
                          </property>
                          <item row="0" column="0">
                           <widget class="QLabel" name="label_10">
+                           <property name="font">
+                            <font>
+                             <family>宋体</family>
+                             <pointsize>10</pointsize>
+                            </font>
+                           </property>
                            <property name="text">
                             <string>(16进制)</string>
                            </property>
@@ -1531,6 +1684,12 @@
                           <verstretch>0</verstretch>
                          </sizepolicy>
                         </property>
+                        <property name="font">
+                         <font>
+                          <family>宋体</family>
+                          <pointsize>10</pointsize>
+                         </font>
+                        </property>
                         <property name="text">
                          <string>字节反转</string>
                         </property>
@@ -1561,6 +1720,7 @@
                        <widget class="QPushButton" name="pushButton_10">
                         <property name="font">
                          <font>
+                          <family>宋体</family>
                           <pointsize>9</pointsize>
                          </font>
                         </property>
@@ -1573,6 +1733,7 @@
                        <widget class="QPushButton" name="pushButton_11">
                         <property name="font">
                          <font>
+                          <family>宋体</family>
                           <pointsize>9</pointsize>
                          </font>
                         </property>
@@ -1631,6 +1792,12 @@
           </property>
           <item row="0" column="0">
            <widget class="QTableWidget" name="kPicListControl">
+            <property name="font">
+             <font>
+              <family>宋体</family>
+              <pointsize>9</pointsize>
+             </font>
+            </property>
             <property name="focusPolicy">
              <enum>Qt::NoFocus</enum>
             </property>
@@ -1691,6 +1858,7 @@
              </property>
              <property name="font">
               <font>
+               <family>宋体</family>
                <pointsize>8</pointsize>
               </font>
              </property>
@@ -1704,6 +1872,7 @@
              </property>
              <property name="font">
               <font>
+               <family>宋体</family>
                <pointsize>8</pointsize>
               </font>
              </property>
@@ -1714,6 +1883,7 @@
              </property>
              <property name="font">
               <font>
+               <family>宋体</family>
                <pointsize>8</pointsize>
               </font>
              </property>
@@ -1724,6 +1894,7 @@
              </property>
              <property name="font">
               <font>
+               <family>宋体</family>
                <pointsize>8</pointsize>
               </font>
              </property>
@@ -1734,6 +1905,7 @@
              </property>
              <property name="font">
               <font>
+               <family>宋体</family>
                <pointsize>8</pointsize>
               </font>
              </property>
@@ -1744,6 +1916,7 @@
              </property>
              <property name="font">
               <font>
+               <family>宋体</family>
                <pointsize>8</pointsize>
               </font>
              </property>
@@ -1754,6 +1927,7 @@
              </property>
              <property name="font">
               <font>
+               <family>宋体</family>
                <pointsize>8</pointsize>
               </font>
              </property>
@@ -1815,6 +1989,7 @@
             </property>
             <property name="font">
              <font>
+              <family>宋体</family>
               <pointsize>9</pointsize>
              </font>
             </property>
@@ -1845,6 +2020,7 @@
             </property>
             <property name="font">
              <font>
+              <family>宋体</family>
               <pointsize>9</pointsize>
              </font>
             </property>
@@ -1869,6 +2045,7 @@
             </property>
             <property name="font">
              <font>
+              <family>宋体</family>
               <pointsize>9</pointsize>
              </font>
             </property>
@@ -1893,6 +2070,7 @@
             </property>
             <property name="font">
              <font>
+              <family>宋体</family>
               <pointsize>9</pointsize>
              </font>
             </property>
@@ -1942,6 +2120,12 @@
            <verstretch>0</verstretch>
           </sizepolicy>
          </property>
+         <property name="font">
+          <font>
+           <family>宋体</family>
+           <pointsize>10</pointsize>
+          </font>
+         </property>
          <property name="text">
           <string>备注1：PGM1的OBJ查看格式为(OBJ地址)，PGM2的OBJ查看格式为(OBJ地址,色盘地址)</string>
          </property>
@@ -1954,6 +2138,12 @@
            <horstretch>0</horstretch>
            <verstretch>0</verstretch>
           </sizepolicy>
+         </property>
+         <property name="font">
+          <font>
+           <family>宋体</family>
+           <pointsize>10</pointsize>
+          </font>
          </property>
          <property name="text">
           <string>备注2：PGM1图片组查看格式为(图片组地址,基址)，PGM2图片组查看格式为(图片组地址,B基址,A基址,色盘地址)</string>
@@ -1971,7 +2161,7 @@
      <x>0</x>
      <y>0</y>
      <width>900</width>
-     <height>19</height>
+     <height>16</height>
     </rect>
    </property>
    <widget class="QMenu" name="menu">

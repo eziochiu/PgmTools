@@ -28,6 +28,11 @@
     <height>220</height>
    </size>
   </property>
+  <property name="font">
+   <font>
+    <family>宋体</family>
+   </font>
+  </property>
   <property name="windowTitle">
    <string>Dialog</string>
   </property>
@@ -46,6 +51,11 @@
    </property>
    <item row="0" column="0">
     <widget class="QGroupBox" name="groupBox">
+     <property name="font">
+      <font>
+       <family>宋体</family>
+      </font>
+     </property>
      <property name="mouseTracking">
       <bool>false</bool>
      </property>
@@ -67,6 +77,11 @@
       </property>
       <item>
        <widget class="QWidget" name="widget_8" native="true">
+        <property name="font">
+         <font>
+          <family>宋体</family>
+         </font>
+        </property>
         <property name="mouseTracking">
          <bool>false</bool>
         </property>
@@ -85,6 +100,11 @@
          </property>
          <item>
           <widget class="QWidget" name="widget_6" native="true">
+           <property name="font">
+            <font>
+             <family>宋体</family>
+            </font>
+           </property>
            <property name="mouseTracking">
             <bool>false</bool>
            </property>
@@ -106,6 +126,11 @@
             </property>
             <item row="0" column="0">
              <widget class="QWidget" name="widget" native="true">
+              <property name="font">
+               <font>
+                <family>宋体</family>
+               </font>
+              </property>
               <property name="mouseTracking">
                <bool>false</bool>
               </property>
@@ -129,6 +154,11 @@
                    <horstretch>0</horstretch>
                    <verstretch>0</verstretch>
                   </sizepolicy>
+                 </property>
+                 <property name="font">
+                  <font>
+                   <family>宋体</family>
+                  </font>
                  </property>
                  <property name="mouseTracking">
                   <bool>false</bool>
@@ -158,6 +188,11 @@
                    <height>16777215</height>
                   </size>
                  </property>
+                 <property name="font">
+                  <font>
+                   <family>宋体</family>
+                  </font>
+                 </property>
                  <property name="mouseTracking">
                   <bool>false</bool>
                  </property>
@@ -171,6 +206,11 @@
             </item>
             <item row="1" column="0">
              <widget class="QWidget" name="widget_2" native="true">
+              <property name="font">
+               <font>
+                <family>宋体</family>
+               </font>
+              </property>
               <property name="mouseTracking">
                <bool>false</bool>
               </property>
@@ -194,6 +234,11 @@
                    <horstretch>0</horstretch>
                    <verstretch>0</verstretch>
                   </sizepolicy>
+                 </property>
+                 <property name="font">
+                  <font>
+                   <family>宋体</family>
+                  </font>
                  </property>
                  <property name="mouseTracking">
                   <bool>false</bool>
@@ -223,6 +268,11 @@
                    <height>16777215</height>
                   </size>
                  </property>
+                 <property name="font">
+                  <font>
+                   <family>宋体</family>
+                  </font>
+                 </property>
                  <property name="mouseTracking">
                   <bool>false</bool>
                  </property>
@@ -236,6 +286,11 @@
             </item>
             <item row="2" column="0">
              <widget class="QWidget" name="widget_3" native="true">
+              <property name="font">
+               <font>
+                <family>宋体</family>
+               </font>
+              </property>
               <property name="mouseTracking">
                <bool>false</bool>
               </property>
@@ -259,6 +314,11 @@
                    <horstretch>0</horstretch>
                    <verstretch>0</verstretch>
                   </sizepolicy>
+                 </property>
+                 <property name="font">
+                  <font>
+                   <family>宋体</family>
+                  </font>
                  </property>
                  <property name="mouseTracking">
                   <bool>false</bool>
@@ -288,6 +348,11 @@
                    <height>16777215</height>
                   </size>
                  </property>
+                 <property name="font">
+                  <font>
+                   <family>宋体</family>
+                  </font>
+                 </property>
                  <property name="mouseTracking">
                   <bool>false</bool>
                  </property>
@@ -301,6 +366,11 @@
             </item>
             <item row="3" column="0">
              <widget class="QWidget" name="widget_4" native="true">
+              <property name="font">
+               <font>
+                <family>宋体</family>
+               </font>
+              </property>
               <property name="mouseTracking">
                <bool>false</bool>
               </property>
@@ -324,6 +394,11 @@
                    <horstretch>0</horstretch>
                    <verstretch>0</verstretch>
                   </sizepolicy>
+                 </property>
+                 <property name="font">
+                  <font>
+                   <family>宋体</family>
+                  </font>
                  </property>
                  <property name="mouseTracking">
                   <bool>false</bool>
@@ -353,6 +428,11 @@
                    <height>16777215</height>
                   </size>
                  </property>
+                 <property name="font">
+                  <font>
+                   <family>宋体</family>
+                  </font>
+                 </property>
                  <property name="mouseTracking">
                   <bool>false</bool>
                  </property>
@@ -366,6 +446,11 @@
             </item>
             <item row="4" column="0">
              <widget class="QWidget" name="widget_5" native="true">
+              <property name="font">
+               <font>
+                <family>宋体</family>
+               </font>
+              </property>
               <property name="mouseTracking">
                <bool>false</bool>
               </property>
@@ -389,6 +474,11 @@
                    <horstretch>0</horstretch>
                    <verstretch>0</verstretch>
                   </sizepolicy>
+                 </property>
+                 <property name="font">
+                  <font>
+                   <family>宋体</family>
+                  </font>
                  </property>
                  <property name="mouseTracking">
                   <bool>false</bool>
@@ -418,6 +508,11 @@
                    <height>16777215</height>
                   </size>
                  </property>
+                 <property name="font">
+                  <font>
+                   <family>宋体</family>
+                  </font>
+                 </property>
                  <property name="mouseTracking">
                   <bool>false</bool>
                  </property>
@@ -434,6 +529,11 @@
          </item>
          <item>
           <widget class="QWidget" name="widget_10" native="true">
+           <property name="font">
+            <font>
+             <family>宋体</family>
+            </font>
+           </property>
            <property name="mouseTracking">
             <bool>false</bool>
            </property>
@@ -452,6 +552,11 @@
             </property>
             <item>
              <widget class="QWidget" name="widget_13" native="true">
+              <property name="font">
+               <font>
+                <family>宋体</family>
+               </font>
+              </property>
               <property name="mouseTracking">
                <bool>false</bool>
               </property>
@@ -470,6 +575,11 @@
                </property>
                <item>
                 <widget class="QWidget" name="widget_7" native="true">
+                 <property name="font">
+                  <font>
+                   <family>宋体</family>
+                  </font>
+                 </property>
                  <property name="mouseTracking">
                   <bool>false</bool>
                  </property>
@@ -493,6 +603,11 @@
                       <horstretch>0</horstretch>
                       <verstretch>0</verstretch>
                      </sizepolicy>
+                    </property>
+                    <property name="font">
+                     <font>
+                      <family>宋体</family>
+                     </font>
                     </property>
                     <property name="mouseTracking">
                      <bool>false</bool>
@@ -522,6 +637,11 @@
                       <height>16777215</height>
                      </size>
                     </property>
+                    <property name="font">
+                     <font>
+                      <family>宋体</family>
+                     </font>
+                    </property>
                     <property name="mouseTracking">
                      <bool>false</bool>
                     </property>
@@ -535,6 +655,11 @@
                </item>
                <item>
                 <widget class="QWidget" name="widget_11" native="true">
+                 <property name="font">
+                  <font>
+                   <family>宋体</family>
+                  </font>
+                 </property>
                  <property name="mouseTracking">
                   <bool>false</bool>
                  </property>
@@ -558,6 +683,11 @@
                       <horstretch>0</horstretch>
                       <verstretch>0</verstretch>
                      </sizepolicy>
+                    </property>
+                    <property name="font">
+                     <font>
+                      <family>宋体</family>
+                     </font>
                     </property>
                     <property name="mouseTracking">
                      <bool>false</bool>
@@ -587,6 +717,11 @@
                       <height>16777215</height>
                      </size>
                     </property>
+                    <property name="font">
+                     <font>
+                      <family>宋体</family>
+                     </font>
+                    </property>
                     <property name="mouseTracking">
                      <bool>false</bool>
                     </property>
@@ -606,6 +741,11 @@
             </item>
             <item>
              <widget class="QWidget" name="widget_12" native="true">
+              <property name="font">
+               <font>
+                <family>宋体</family>
+               </font>
+              </property>
               <property name="mouseTracking">
                <bool>false</bool>
               </property>
@@ -624,6 +764,11 @@
                </property>
                <item>
                 <widget class="QWidget" name="widget_16" native="true">
+                 <property name="font">
+                  <font>
+                   <family>宋体</family>
+                  </font>
+                 </property>
                  <property name="mouseTracking">
                   <bool>false</bool>
                  </property>
@@ -642,6 +787,11 @@
                   </property>
                   <item>
                    <widget class="QRadioButton" name="type1Button">
+                    <property name="font">
+                     <font>
+                      <family>宋体</family>
+                     </font>
+                    </property>
                     <property name="mouseTracking">
                      <bool>false</bool>
                     </property>
@@ -664,6 +814,11 @@
                     <property name="enabled">
                      <bool>false</bool>
                     </property>
+                    <property name="font">
+                     <font>
+                      <family>宋体</family>
+                     </font>
+                    </property>
                     <property name="mouseTracking">
                      <bool>false</bool>
                     </property>
@@ -682,6 +837,11 @@
                    <widget class="QRadioButton" name="type3Button">
                     <property name="enabled">
                      <bool>false</bool>
+                    </property>
+                    <property name="font">
+                     <font>
+                      <family>宋体</family>
+                     </font>
                     </property>
                     <property name="mouseTracking">
                      <bool>false</bool>
@@ -702,6 +862,11 @@
                </item>
                <item>
                 <widget class="QWidget" name="widget_17" native="true">
+                 <property name="font">
+                  <font>
+                   <family>宋体</family>
+                  </font>
+                 </property>
                  <property name="mouseTracking">
                   <bool>false</bool>
                  </property>
@@ -718,6 +883,11 @@
       </item>
       <item>
        <widget class="QWidget" name="widget_9" native="true">
+        <property name="font">
+         <font>
+          <family>宋体</family>
+         </font>
+        </property>
         <property name="mouseTracking">
          <bool>false</bool>
         </property>
@@ -741,6 +911,11 @@
              <horstretch>0</horstretch>
              <verstretch>0</verstretch>
             </sizepolicy>
+           </property>
+           <property name="font">
+            <font>
+             <family>宋体</family>
+            </font>
            </property>
            <property name="mouseTracking">
             <bool>false</bool>
@@ -766,6 +941,11 @@
                 <verstretch>0</verstretch>
                </sizepolicy>
               </property>
+              <property name="font">
+               <font>
+                <family>宋体</family>
+               </font>
+              </property>
               <property name="mouseTracking">
                <bool>false</bool>
               </property>
@@ -776,6 +956,11 @@
             </item>
             <item>
              <widget class="DragDropLineEdit" name="ImagePathEdit">
+              <property name="font">
+               <font>
+                <family>宋体</family>
+               </font>
+              </property>
               <property name="mouseTracking">
                <bool>false</bool>
               </property>
@@ -795,6 +980,11 @@
                 <verstretch>0</verstretch>
                </sizepolicy>
               </property>
+              <property name="font">
+               <font>
+                <family>宋体</family>
+               </font>
+              </property>
               <property name="mouseTracking">
                <bool>false</bool>
               </property>
@@ -811,6 +1001,11 @@
          </item>
          <item>
           <widget class="QWidget" name="widget_14" native="true">
+           <property name="font">
+            <font>
+             <family>宋体</family>
+            </font>
+           </property>
            <property name="mouseTracking">
             <bool>false</bool>
            </property>
@@ -829,6 +1024,11 @@
             </property>
             <item>
              <widget class="QWidget" name="widget_18" native="true">
+              <property name="font">
+               <font>
+                <family>宋体</family>
+               </font>
+              </property>
               <property name="mouseTracking">
                <bool>false</bool>
               </property>
@@ -853,6 +1053,11 @@
                    <verstretch>0</verstretch>
                   </sizepolicy>
                  </property>
+                 <property name="font">
+                  <font>
+                   <family>宋体</family>
+                  </font>
+                 </property>
                  <property name="mouseTracking">
                   <bool>false</bool>
                  </property>
@@ -871,6 +1076,11 @@
                    <horstretch>0</horstretch>
                    <verstretch>0</verstretch>
                   </sizepolicy>
+                 </property>
+                 <property name="font">
+                  <font>
+                   <family>宋体</family>
+                  </font>
                  </property>
                  <property name="mouseTracking">
                   <bool>false</bool>
@@ -891,6 +1101,11 @@
                    <verstretch>0</verstretch>
                   </sizepolicy>
                  </property>
+                 <property name="font">
+                  <font>
+                   <family>宋体</family>
+                  </font>
+                 </property>
                  <property name="mouseTracking">
                   <bool>false</bool>
                  </property>
@@ -904,6 +1119,11 @@
                </item>
                <item>
                 <widget class="QWidget" name="widget_19" native="true">
+                 <property name="font">
+                  <font>
+                   <family>宋体</family>
+                  </font>
+                 </property>
                  <property name="mouseTracking">
                   <bool>false</bool>
                  </property>

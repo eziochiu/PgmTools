@@ -28,6 +28,11 @@
     <height>256</height>
    </size>
   </property>
+  <property name="font">
+   <font>
+    <family>宋体</family>
+   </font>
+  </property>
   <property name="windowTitle">
    <string>Dialog</string>
   </property>
@@ -67,6 +72,11 @@
        <height>110</height>
       </size>
      </property>
+     <property name="font">
+      <font>
+       <family>宋体</family>
+      </font>
+     </property>
      <property name="title">
       <string>加解密工具</string>
      </property>
@@ -78,6 +88,11 @@
         <width>101</width>
         <height>21</height>
        </rect>
+      </property>
+      <property name="font">
+       <font>
+        <family>宋体</family>
+       </font>
       </property>
       <property name="autoFillBackground">
        <bool>false</bool>
@@ -98,6 +113,11 @@
         <height>21</height>
        </rect>
       </property>
+      <property name="font">
+       <font>
+        <family>宋体</family>
+       </font>
+      </property>
       <property name="text">
        <string>解密/加密ROM</string>
       </property>
@@ -116,6 +136,11 @@
         <width>421</width>
         <height>21</height>
        </rect>
+      </property>
+      <property name="font">
+       <font>
+        <family>宋体</family>
+       </font>
       </property>
       <property name="toolTipDuration">
        <number>0</number>
@@ -144,6 +169,11 @@
         <width>351</width>
         <height>21</height>
        </rect>
+      </property>
+      <property name="font">
+       <font>
+        <family>宋体</family>
+       </font>
       </property>
       <property name="dragEnabled">
        <bool>true</bool>
@@ -174,6 +204,11 @@
        <height>140</height>
       </size>
      </property>
+     <property name="font">
+      <font>
+       <family>宋体</family>
+      </font>
+     </property>
      <property name="title">
       <string>Voice导入(仅支持PGM1系列)</string>
      </property>
@@ -185,6 +220,11 @@
         <width>71</width>
         <height>21</height>
        </rect>
+      </property>
+      <property name="font">
+       <font>
+        <family>宋体</family>
+       </font>
       </property>
       <property name="text">
        <string>mrom路径:</string>
@@ -199,6 +239,11 @@
         <height>21</height>
        </rect>
       </property>
+      <property name="font">
+       <font>
+        <family>宋体</family>
+       </font>
+      </property>
       <property name="text">
        <string>SND路径:</string>
       </property>
@@ -212,6 +257,11 @@
         <height>21</height>
        </rect>
       </property>
+      <property name="font">
+       <font>
+        <family>宋体</family>
+       </font>
+      </property>
       <property name="readOnly">
        <bool>true</bool>
       </property>
@@ -224,6 +274,11 @@
         <width>56</width>
         <height>21</height>
        </rect>
+      </property>
+      <property name="font">
+       <font>
+        <family>宋体</family>
+       </font>
       </property>
       <property name="text">
        <string>打开</string>
@@ -241,6 +296,11 @@
         <height>21</height>
        </rect>
       </property>
+      <property name="font">
+       <font>
+        <family>宋体</family>
+       </font>
+      </property>
       <property name="readOnly">
        <bool>true</bool>
       </property>
@@ -253,6 +313,11 @@
         <width>56</width>
         <height>21</height>
        </rect>
+      </property>
+      <property name="font">
+       <font>
+        <family>宋体</family>
+       </font>
       </property>
       <property name="text">
        <string>打开</string>
@@ -270,6 +335,11 @@
         <height>21</height>
        </rect>
       </property>
+      <property name="font">
+       <font>
+        <family>宋体</family>
+       </font>
+      </property>
       <property name="text">
        <string>mrom地址:</string>
       </property>
@@ -282,6 +352,11 @@
         <width>321</width>
         <height>21</height>
        </rect>
+      </property>
+      <property name="font">
+       <font>
+        <family>宋体</family>
+       </font>
       </property>
       <property name="styleSheet">
        <string notr="true">text-transform: uppercase;</string>
@@ -301,6 +376,11 @@
         <width>56</width>
         <height>21</height>
        </rect>
+      </property>
+      <property name="font">
+       <font>
+        <family>宋体</family>
+       </font>
       </property>
       <property name="text">
        <string>导入</string>
