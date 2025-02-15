@@ -3,12 +3,10 @@
   <PropertyGroup />
   <PropertyGroup Label="QtSettings" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <QtLastBackgroundBuild>2024-12-23T14:15:37.9179160Z</QtLastBackgroundBuild>
-    <QtTouchProperty>
-    </QtTouchProperty>
+    <QtTouchProperty></QtTouchProperty>
   </PropertyGroup>
   <PropertyGroup Label="QtSettings" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <QtLastBackgroundBuild>2024-12-23T14:15:37.9681079Z</QtLastBackgroundBuild>
-    <QtTouchProperty>
-    </QtTouchProperty>
+    <QtTouchProperty></QtTouchProperty>
   </PropertyGroup>
 </Project>

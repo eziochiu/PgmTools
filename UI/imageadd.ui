@@ -662,7 +662,7 @@
                   <item>
                    <widget class="QRadioButton" name="type2Button">
                     <property name="enabled">
-                     <bool>true</bool>
+                     <bool>false</bool>
                     </property>
                     <property name="mouseTracking">
                      <bool>false</bool>
@@ -681,7 +681,7 @@
                   <item>
                    <widget class="QRadioButton" name="type3Button">
                     <property name="enabled">
-                     <bool>true</bool>
+                     <bool>false</bool>
                     </property>
                     <property name="mouseTracking">
                      <bool>false</bool>
