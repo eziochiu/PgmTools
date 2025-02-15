@@ -41,7 +41,7 @@ public:
     std::vector<RoleDisplay> m_roleList;
     std::vector<Kov_Imgs> m_imageList;
     void ResetData(bool refresh, INT32 charIndex);
-    void ReadCharData(INT32 gameIndex, INT32 charIndex);
+    void ReadCharData(INT32 gameIndex, INT32 charIndex, INT32 fromInput = -1);
     Kov_Role character;
     Kov_OBJs objs;
     Kov_Img_Packges imagePack;//图片组地址结构体
@@ -107,6 +107,8 @@ private slots:
     void on_kAddImageBtuuon_clicked();
 
     void on_kPicListControl_customContextMenuRequested(const QPoint &pos);
+
+    void on_RoroLookBtn_clicked();
 
 protected:
     bool eventFilter(QObject *obj, QEvent *event) override;

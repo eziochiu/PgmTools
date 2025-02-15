@@ -106,6 +106,14 @@ void ConfigReader::setLastObjAddr(QString addresses) {
     settings->setValue("Config/LastObjAddr", addresses);
 }
 
+QString ConfigReader::GetLastRoleAddr() const {
+    return settings->value("Config/LastRoleAddr").toString();
+}
+
+void ConfigReader::setLastRoleAddr(QString addresses) {
+    settings->setValue("Config/LastRoleAddr", addresses);
+}
+
 QString ConfigReader::GetLastImagePackAddr() const {
     // 尝试不同的可能格式
     QString addr = settings->value("Config/LastImagePackAddr").toString();

@@ -425,8 +425,8 @@ void JudgeView::GetCollDataElemInfo() {
             ImageCount = pack->ImgCnt;
             byteSize = sizeof(Kov2CollDataElem);
             countSize = 4;
-            collIndexAddr = role.roleJudgeIndex;
-            collDataAddr = role.roleJudgeData;
+            collIndexAddr = kovRole->Coll_Index_Array;
+            collDataAddr = kovRole->Coll_Data_Array;
             filePath = game.internalArmPath;
         }
         else if (const auto* kovRole = std::get_if<PGM2Role>(&roleInfo)) {

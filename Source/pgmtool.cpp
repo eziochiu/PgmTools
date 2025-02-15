@@ -194,6 +194,9 @@ void PGMTool::GetTopIniConfig()
     QString lastImagePackAddr = configReader.GetLastImagePackAddr();
     ui->kImageLookEdit->setText(lastImagePackAddr);
 
+    QString lastIRoleAddr = configReader.GetLastRoleAddr();
+    ui->RoroLinEdit->setText(lastIRoleAddr);
+
     QString subSystemDirectory = GetAppRootPath() + ("Configs/") + lastSyetem + ".ini";
     ConfigReader subConfigReader(subSystemDirectory);
     QString gameName = subConfigReader.getGameName();
@@ -525,7 +528,10 @@ void PGMTool::GetPalStringFromArray(const QString& filePath, INT32 palAddr, Game
         std::vector<UINT32> tempPalArray = ReadDwordBinaryData(filePath, palAddr, 0x100);
         PalHexArray = ConvertABGRToRGB555(tempPalArray);
         UINT16 value = RGBQUADToRGB555(Cache::FileCache::GetInstance().defaultBackgroundColor);
-        PalHexArray.at(0) = value;
+        if (PalHexArray.size())
+        {
+            PalHexArray.at(0) = value;
+        }
     }
     ui->colorPicker->setColorButtonCount(count, 16, PalHexToQColor(PalHexArray));
     PalHexArrayCopy = PalHexArray;
@@ -533,10 +539,21 @@ void PGMTool::GetPalStringFromArray(const QString& filePath, INT32 palAddr, Game
     ui->kPalInputEdit->setText(pal);
 }
 
-void PGMTool::ReadCharData(INT32 gameIndex, INT32 charIndex) {
+void PGMTool::ReadCharData(INT32 gameIndex, INT32 charIndex, INT32 fromInput) {
     GameDisplay game = m_gameList.at(gameIndex);
     setWindowTitle(tr("PGMTool") + " " + game.gameName);
-    RoleDisplay role = m_roleList.at(charIndex);
+    RoleDisplay role;
+    if (fromInput != -1) {
+        role.charName = "人物";
+        role.charAddr = fromInput;
+        role.palCount = 0;
+        role.WpCount = 0;
+        role.roleOrgin = 0;
+        role.roleJudgeIndex = 0;
+        role.roleJudgeData = 0;
+    } else {
+        role = m_roleList.at(charIndex);
+    }
     QString Pic_Array;
     QString Pal_Array;
     INT32 tempPal = 0;
@@ -563,7 +580,7 @@ void PGMTool::ReadCharData(INT32 gameIndex, INT32 charIndex) {
         ReadCoordinateDataWithVariant(game.promPath, KOVSWAP(kovRole->Origin_Array), imageCoordinate, pack->ImgCnt, game.gameType);
         tempPal = KOVSWAP(ReadAddressFromBinFile(game.promPath, KOVSWAP(kovRole->Pal_Array), false));
     }
-    else if (const auto* kovRole = std::get_if<KOV2_Role_Struc>(&character)) {
+    else if (auto* kovRole = std::get_if<KOV2_Role_Struc>(&character)) {
         Pic_Array = QString("%1").arg(role.charAddr, 0, 16);
         Pal_Array = QString("%1").arg(KOVSWAP(kovRole->Pal_Array), 0, 16);
         ReadImagePackAsVariant(game.promPath, KOVSWAP(kovRole->Pic_Array), imagePack, game.gameType);
@@ -572,8 +589,16 @@ void PGMTool::ReadCharData(INT32 gameIndex, INT32 charIndex) {
         m_imageList.clear();
         ReadImageDataWithVariant(game.promPath, KOVSWAP(pack->ImgListPtr), m_imageList, pack->ImgCnt, game.gameType);
         imageCoordinate.clear();
+        kovRole->Coll_Index_Array = role.roleJudgeIndex;
+        kovRole->Coll_Data_Array = role.roleJudgeData;
         int coordinateAddr = role.roleOrgin;
-        ReadCoordinateDataWithVariant(game.internalArmPath, coordinateAddr, imageCoordinate, pack->ImgCnt, game.gameType);
+        if (coordinateAddr != 0)
+        {
+            ReadCoordinateDataWithVariant(game.internalArmPath, coordinateAddr, imageCoordinate, pack->ImgCnt, game.gameType);
+        }
+        else {
+            imageCoordinate.resize(imageCount);
+        }
         tempPal = KOVSWAP(ReadAddressFromBinFile(game.promPath, KOVSWAP(kovRole->Pal_Array), false));
     }
     else if (const auto* kovRole = std::get_if<KOV2nl_Role_Struc>(&character)) {
@@ -591,7 +616,7 @@ void PGMTool::ReadCharData(INT32 gameIndex, INT32 charIndex) {
     else if (const auto* kovRole = std::get_if<PGM2Role>(&character)) {
         Pic_Array = QString("%1").arg(role.charAddr, 0, 16);
         int PalCount = game.gameType == PGM2_TYPE1 ? (role.palCount + 1) : 16;
-        tempPal = PGM2ADDRESS(kovRole->pPalTbl) + kovRole->OrgWeaponId * PalCount;
+        tempPal = PGM2ADDRESS(kovRole->pPalTbl) + (fromInput != -1 ? 0 : kovRole->OrgWeaponId) * PalCount;
         tempPal = PGM2ADDRESS(ReadAddressFromBinFile(game.promPath, tempPal, false));
         Pal_Array = QString("%1").arg(tempPal, 0, 16);
         ReadImagePackAsVariant(game.promPath, PGM2ADDRESS(kovRole->pImageTbl), imagePack, game.gameType);
@@ -1628,5 +1653,39 @@ void PGMTool::handleReplaceImage()
         }
         DialogManager::showDialog(repleaceImage, "替换图片", this);
     }
+}
+
+
+void PGMTool::on_RoroLookBtn_clicked()
+{
+    QString address = ui->RoroLinEdit ->text();
+    if (address.isEmpty()) {
+        Utils::showMessageBox(tr("警告"), tr("地址为空！"));
+        return;
+    }
+
+    ui->colorPicker->refreshColorSwitchSelected(-1);
+    CurrentPalIndex = 0;
+
+    // 保存配置
+    QString configFilePath = GetAppRootPath() + "/Config.ini";
+    ConfigReader configReader(configFilePath);
+    configReader.setLastRoleAddr(address);
+
+    // 设置状态
+    isObjLooking = false;
+    ui->kPrePalBtn->setEnabled(false);
+    ui->kNextPalBtn->setEnabled(false);
+    isImagesLookObj = false;
+
+    std::vector<DWORD> Addresses = ParseHexAddresses(address);
+    if (Addresses.empty()) {
+        Utils::showMessageBox(tr("警告"), tr("地址格式错误！"));
+        return;
+    }
+
+    uint32_t addr = Addresses[0];
+    INT32 index = ui->m_gameList->currentIndex();
+    ReadCharData(index,0,addr);
 }
 

@@ -38,6 +38,8 @@ public:
     void setLastObjAddr(QString addresses);
     QString GetLastImagePackAddr() const;
     void setLastImagePackAddr(QString addresses);
+    QString GetLastRoleAddr() const;
+    void setLastRoleAddr(QString addresses);
 
     // 读取 character 部分，返回角色信息
     QList<RoleDisplay> getCharacters() const;
