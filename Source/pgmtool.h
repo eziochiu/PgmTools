@@ -9,6 +9,7 @@
 #include "Tools/DialogManager.h"
 #include "encrypted_decrypted_rom.h"
 #include "judgeview.h"
+#include "imageadd.h"
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -18,6 +19,7 @@ QT_END_NAMESPACE
 
 class ImageLookup;
 class CoordinateCalculator;
+class ImageAdd;
 
 class PGMTool : public QMainWindow
 {
@@ -94,16 +96,13 @@ private slots:
 
     void on_pushButton_15_clicked();
 
-    void on_imagesRoleCheck_clicked(bool checked);
-
     void on_action_triggered();
-
-    void on_action_3_triggered();
 
     void on_pushButton_3_clicked();
 
-
     void on_pushButton_2_clicked();
+
+    void on_kAddImageBtuuon_clicked();
 
 protected:
     bool eventFilter(QObject *obj, QEvent *event) override;
@@ -133,6 +132,7 @@ private:
     CoordinateCalculator *coordinateDialog = nullptr;
     encrypted_decrypted_ROM *pedr=nullptr;
     JudgeView *judgeView = nullptr;
+    ImageAdd *imageAdd = nullptr;
     void OutportPalFile();
     void ImportPalFile();
     void WritePalHex();

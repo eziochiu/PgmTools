@@ -149,6 +149,10 @@ PGMTool::~PGMTool()
     {
         delete judgeView;
     }
+    if (imageAdd)
+    {
+        delete imageAdd;
+    }
 }
 
 void PGMTool::GetGameConfigPath(bool refresh)
@@ -1400,7 +1404,6 @@ void PGMTool::F015LookAction()
     isObjLooking = true;
     ui->kPrePalBtn->setEnabled(false);
     ui->kNextPalBtn->setEnabled(false);
-    ui->imagesRoleCheck->setChecked(false);
     isImagesLookObj = false;
 
     // 解析地址
@@ -1562,38 +1565,25 @@ void PGMTool::on_pushButton_15_clicked()
     ImageListLookAction();
 }
 
-
-void PGMTool::on_imagesRoleCheck_clicked(bool checked)
-{
-    isImagesLookObj = checked;
-}
-
 //加解密工具
 void PGMTool::on_action_triggered()
 {
-
-
     DialogManager::showDialog(pedr, "加解密工具", this);
 }
-
-//添加voice工具
-void PGMTool::on_action_3_triggered()
-{
-
-}
-
 
 void PGMTool::on_pushButton_3_clicked()
 {
     DialogManager::showDialog(coordinateDialog, "坐标查看器", this);
 }
 
-
-
-
-
 void PGMTool::on_pushButton_2_clicked()
 {
     DialogManager::showDialog(judgeView, "判定计算器", this);
+}
+
+
+void PGMTool::on_kAddImageBtuuon_clicked()
+{
+    DialogManager::showDialog(imageAdd, "加图工具", this);
 }
 

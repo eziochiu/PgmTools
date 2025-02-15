@@ -29,6 +29,7 @@ SOURCES += \
     Source/coordinatecalculator.cpp \
     Source/ctextedit.cpp \
     Source/encrypted_decrypted_rom.cpp \
+    Source/imageadd.cpp \
     Source/imagelookup.cpp \
     Source/imagewidget.cpp \
     Source/main.cpp \
@@ -40,6 +41,7 @@ SOURCES += \
 HEADERS += \
     Source/CJudgePicture.h \
     Source/encrypted_decrypted_rom.h \
+    Source/imageadd.h \
     SourceCommonHeader.h \
     Source/FileCache.h \
     Source/CommonHeader.h \
@@ -62,6 +64,8 @@ HEADERS += \
     Source/judgeview.h
 
 FORMS += \
+    UI/imageadd.ui \
+    UI/imageadd.ui \
     UI/encrypted_decrypted_rom.ui \
     UI/coordinatecalculator.ui \
     UI/imagelookup.ui \
