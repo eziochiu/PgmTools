@@ -1631,6 +1631,9 @@
             <property name="focusPolicy">
              <enum>Qt::NoFocus</enum>
             </property>
+            <property name="contextMenuPolicy">
+             <enum>Qt::CustomContextMenu</enum>
+            </property>
             <property name="styleSheet">
              <string notr="true">QTableWidget::item:selected { background-color: palette(highlight); color: palette(highlightedText); }</string>
             </property>

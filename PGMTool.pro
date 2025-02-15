@@ -34,6 +34,7 @@ SOURCES += \
     Source/imagewidget.cpp \
     Source/main.cpp \
     Source/pgmtool.cpp \
+    Source/repleaceimage.cpp \
     Tools/configreader.cpp \
     Tools/dragdroplineedit.cpp \
     Source/judgeview.cpp
@@ -42,6 +43,7 @@ HEADERS += \
     Source/CJudgePicture.h \
     Source/encrypted_decrypted_rom.h \
     Source/imageadd.h \
+    Source/repleaceimage.h \
     SourceCommonHeader.h \
     Source/FileCache.h \
     Source/CommonHeader.h \
@@ -64,6 +66,7 @@ HEADERS += \
     Source/judgeview.h
 
 FORMS += \
+    UI/repleaceimage.ui \
     UI/imageadd.ui \
     UI/imageadd.ui \
     UI/encrypted_decrypted_rom.ui \

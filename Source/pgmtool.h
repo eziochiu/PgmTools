@@ -10,6 +10,7 @@
 #include "encrypted_decrypted_rom.h"
 #include "judgeview.h"
 #include "imageadd.h"
+#include "repleaceimage.h"
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -20,6 +21,7 @@ QT_END_NAMESPACE
 class ImageLookup;
 class CoordinateCalculator;
 class ImageAdd;
+class RepleaceImage;
 
 class PGMTool : public QMainWindow
 {
@@ -104,6 +106,8 @@ private slots:
 
     void on_kAddImageBtuuon_clicked();
 
+    void on_kPicListControl_customContextMenuRequested(const QPoint &pos);
+
 protected:
     bool eventFilter(QObject *obj, QEvent *event) override;
     void setupKeyboardEvents();
@@ -133,6 +137,7 @@ private:
     encrypted_decrypted_ROM *pedr=nullptr;
     JudgeView *judgeView = nullptr;
     ImageAdd *imageAdd = nullptr;
+    RepleaceImage *repleaceImage = nullptr;
     void OutportPalFile();
     void ImportPalFile();
     void WritePalHex();
@@ -158,5 +163,10 @@ private:
     void F015LookAction();
 
     void ImageListLookAction();
+
+    void handleReplaceImage();
+
+    QMenu *contextMenu;
+    QAction *replaceImageAction;
 };
 #endif // PGMTOOL_H

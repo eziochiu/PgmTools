@@ -131,6 +131,13 @@ PGMTool::PGMTool(QWidget *parent)
     GameDisplay game = m_gameList.at(index);
     loadGameData(game);
     ReadCharData(index, 0);
+
+    contextMenu = new QMenu(this);
+    replaceImageAction = new QAction("替换当前图片", this);
+    contextMenu->addAction(replaceImageAction);
+
+    // 连接信号槽
+    connect(replaceImageAction, &QAction::triggered, this, &PGMTool::handleReplaceImage);
 }
 
 PGMTool::~PGMTool()
@@ -152,6 +159,15 @@ PGMTool::~PGMTool()
     if (imageAdd)
     {
         delete imageAdd;
+    }
+    if (contextMenu)
+    {
+        delete contextMenu;
+    }
+
+    if (repleaceImage)
+    {
+        delete repleaceImage;
     }
 }
 
@@ -1585,5 +1601,32 @@ void PGMTool::on_pushButton_2_clicked()
 void PGMTool::on_kAddImageBtuuon_clicked()
 {
     DialogManager::showDialog(imageAdd, "加图工具", this);
+}
+
+
+void PGMTool::on_kPicListControl_customContextMenuRequested(const QPoint &pos)
+{
+    contextMenu->exec(ui->kPicListControl->mapToGlobal(pos));
+}
+
+void PGMTool::handleReplaceImage()
+{
+    qDebug() << "点击了替换当前图片";
+    QTableWidgetItem *currentItem = ui->kPicListControl->currentItem();
+    if (!currentItem) {
+        Utils::showMessageBox("警告","请先选择一个单元格");
+        return;
+    }
+
+    // 打开文件选择对话框
+    QString fileName = QFileDialog::getOpenFileName(this, tr("选择BMP图片"), "", tr("BMP图片 (*.bmp)"));
+
+    if (!fileName.isEmpty()) {
+        if (!fileName.endsWith(".bmp", Qt::CaseInsensitive)) {
+            Utils::showMessageBox("错误","请选择BMP格式的图片");
+            return;
+        }
+        DialogManager::showDialog(repleaceImage, "替换图片", this);
+    }
 }
 
