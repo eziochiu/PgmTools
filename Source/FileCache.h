@@ -91,7 +91,7 @@ public:
             // Read file in chunks
             while (totalRead < fileSize) {
                 qint64 remaining = fileSize - totalRead;
-                qint64 toRead = std::min(remaining, CHUNK_SIZE);
+                qint64 toRead = std::min<qint64>(remaining, CHUNK_SIZE);
 
                 qint64 bytesRead = file.read(reinterpret_cast<char*>(data.data() + totalRead), toRead);
 
