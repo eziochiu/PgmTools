@@ -522,7 +522,7 @@ public:
                 } else {
                     subPath = QString("%1/%2.bmp").arg(subPath2).arg(count, 3, 10, QChar('0')); // 计数，宽度为3，填充字符为'0'
                 }
-                qDebug()<<subPath;
+                //qDebug()<<subPath;
                 FILE* fp = fopen(subPath.toLocal8Bit().constData(), "rb");
                 if (NULL == fp)
                 {
@@ -570,7 +570,7 @@ public:
                 UINT uiAW = StringToUintx(aromAddress);
                 UINT uiBW = StringToUintx(bromAddress);
                 UINT32 uiAddrCurrentWriteB=((UINT32)uiBW + nAddB);
-                qDebug()<<uiAddrCurrentWriteB;
+                //qDebug()<<uiAddrCurrentWriteB;
 
                 QString pInfo,pInfoOld;
                 pInfo = QString("%1%2").arg(imageHeight & 0xff,2,16,QChar('0')).arg(imageWidth & 0xff,2,16,QChar('0'));
@@ -668,14 +668,14 @@ public:
                 {
                     uid -= StringToUintx("0x" + baseAddress);//lOffset
                 }
-                qDebug("%d\n", uid);
+                //qDebug("%d\n", uid);
                 UINT16 us1, us2;
                 us1 = ((uid / 0x10000) & 0xff); us2 = uid % 0x10000;
                 //us1=((us1&0xff)<<8)|((us1/0x100)&0xff);
                 //us2=((us2&0xff)<<8)|((us2/0x100)&0xff);
                 QString mm, mmtemp, mm2temp, mm2temp2, mm2temp3;
                 mm = QString("%1%2").arg(us1, 4, 16, QChar('0')).arg(us2, 4, 16, QChar('0'));
-                qDebug("%s\n", mm.toLocal8Bit().constData());
+                //qDebug("%s\n", mm.toLocal8Bit().constData());
 
 
                 if (type == 2)
@@ -693,29 +693,29 @@ public:
 
 
 
-                    qDebug("mm0==%s\n", mm.toLocal8Bit().constData());
+                    ////qdebug("mm0==%s\n", mm.toLocal8Bit().constData());
                     if( uiAddrCurrentWriteB<0x1000000 )
                     {
                         mm = prioString + "00" + mm.right(2) + mm.mid(4, 2)+pInfoOld;
-                        qDebug("mm1==%s\n", mm.toLocal8Bit().constData());
+                        //qdebug("mm1==%s\n", mm.toLocal8Bit().constData());
                     }
                     else if( uiAddrCurrentWriteB>=0x1000000&&uiAddrCurrentWriteB<0x2000000 )
                     {
                         mm = prioString + "80" + mm.right(2) + mm.mid(4, 2)+pInfoOld;
-                        qDebug("mm2==%s\n", mm.toLocal8Bit().constData());
+                        //qdebug("mm2==%s\n", mm.toLocal8Bit().constData());
                     }
                     else if( uiAddrCurrentWriteB>=0x2000000&&uiAddrCurrentWriteB<0x3000000 )
                     {
                         mm = prioString + "00" + mm.right(2) + mm.mid(4, 2)+pInfoOld;
-                        qDebug("mm3==%s\n", mm.toLocal8Bit().constData());
+                        //qdebug("mm3==%s\n", mm.toLocal8Bit().constData());
                     }
                     else if( uiAddrCurrentWriteB>=0x3000000&&uiAddrCurrentWriteB<0x4000000 )
                     {
                         mm = prioString + "80" + mm.right(2) + mm.mid(4, 2)+pInfoOld;
-                        qDebug("mm4==%s\n", mm.toLocal8Bit().constData());
+                        //qdebug("mm4==%s\n", mm.toLocal8Bit().constData());
                     }
                     //mm=mm.mid(2,2)+mm.mid(0,2)+mm.mid(6,2)+mm.mid(4,2)+mm.mid(8);
-                    qDebug("mm5==%s\n", mm.toLocal8Bit().constData());
+                    //qdebug("mm5==%s\n", mm.toLocal8Bit().constData());
                 }
                 else if (type == 3)
                 {
@@ -888,7 +888,7 @@ public:
 
     struct JoinRom_Structure joinImageToPGM2Roms(GameDisplay game, QString& suffix, QString& m_sSpaceProm, QString& m_sSpaceBrom, QString& m_sSpaceArom, QString& m_sBaseBrom, QString& m_sBaseArom, INT32 imageCount, QString& imagePath, INT progress, QProgressBar* k_processbar = nullptr) {
         UINT nAddB = 0, nAddA = 0;
-        qDebug()<<"p:"<<m_sSpaceProm<<"b:"<<m_sSpaceBrom<<"a:"<<m_sSpaceArom;
+        //qdebug()<<"p:"<<m_sSpaceProm<<"b:"<<m_sSpaceBrom<<"a:"<<m_sSpaceArom;
         // 检查空白地址是否为奇数
         if (StringToUintab(m_sSpaceProm) & 1)
         {
@@ -1018,7 +1018,7 @@ public:
                     }
 
                     bromData[StringToUintab(m_sSpaceBrom) + y * bmpWidth / 8 + x + bromOffset] = pixelData;
-                    //qDebug()<<"bad:"<<StringToUintab(m_sSpaceBrom) + y * bmpWidth / 8 + x + bromOffset<<"data:"<<pixelData;
+                    ////qdebug()<<"bad:"<<StringToUintab(m_sSpaceBrom) + y * bmpWidth / 8 + x + bromOffset<<"data:"<<pixelData;
                 }
             }
 
@@ -1040,7 +1040,7 @@ public:
             }
 
             memcpy(&aromData[StringToUintab(m_sSpaceArom) + aromOffset], tempBuffer16Transformed, 2 * halfPixelCount);
-            //qDebug()<<"aad:"<<StringToUintab(m_sSpaceArom) + aromOffset;
+            ////qdebug()<<"aad:"<<StringToUintab(m_sSpaceArom) + aromOffset;
 
             UINT32 info[5];
             if(PGM2_TYPE1==game.gameType)//kov3

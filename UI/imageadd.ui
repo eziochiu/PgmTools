@@ -613,7 +613,7 @@
                      <bool>false</bool>
                     </property>
                     <property name="text">
-                     <string>图片数量:</string>
+                     <string>图片数量(10进制):</string>
                     </property>
                    </widget>
                   </item>
