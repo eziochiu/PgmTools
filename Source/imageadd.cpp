@@ -84,6 +84,7 @@ void ImageAdd::on_ImportBtn_clicked()
         sjs_pgm=Cache::FileCache::GetInstance().joinImageToPGM2Roms(game,suffix1,pad1,bad1,aad1,basebad1,baseaad1,nCount1,imgpath1,0, ui->m_Progress);
         QMessageBox::information(this,tr("恭喜"),tr("加图成功!"));
     }
+    m_mainWindow->loadGameData(game);
 }
 
 

@@ -30,7 +30,6 @@ class PGMTool : public QMainWindow
 public:
     PGMTool(QWidget *parent = nullptr);
     ~PGMTool();
-
     QString GetAppRootPath();
     void AddIniFilesToListBox();
     void GetTopIniConfig();
@@ -59,7 +58,7 @@ public:
     std::vector<uint8_t> bromHandle;
     std::vector<uint8_t> aromHandle;
     Ui::PGMTool* getUi() { return ui; }
-
+    bool loadGameData(const GameDisplay& game);
     void handleKeyUp();
     void handleKeyDown();
 
@@ -154,8 +153,6 @@ private:
     void handleKeyPageDown();
     void moveTableSelection(int rowDelta);
     void ensureItemVisible();
-
-    bool loadGameData(const GameDisplay& game);
 
     void lookHexData();
     void DealLookHexData(std::vector<uint16_t>& HexArray);
