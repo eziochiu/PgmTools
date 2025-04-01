@@ -91,7 +91,6 @@ struct GameDisplay {
     QString textPath;
     QString internalArmPath;
     QString externalArmPath;
-    QString extrabromPath;
 };
 
 struct RoleDisplay {

@@ -24,6 +24,7 @@ ImageAdd::ImageAdd(QWidget *parent)
 
 void ImageAdd::setupUI()
 {
+    ui->m_Progress->setValue(0);
     m_ImportType = Type1;
     GameDisplay game = m_mainWindow->getCurrentGameDisplay();
     if (game.gameType == PGM2_TYPE2 || game.gameType == PGM2_TYPE1 || game.gameType == PGM2) {
@@ -98,14 +99,15 @@ void ImageAdd::on_ImportBtn_clicked()
         basebad1=ui->bromBaseEdit->text(),baseaad1=ui->aromBaseEdit->text(),imgpath1=ui->ImagePathEdit->text();
     INT nCount1=(ui->imageNumEdit->text().toUInt(nullptr, 10));
     struct JoinRom_Structure sjs_pgm;
+    ui->m_Progress->setValue(0);
     if(KOV1==gd1.gameType||KOV2==gd1.gameType||PGM1_OTHER_GAME==gd1.gameType)
     {
-        sjs_pgm=Cache::FileCache::GetInstance().joinImageToRoms(gd1,2,suffix1,pad1,bad1,aad1,basebad1,nCount1,imgpath1,0);
+        sjs_pgm=Cache::FileCache::GetInstance().joinImageToRoms(gd1, m_ImportType, suffix1, pad1, bad1, aad1, basebad1, nCount1, imgpath1, 0, ui->IndexLineEdit->text(), ui->m_Progress);
         QMessageBox::information(this,tr("恭喜"),tr("加图成功!\r\n图片信息地址为:")+sjs_pgm.sPicInfo.toLocal8Bit().constData());
     }
     else if(PGM2==gd1.gameType||PGM2_TYPE1==gd1.gameType||PGM2_TYPE2==gd1.gameType)
     {
-        sjs_pgm=Cache::FileCache::GetInstance().joinImageToPGM2Roms(gd1,suffix1,pad1,bad1,aad1,basebad1,baseaad1,nCount1,imgpath1,0);
+        sjs_pgm=Cache::FileCache::GetInstance().joinImageToPGM2Roms(gd1,suffix1,pad1,bad1,aad1,basebad1,baseaad1,nCount1,imgpath1,0, ui->m_Progress);
         QMessageBox::information(this,tr("恭喜"),tr("加图成功!"));
     }
 }

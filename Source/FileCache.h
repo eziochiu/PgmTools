@@ -354,7 +354,7 @@ public:
         };
     }
 
-    struct JoinRom_Structure joinImageToRoms(GameDisplay game, INT32 type, QString& suffix, QString& promAddress, QString& bromAddress, QString& aromAddress, QString& baseAddress, INT32 imageCount, QString& imagePath, INT progress, QProgressBar* k_processbar = nullptr)
+    struct JoinRom_Structure joinImageToRoms(GameDisplay game, INT32 type, QString& suffix, QString& promAddress, QString& bromAddress, QString& aromAddress, QString& baseAddress, INT32 imageCount, QString& imagePath, INT progress, QString exteraIndexPath, QProgressBar* k_processbar = nullptr)
         {
             QString sPicInfo;
             UINT nAddB = 0, nAddA = 0;
@@ -423,7 +423,7 @@ public:
             QString mm2 = "";
             if (type == 3)//额外的索引加图
             {
-                FILE* fp_b = fopen(game.extrabromPath.toLocal8Bit().constData(), "rb");
+                FILE* fp_b = fopen(exteraIndexPath.toLocal8Bit().constData(), "rb");
                 rewind(fp_b);
                 fseek(fp_b, 0, 0);
                 UINT8* pucB = new UINT8[0x500000];
