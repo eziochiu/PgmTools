@@ -639,7 +639,7 @@ void ImageLookup::DrawUniteImage(BMPImageInfo& imageInfo, std::optional<BMPImage
 
         // 保存文件
         if (!image.save(filePath)) {
-            Utils::showMessageBox(tr("错误"), tr("导出失败！"));
+            Utils::showMessageBox(tr("错误"), tr("导出失败！"),QMessageBox::Critical);
             return;
         }
     } else {
@@ -836,7 +836,7 @@ void ImageLookup::outOne()
     }
 
     ui->m_Progress->setValue(100);
-    Utils::showMessageBox(tr("成功"), tr("导出成功!"));
+    Utils::showMessageBox(tr("成功"), tr("导出成功!"),QMessageBox::Information);
 }
 
 void ImageLookup::outAll()
@@ -920,7 +920,7 @@ void ImageLookup::outAll()
         QCoreApplication::processEvents(); // 处理事件循环
     }
 
-    Utils::showMessageBox(tr("提示"), tr("导出成功！"));
+    Utils::showMessageBox(tr("提示"), tr("导出成功！"),QMessageBox::Information);
 }
 
 void ImageLookup::OutOneImage(const QString& filePath, const std::vector<uint16_t>& palArray, const BMPImageInfo& imageInfo, GameType gametype)
@@ -944,7 +944,7 @@ void ImageLookup::OutOneImage(const QString& filePath, const std::vector<uint16_
 
     // 保存为BMP
     if (!image.save(filePath, "BMP")) {
-        Utils::showMessageBox(tr("错误"), tr("导出失败!"));
+        Utils::showMessageBox(tr("错误"), tr("导出失败!"),QMessageBox::Critical);
     }
 }
 
@@ -1014,7 +1014,7 @@ void ImageLookup::OutOneWeapon()
         }
     }
     ui->m_Progress->setValue(100);
-    Utils::showMessageBox(tr("提示"), tr("导出成功！"));
+    Utils::showMessageBox(tr("提示"), tr("导出成功！"),QMessageBox::Information);
 }
 
 
@@ -1057,7 +1057,7 @@ void ImageLookup::OutAllWeapon()
         progress = static_cast<int>((i + 1) * 100.0 / images.size());
         ui->m_Progress->setValue(progress);
     }
-    Utils::showMessageBox(tr("提示"), tr("导出成功！"));
+    Utils::showMessageBox(tr("提示"), tr("导出成功！"),QMessageBox::Information);
 }
 
 

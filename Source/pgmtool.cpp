@@ -490,6 +490,9 @@ void PGMTool::on_m_gameList_activated(int index)
     if (index != -1)
     {
         ResetData(true, 0);
+        if(imageAdd) {
+            imageAdd->setupUI();
+        }
     }
 }
 
@@ -638,7 +641,7 @@ void PGMTool::ReadCharData(INT32 gameIndex, INT32 charIndex, INT32 fromInput) {
 
 void PGMTool::closeEvent(QCloseEvent *event)
 {
-    QMessageBox::StandardButton reply = QMessageBox::question(
+    QMessageBox::StandardButton reply = QMessageBox::information(
         this,
         "提示",
         "确定要退出吗？",

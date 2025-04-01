@@ -16,6 +16,7 @@ class ImageAdd : public QDialog
 public:
     explicit ImageAdd(QWidget *parent = nullptr);
     ~ImageAdd();
+    void setupUI();
 
 private slots:
     void on_openImageDirBtn_clicked();

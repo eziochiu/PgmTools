@@ -19,12 +19,26 @@ ImageAdd::ImageAdd(QWidget *parent)
     ui->typeButtonGroup->addButton(ui->type1Button, 0);
     ui->typeButtonGroup->addButton(ui->type2Button, 1);
     ui->typeButtonGroup->addButton(ui->type3Button, 2);
+    setupUI();
+}
+
+void ImageAdd::setupUI()
+{
     m_ImportType = Type1;
     GameDisplay game = m_mainWindow->getCurrentGameDisplay();
     if (game.gameType == PGM2_TYPE2 || game.gameType == PGM2_TYPE1 || game.gameType == PGM2) {
-        ui->aromBaseEdit->setEnabled(false);
-    } else {
         ui->aromBaseEdit->setEnabled(true);
+        ui->type2Button->setEnabled(false);
+        ui->type3Button->setEnabled(false);
+        ui->IndexLineEdit->setEnabled(false);
+        ui->OpenIndexBtn->setEnabled(false);
+        ui->type1Button->setChecked(true);
+    } else {
+        ui->aromBaseEdit->setEnabled(false);
+        ui->type2Button->setEnabled(true);
+        ui->type3Button->setEnabled(true);
+        ui->IndexLineEdit->setEnabled(true);
+        ui->OpenIndexBtn->setEnabled(true);
     }
 }
 
