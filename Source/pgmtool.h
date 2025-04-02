@@ -62,8 +62,7 @@ public:
     void handleKeyUp();
     void handleKeyDown();
     void ImageListLookAction();
-    void on_pushButton_clicked();
-private slots:
+public slots:
     void on_m_gameList_activated(int index);
 
     void on_m_charactersList_activated(int index);
@@ -107,6 +106,8 @@ private slots:
     void on_kPicListControl_customContextMenuRequested(const QPoint &pos);
 
     void on_RoroLookBtn_clicked();
+
+    void on_pushButton_clicked();
 
 protected:
     bool eventFilter(QObject *obj, QEvent *event) override;
@@ -164,5 +165,12 @@ private:
 
     QMenu *contextMenu;
     QAction *replaceImageAction;
+
+    // 存储当前选中图片的地址信息
+    UINT32 m_currentPromAddr;   // 当前图片的PROM地址
+    UINT32 m_currentBromAddr;   // 当前图片的BROM地址
+    UINT32 m_currentAromAddr;   // 当前图片的AROM地址
+
+    void updateCurrentImageAddresses(int row);
 };
 #endif // PGMTOOL_H

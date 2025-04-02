@@ -2,6 +2,8 @@
 #define REPLEACEIMAGE_H
 
 #include <QDialog>
+#include <QShowEvent>
+#include <QFileInfo>
 
 class PGMTool;
 
@@ -16,10 +18,22 @@ class RepleaceImage : public QDialog
 public:
     explicit RepleaceImage(QWidget *parent = nullptr);
     ~RepleaceImage();
+    void UpdateAddress();
+    QString imgpath1;
+    uint32_t promAddr;   // 当前图片的PROM地址
+    uint32_t bromAddr;   // 当前图片的BROM地址
+    uint32_t aromAddr;   // 当前图片的AROM地址
+
+protected:
+    void showEvent(QShowEvent *event) override;
+
+private slots:
+    void on_NewBtn_clicked();
 
 private:
     Ui::RepleaceImage *ui;
     PGMTool *m_mainWindow;
+    void repleaceImage();
 };
 
 #endif // REPLEACEIMAGE_H

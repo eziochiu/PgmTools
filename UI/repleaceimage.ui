@@ -112,6 +112,9 @@
           <family>宋体</family>
          </font>
         </property>
+        <property name="styleSheet">
+         <string notr="true">text-transform: uppercase;</string>
+        </property>
        </widget>
       </item>
      </layout>
@@ -180,6 +183,9 @@
           <family>宋体</family>
          </font>
         </property>
+        <property name="styleSheet">
+         <string notr="true">text-transform: uppercase;</string>
+        </property>
        </widget>
       </item>
      </layout>
@@ -219,28 +225,7 @@
          </font>
         </property>
         <property name="text">
-         <string>使用新地址</string>
-        </property>
-        <property name="autoDefault">
-         <bool>false</bool>
-        </property>
-       </widget>
-      </item>
-      <item>
-       <widget class="QPushButton" name="OldBtn">
-        <property name="sizePolicy">
-         <sizepolicy hsizetype="Fixed" vsizetype="Expanding">
-          <horstretch>0</horstretch>
-          <verstretch>0</verstretch>
-         </sizepolicy>
-        </property>
-        <property name="font">
-         <font>
-          <family>宋体</family>
-         </font>
-        </property>
-        <property name="text">
-         <string>使用旧地址</string>
+         <string>替换图片</string>
         </property>
         <property name="autoDefault">
          <bool>false</bool>

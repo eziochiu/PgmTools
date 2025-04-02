@@ -114,6 +114,9 @@ void PGMTool::normalColorSelected(const QColor &color, int index)
 PGMTool::PGMTool(QWidget *parent)
     : QMainWindow(parent)
     , ui(new Ui::PGMTool)
+    , m_currentPromAddr(0)
+    , m_currentBromAddr(0)
+    , m_currentAromAddr(0)
 {
     ui->setupUi(this);
     setupKeyboardEvents();
@@ -372,19 +375,24 @@ void PGMTool::InsertDataIntoListCtrl()
     setColumnWidth(game);
     if (ui->kPicListControl->rowCount() > 0) {
         ui->kPicListControl->selectRow(0);
+        updateCurrentImageAddresses(0);
+    } else {
+        m_currentPromAddr = 0;
+        m_currentBromAddr = 0;
+        m_currentAromAddr = 0;
     }
 }
 
 void PGMTool::AddIniFilesToListBox()
 {
-    // TODO: �ڴ˴�����ʵ�ִ���.
+    // TODO: 在此添加控件通知处理程序代码
     m_gameList.clear();
     QString directory = GetAppRootPath();
     QtFileFinder finder(directory + "/Configs", "*.ini");
     std::vector<GameDisplay> games;
     while (finder.FindNextFile())
     {
-        // ��ȡ�ļ���
+        // 获取文件
         QString fileName = finder.GetFileName();
         QString systemDirectory = directory + ("Configs/") + fileName;
         ConfigReader configReader(systemDirectory);
@@ -659,7 +667,28 @@ void PGMTool::on_kPicListControl_itemClicked(QTableWidgetItem *item)
 {
     QString tips = QString("图片组数据: %1/%2").arg(item->row()).arg(ui->kPicListControl->rowCount() - 1);
     ui->kPicStatic->setText(tips);
+    
+    // 更新当前选中图片的地址信息
+    updateCurrentImageAddresses(item->row());
+    
     updateImageLookUpWindow(false);
+}
+
+void PGMTool::updateCurrentImageAddresses(int row)
+{
+    if (row < 0 || row >= ui->kPicListControl->rowCount()) {
+        return;
+    }
+    
+    // 从表格中获取地址信息
+    bool ok;
+    m_currentPromAddr = ui->kPicListControl->item(row, 3)->text().toUInt(&ok, 16);
+    m_currentBromAddr = ui->kPicListControl->item(row, 4)->text().toUInt(&ok, 16);
+    m_currentAromAddr = ui->kPicListControl->item(row, 5)->text().toUInt(&ok, 16);
+    
+    qDebug() << "当前图片地址更新 - PROM:" << QString::number(m_currentPromAddr, 16).toUpper()
+             << "BROM:" << QString::number(m_currentBromAddr, 16).toUpper()
+             << "AROM:" << QString::number(m_currentAromAddr, 16).toUpper();
 }
 
 void PGMTool::on_pushButton_clicked()
@@ -1146,6 +1175,10 @@ void PGMTool::handleKeyPageUp()
 {
     qDebug() << "PageUp key pressed";
     ui->kPicListControl->selectRow(0);
+    
+    // 更新当前选中图片的地址信息
+    updateCurrentImageAddresses(0);
+    
     // 确保新选中的单元格可见
     ensureItemVisible();
 
@@ -1157,6 +1190,10 @@ void PGMTool::handleKeyPageDown()
     qDebug() << "PageDown key pressed";
     INT32 row = ui->kPicListControl->rowCount();
     ui->kPicListControl->selectRow(row-1);
+    
+    // 更新当前选中图片的地址信息
+    updateCurrentImageAddresses(row-1);
+    
     // 确保新选中的单元格可见
     ensureItemVisible();
 
@@ -1176,6 +1213,9 @@ void PGMTool::moveTableSelection(int rowDelta)
 
     // 设置新的当前单元格
     ui->kPicListControl->selectRow(newRow);
+
+    // 更新当前选中图片的地址信息
+    updateCurrentImageAddresses(newRow);
 
     // 确保新选中的单元格可见
     ensureItemVisible();
@@ -1634,7 +1674,10 @@ void PGMTool::on_kAddImageBtuuon_clicked()
 
 void PGMTool::on_kPicListControl_customContextMenuRequested(const QPoint &pos)
 {
-    contextMenu->exec(ui->kPicListControl->mapToGlobal(pos));
+    GameDisplay game = getCurrentGameDisplay();
+    if (game.gameType != PGM2 && game.gameType != PGM2_TYPE1 && game.gameType != PGM2_TYPE2) {
+        contextMenu->exec(ui->kPicListControl->mapToGlobal(pos));
+    }
 }
 
 void PGMTool::handleReplaceImage()
@@ -1654,7 +1697,19 @@ void PGMTool::handleReplaceImage()
             Utils::showMessageBox("错误","请选择BMP格式的图片");
             return;
         }
+        
         DialogManager::showDialog(repleaceImage, "替换图片", this);
+        if (repleaceImage) {
+            repleaceImage->imgpath1 = fileName;
+            // 传递当前选中图片的地址信息
+            repleaceImage->promAddr = m_currentPromAddr;
+            repleaceImage->bromAddr = m_currentBromAddr;
+            repleaceImage->aromAddr = m_currentAromAddr;
+            repleaceImage->UpdateAddress();
+            qDebug() << "传递地址 - PROM:" << QString::number(m_currentPromAddr, 16).toUpper()
+                    << "BROM:" << QString::number(m_currentBromAddr, 16).toUpper()
+                    << "AROM:" << QString::number(m_currentAromAddr, 16).toUpper();
+        }
     }
 }
 

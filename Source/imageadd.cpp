@@ -90,7 +90,7 @@ void ImageAdd::on_ImportBtn_clicked()
     else if(PGM2==game.gameType||PGM2_TYPE1==game.gameType||PGM2_TYPE2==game.gameType)
     {
         sjs_pgm=Cache::FileCache::GetInstance().joinImageToPGM2Roms(game,suffix1,pad1,bad1,aad1,basebad1,baseaad1,nCount1,imgpath1,0, ui->m_Progress);
-        Utils::showMessageBox(tr("恭喜"),tr("加图成功!"),QMessageBox::Information);
+        Utils::showMessageBox(tr("成功"),tr("加图成功!"),QMessageBox::Information);
     }
     m_mainWindow->loadGameData(game);
 }
