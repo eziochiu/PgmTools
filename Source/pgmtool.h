@@ -61,15 +61,14 @@ public:
     bool loadGameData(const GameDisplay& game);
     void handleKeyUp();
     void handleKeyDown();
-
+    void ImageListLookAction();
+    void on_pushButton_clicked();
 private slots:
     void on_m_gameList_activated(int index);
 
     void on_m_charactersList_activated(int index);
 
     void on_kPicListControl_itemClicked(QTableWidgetItem *item);
-
-    void on_pushButton_clicked();
 
     void on_pushButton_8_clicked();
 
@@ -160,8 +159,6 @@ private:
 
     void onExportPalette();
     void F015LookAction();
-
-    void ImageListLookAction();
 
     void handleReplaceImage();
 

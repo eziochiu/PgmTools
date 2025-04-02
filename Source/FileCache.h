@@ -850,7 +850,7 @@ public:
 
             //8888888888888888888888888
 
-            sPicInfo =QString("0x%1").arg(StringToUintx(promAddress) + imageCount * size, 6, 16, QChar('0')).toUpper();
+            sPicInfo =QString("%1").arg(StringToUintx(promAddress) + imageCount * size, 6, 16, QChar('0')).toUpper();
             //Utils::showMessageBox("成功", "图片信息地址为: "+sPicInfo);
 
 

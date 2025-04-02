@@ -25,8 +25,6 @@ private slots:
 
     void on_LookBtn_clicked();
 
-    void on_NextBtn_clicked();
-
     void onTypeButtonClicked(int id);
 
 private:
@@ -39,6 +37,7 @@ private:
     ImportType m_ImportType;
     Ui::ImageAdd *ui;
     PGMTool *m_mainWindow;  // 保存主窗口指针
+    QString lookupAddress;
 };
 
 #endif // IMAGEADD_H
