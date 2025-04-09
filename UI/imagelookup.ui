@@ -295,7 +295,7 @@
                  <property name="font">
                   <font>
                    <family>宋体</family>
-                   <pointsize>13</pointsize>
+                   <pointsize>9</pointsize>
                   </font>
                  </property>
                  <property name="autoFillBackground">
