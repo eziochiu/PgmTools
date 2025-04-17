@@ -170,6 +170,7 @@ private:
     UINT32 m_currentPromAddr;   // 当前图片的PROM地址
     UINT32 m_currentBromAddr;   // 当前图片的BROM地址
     UINT32 m_currentAromAddr;   // 当前图片的AROM地址
+    UINT32 base_index;
 
     void updateCurrentImageAddresses(int row);
 };

@@ -275,14 +275,17 @@ void PGMTool::InsertDataIntoListCtrl()
         if (isObjLooking)
         {
             if (const auto* kovObj = std::get_if<PGM1_OBJ>(&objs)) {
+                base_index=KOVSWAPNOADDR(kovObj->Base_Index);
                 bromAddr = (((KOVSWAPNOADDR(orginBromPtr)) & 0xFFFFFF) + KOVSWAPNOADDR(kovObj->Base_Index));
             }
         }
         else {
             if (const auto* kovRole = std::get_if<KOV1_Role_Struc>(&character)) {
+                base_index=KOVSWAPNOADDR(kovRole->Base_Index);
                 bromAddr = (((KOVSWAPNOADDR(orginBromPtr)) & 0xFFFFFF) + KOVSWAPNOADDR(kovRole->Base_Index));
             }
             else if (const auto* kovRole = std::get_if<KOV2_Role_Struc>(&character)) {
+                base_index=KOVSWAPNOADDR(kovRole->Base_Index);
                 bromAddr = (((KOVSWAPNOADDR(orginBromPtr)) & 0xFFFFFF) + KOVSWAPNOADDR(kovRole->Base_Index));
             }
         }
@@ -481,8 +484,15 @@ bool PGMTool::loadGameData(const GameDisplay& game) {
         return showError("无法打开arom！");
     }
 
+    // 加载 PROM 文件
+    auto promData = fileCache.ReadFile(game.promPath);
+    if (promData.empty()) {
+        this->setEnabled(false);
+        return showError("无法打开prom！");
+    }
+
     // 设置游戏句柄
-    fileCache.SetGameHandles(std::move(bromData), std::move(aromData));
+    fileCache.SetGameHandles(std::move(bromData), std::move(aromData), std::move(promData));
     return true;
 }
 
@@ -1601,6 +1611,7 @@ void PGMTool::ImageListLookAction()
         auto* pgm1Obj = std::get_if<PGM1_OBJ>(&objs);
         pgm1Obj->Pic_Array = KOVSWAPNOADDR(Addresses.at(0));
         pgm1Obj->Base_Index = KOVSWAPNOADDR(Addresses.at(1));
+        base_index=pgm1Obj->Base_Index;
         pgm1Obj->Origin_Array = 0;
         pgm1Obj->Coll_Data_Array = 0;
         pgm1Obj->Coll_Index_Array = 0;
@@ -1705,6 +1716,7 @@ void PGMTool::handleReplaceImage()
             repleaceImage->promAddr = m_currentPromAddr;
             repleaceImage->bromAddr = m_currentBromAddr;
             repleaceImage->aromAddr = m_currentAromAddr;
+            repleaceImage->base_index = base_index;
             repleaceImage->UpdateAddress();
             qDebug() << "传递地址 - PROM:" << QString::number(m_currentPromAddr, 16).toUpper()
                     << "BROM:" << QString::number(m_currentBromAddr, 16).toUpper()

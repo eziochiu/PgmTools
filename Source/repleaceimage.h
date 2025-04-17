@@ -23,6 +23,7 @@ public:
     uint32_t promAddr;   // 当前图片的PROM地址
     uint32_t bromAddr;   // 当前图片的BROM地址
     uint32_t aromAddr;   // 当前图片的AROM地址
+    unsigned int base_index;//图片基址
 
 protected:
     void showEvent(QShowEvent *event) override;

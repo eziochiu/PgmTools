@@ -25,6 +25,7 @@ private:
     struct GameHandles {
         std::vector<uint8_t> bromHandle;
         std::vector<uint8_t> aromHandle;
+        std::vector<uint8_t> promHandle;
         bool initialized;
 
         GameHandles() : initialized(false) {}
@@ -44,9 +45,10 @@ public:
     }
 
     // 优化SetGameHandles，使用move语义
-    void SetGameHandles(std::vector<uint8_t>&& brom, std::vector<uint8_t>&& arom) {
+    void SetGameHandles(std::vector<uint8_t>&& brom, std::vector<uint8_t>&& arom, std::vector<uint8_t>&& prom) {
         gameHandles.bromHandle = std::move(brom);
         gameHandles.aromHandle = std::move(arom);
+        gameHandles.promHandle = std::move(prom);
         gameHandles.initialized = true;
     }
 
@@ -59,9 +61,14 @@ public:
         return gameHandles.aromHandle;
     }
 
+    const std::vector<uint8_t>& GetPromHandle() const {
+        return gameHandles.promHandle;
+    }
+
     void ClearGameHandles() {
         std::vector<uint8_t>().swap(gameHandles.bromHandle);  // 强制释放内存
         std::vector<uint8_t>().swap(gameHandles.aromHandle);  // 强制释放内存
+        std::vector<uint8_t>().swap(gameHandles.promHandle);  // 强制释放内存
         gameHandles.initialized = false;
     }
 
@@ -130,6 +137,7 @@ public:
 
         std::vector<uint8_t> brom = FileCache::GetInstance().GetBromHandle();
         std::vector<uint8_t> arom = FileCache::GetInstance().GetAromHandle();
+        std::vector<uint8_t> prom = FileCache::GetInstance().GetPromHandle();
 
         uiAdrPicFront = KOVSWAPNOADDR(bromPtr) & 0xFFFFFF;
         uiAdrPicReal = (uiAdrPicFront + uiAdrBase);
@@ -270,6 +278,7 @@ public:
     BMPImageInfo GetPGM2Image(const GameDisplay& currentGame, const PGM2_Image_List& imageInfo, uint32_t bm_base, uint32_t cg_base, const std::vector<uint16_t>& pal) {
         const auto& bromHandle = FileCache::GetInstance().GetBromHandle();
         const auto& aromHandle = FileCache::GetInstance().GetAromHandle();
+        const auto& promHandle = FileCache::GetInstance().GetPromHandle();
 
         std::array<std::array<uint8_t, 3>, 64> pal_new;
         QVector<QColor> rgbPal = PalHexToQColor(pal);
