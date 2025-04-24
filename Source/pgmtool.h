@@ -109,6 +109,10 @@ public slots:
 
     void on_pushButton_clicked();
 
+    void updateImageLookUpWindow(bool resetWeapon);
+
+    void InsertDataIntoListCtrl();
+
 protected:
     bool eventFilter(QObject *obj, QEvent *event) override;
     void setupKeyboardEvents();
@@ -125,11 +129,9 @@ private:
 
     PalType m_PalType;
     void closeEvent(QCloseEvent *event) override;
-    void InsertDataIntoListCtrl();
     void GetPalStringFromArray(const QString& filePath, INT32 palAddr, GameType gameType);
     void SetMonospaceFont();
     void setColumnWidth(GameDisplay &game);
-    void updateImageLookUpWindow(bool resetWeapon);
     void GetDefaultBackgroundColor();
     void defaultBackgroundSelected(const QColor &color, int index);
     void normalColorSelected(const QColor &color, int index);

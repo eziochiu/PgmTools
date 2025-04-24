@@ -7,6 +7,7 @@
 #include "Tools/configreader.h"
 #include <QDebug>
 #include <vector>
+#include "CommonHeader.h"
 
 RepleaceImage::RepleaceImage(QWidget *parent)
     : QDialog(parent)
@@ -107,6 +108,7 @@ void RepleaceImage::repleaceImage()
     if((uiBW/2)<base_index)
     {
         QMessageBox::warning(this, tr("警告"), tr("brom输入的地址太小,请重新输入!%1-%2").arg(uiBW).arg(base_index));
+        delete[] puc_bmp;  // 在提前返回前释放内存
         return;
     }
 
@@ -123,15 +125,14 @@ void RepleaceImage::repleaceImage()
 
     UINT8 *pucColor=(UINT8*)(puc_bmp_flip+(*(UINT32*)(puc_bmp_flip+0x0a)));
 
-    //获取rom文件的数据
-    std::vector<uint8_t> brom = Cache::FileCache::GetInstance().GetBromHandle();
-    std::vector<uint8_t> arom = Cache::FileCache::GetInstance().GetAromHandle();
-    std::vector<uint8_t> prom = Cache::FileCache::GetInstance().GetPromHandle();
+    //获取rom文件的数据 - 使用引用而不是拷贝
+    auto& fileCache = Cache::FileCache::GetInstance();
+    auto& brom = const_cast<std::vector<uint8_t>&>(fileCache.GetBromHandle());
+    auto& arom = const_cast<std::vector<uint8_t>&>(fileCache.GetAromHandle());
+    auto& prom = const_cast<std::vector<uint8_t>&>(fileCache.GetPromHandle());
     UINT32 uilenbb=0,uilenaa=0;
     //旧地址
-    if(1
-       // ==bOld
-        )
+    if(1)
     {
         //brom主干部分
         ConvertSpriteToMask(pucColor,brom.data()+uiBW+4,nW,nH,uilenbb);
@@ -174,16 +175,6 @@ void RepleaceImage::repleaceImage()
             uc_data[1]|=0x80;
 
         }
-        else if(uiBW>=0x2000000&&uiBW<0x3000000)
-        {
-            uc_data[5]|=0x80;
-
-        }
-        else if(uiBW>=0x3000000&&uiBW<0x4000000)
-        {
-            uc_data[1]|=0x80;
-            uc_data[5]|=0x80;
-        }
         memcpy(prom.data()+uiPW,uc_data,6);
     }
     //新地址
@@ -197,6 +188,8 @@ void RepleaceImage::repleaceImage()
     if (NULL == writeP)
     {
         Utils::showMessageBox("错误", "无法写入PROM文件! ");
+        delete[] puc_bmp;  // 在提前返回前释放内存
+        delete[] puc_bmp_flip;
         return ;
     }
     rewind(writeP);
@@ -207,6 +200,8 @@ void RepleaceImage::repleaceImage()
     if (NULL == writeB)
     {
         Utils::showMessageBox("错误", "无法写入BROM文件!");
+        delete[] puc_bmp;  // 在提前返回前释放内存
+        delete[] puc_bmp_flip;
         return ;
     }
     rewind(writeB);
@@ -217,6 +212,8 @@ void RepleaceImage::repleaceImage()
     if (NULL == writeA)
     {
         Utils::showMessageBox("错误", "无法写入AROM文件!");
+        delete[] puc_bmp;  // 在提前返回前释放内存
+        delete[] puc_bmp_flip;
         return ;
     }
     rewind(writeA);
@@ -226,6 +223,7 @@ void RepleaceImage::repleaceImage()
     delete[]puc_bmp;
     delete[]puc_bmp_flip;
     m_mainWindow->loadGameData(game);
+    m_mainWindow->updateImageLookUpWindow(true);
     bool success=1;
     // 显示结果
     if (success) {
